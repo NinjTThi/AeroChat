@@ -3,4 +3,3 @@ html.glass.glall:not([data-theme=escuro]):not([data-theme=eco]) #app.win #side,h
 /* sem adaptar ao tema: vidro azul classico com texto escuro em qualquer tema */
 html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw){--tx:#17283d;--tx2:#3d536b;--btx:#1a2f4a;--in:#fbfbfc;--hov:#e6edf5;--w1:#f6f7f8;--w2:#e6eaee;--w3:#d3d9e0;--bd:#7f9bb8;--bd2:#c2cfdc;color:#17283d}
 html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#aw,#login,#pw,#sw,#gsw)>.tb,html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#aw,#login,#pw,#sw,#gsw)>.tb>span{color:#1a2f4a;text-shadow:0 0 3px #fff,0 0 7px rgba(255,255,255,.85),0 1px 0 rgba(255,255,255,.6)}
-

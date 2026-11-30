@@ -1,0 +1,2 @@
+/* performance: com desfoque ligado, para o sol/raios animados (atras do vidro eles refazem o blur a cada quadro e travavam) */
+html.glblur #fxb .sun,html.glblur #fxb .rays,html.glblur #fxb .sun:before,html.glblur #fxb:after{animation:none!important;will-change:auto!important}

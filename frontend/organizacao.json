@@ -94,7 +94,8 @@
       "css/partes/09-aerochat-glass/04-5-menu-iniciar-e-miniaturas-da-barra-tambem-vidro-painel-branco-.css",
       "css/partes/09-aerochat-glass/05-janela-inteira-transparente-so-as-letras-ganham-brilho-claro.css",
       "css/partes/09-aerochat-glass/06-lista-de-contatos-cinza-azulado-claro-menos-branco.css",
-      "css/partes/09-aerochat-glass/07-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css"
+      "css/partes/09-aerochat-glass/07-configuracoes-e-opcoes-nunca-transparentes-janela-inteira-em-cor.css",
+      "css/partes/09-aerochat-glass/08-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css"
     ],
     "js/01-app.js": [
       "js/partes/01-app/01-inicio.js"
@@ -344,7 +345,8 @@
     "css/partes/09-aerochat-glass/04-5-menu-iniciar-e-miniaturas-da-barra-tambem-vidro-painel-branco-.css",
     "css/partes/09-aerochat-glass/05-janela-inteira-transparente-so-as-letras-ganham-brilho-claro.css",
     "css/partes/09-aerochat-glass/06-lista-de-contatos-cinza-azulado-claro-menos-branco.css",
-    "css/partes/09-aerochat-glass/07-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css",
+    "css/partes/09-aerochat-glass/07-configuracoes-e-opcoes-nunca-transparentes-janela-inteira-em-cor.css",
+    "css/partes/09-aerochat-glass/08-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css",
     "html/01-cabecalho.html",
     "html/02-interface.html",
     "html/03-template.html",
@@ -411,5 +413,5 @@
     "js/partes/02-app/57-calendario-estilo-windows-live-mail.js",
     "js/partes/02-app/58-area-de-trabalho-windows-7.js"
   ],
-  "source_sha256": "f7823b021fdc7592cf7f1ce220ece4b7b160b17c1e714ca206213d2d0d6b8746"
+  "source_sha256": "20858ef9f8a1fdee2307b194d0d44a0a4c6a1e0765ae531b6fa791017eb33214"
 }

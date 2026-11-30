@@ -1,0 +1,10 @@
+/* Configuracoes (e Opcoes): nunca transparentes, janela inteira em cor solida do tema, mesmo com o vidro ligado */
+html.glass{--gsb:246,249,253}
+html.glass.glth[data-theme=escuro]{--gsb:30,34,42}
+html.glass.glth[data-theme=eco]{--gsb:232,255,252}
+html.glass.glass.glass.glass :is(#sw,#gsw){background:rgb(var(--gt2))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.glass.glass.glass.glass :is(#sw,#gsw):before{display:none!important}
+html.glass.glass.glass.glass :is(#sw,#gsw)>.tb{background:linear-gradient(rgb(var(--gt1)),rgb(var(--gt2)) 55%,rgb(var(--gt3)))!important;border-bottom:1px solid var(--frbd)!important}
+html.glass.glass.glass.glass :is(#sw,#gsw) :is(.stabs,.spn){background:rgb(var(--gsb))!important;box-shadow:none!important}
+html.glass.glass.glass.glass :is(#sw,#gsw) .spn{border-color:rgb(var(--gt3))}
+

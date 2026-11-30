@@ -1,4 +1,12 @@
 /* ---------- menus e paineis do sistema (escuro) ---------- */
+/* Perfil do contato no tema escuro: sem inversao de cores, avatar/banner/nome mantem as cores originais */
+html[data-theme=escuro] .fw .xb.fwb{background:linear-gradient(#0b1118,#141e2b);color:var(--tx);filter:none}
+html[data-theme=escuro] .fw .xb.fwb :is(img,canvas){filter:none}
+html[data-theme=escuro] .fwsub,html[data-theme=escuro] .fwgrid span:nth-child(odd){color:#9bb6d6}
+html[data-theme=escuro] .fwsec h4{color:#8fb0d6}
+html[data-theme=escuro] .fwtag b{color:#7cb6f2}
+html[data-theme=escuro] .fwmu{color:#f2c66d}
+html[data-theme=escuro] .fwbio{background:rgba(0,0,0,.6);border-color:#34465e;color:#e6edf5}
 html[data-theme=escuro] #sm7 .sml{background:rgba(38,41,46,.97);border-color:rgba(0,0,0,.7)}
 html[data-theme=escuro] .smi{color:var(--tx)}
 html[data-theme=escuro] .smi:hover{background:linear-gradient(#5b7ea8,#3d5f8a);border-color:#8fb4de;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}

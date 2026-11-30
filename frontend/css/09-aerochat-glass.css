@@ -59,6 +59,15 @@ html.glass.glall:not([data-theme=escuro]):not([data-theme=eco]) #app.win #side,h
 /* sem adaptar ao tema: vidro azul classico com texto escuro em qualquer tema */
 html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw){--tx:#17283d;--tx2:#3d536b;--btx:#1a2f4a;--in:#fbfbfc;--hov:#e6edf5;--w1:#f6f7f8;--w2:#e6eaee;--w3:#d3d9e0;--bd:#7f9bb8;--bd2:#c2cfdc;color:#17283d}
 html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#aw,#login,#pw,#sw,#gsw)>.tb,html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#aw,#login,#pw,#sw,#gsw)>.tb>span{color:#1a2f4a;text-shadow:0 0 3px #fff,0 0 7px rgba(255,255,255,.85),0 1px 0 rgba(255,255,255,.6)}
+/* Configuracoes (e Opcoes): nunca transparentes, janela inteira em cor solida do tema, mesmo com o vidro ligado */
+html.glass{--gsb:246,249,253}
+html.glass.glth[data-theme=escuro]{--gsb:30,34,42}
+html.glass.glth[data-theme=eco]{--gsb:232,255,252}
+html.glass.glass.glass.glass :is(#sw,#gsw){background:rgb(var(--gt2))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.glass.glass.glass.glass :is(#sw,#gsw):before{display:none!important}
+html.glass.glass.glass.glass :is(#sw,#gsw)>.tb{background:linear-gradient(rgb(var(--gt1)),rgb(var(--gt2)) 55%,rgb(var(--gt3)))!important;border-bottom:1px solid var(--frbd)!important}
+html.glass.glass.glass.glass :is(#sw,#gsw) :is(.stabs,.spn){background:rgb(var(--gsb))!important;box-shadow:none!important}
+html.glass.glass.glass.glass :is(#sw,#gsw) .spn{border-color:rgb(var(--gt3))}
 
 /* performance: com desfoque ligado, para o sol/raios animados (atras do vidro eles refazem o blur a cada quadro e travavam) */
 html.glblur #fxb .sun,html.glblur #fxb .rays,html.glblur #fxb .sun:before,html.glblur #fxb:after{animation:none!important;will-change:auto!important}
