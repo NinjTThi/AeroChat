@@ -1,0 +1,39 @@
+/* ===== chat: cabecalho e modo pop-up ===== */
+.ctb{margin:-6px -6px 6px;padding:2px 3px 2px 8px;font-size:12px;border-radius:2px 2px 0 0;flex:none}
+#chat.pop{position:absolute;right:16px;bottom:16px;width:330px;height:380px;min-height:0;flex:none;z-index:40;box-shadow:0 6px 22px rgba(0,0,0,.55);border-radius:6px 6px 0 0}
+#chat.pop .ctb{cursor:move}
+#chat.pop.collapsed{height:auto}#chat.pop.collapsed>:not(.ctb){display:none}#chat.pop.collapsed .ctb{margin:-6px;cursor:pointer}
+.ctb.new{animation:fl .6s infinite alternate}
+#app.chatpop #screens:not(:empty){flex:1 1 0;min-height:0}
+
+/* ===== tela cheia do compartilhamento dentro do app (contatos e pesquisa continuam) ===== */
+#app.focus #screens{flex:1 1 0!important;min-height:0}
+#app.focus #screens .tile:not(.focus){display:none}
+#app.focus #screens .tile.focus{flex:1 1 100%!important;max-width:none}
+#app.focus #screens .tile.focus video{flex:1 1 auto;height:auto;max-height:none;min-height:0}
+#app.focus .tile.focus .fsv{display:none}
+#app.focus #chat:not(.pop){flex:0 0 200px;min-height:0}
+#bar{min-width:0}#bar input{min-width:0}#chat.pop #bar{gap:4px}#chat.pop #bar button,#chat.pop #bar label.btn{padding:3px 7px}
+
+/* ===== modo compacto (janela pequena, igual ao print) ===== */
+#app.compact{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
+#app.compact #tb,#app.compact #top,#app.compact #side,#app.compact #main{grid-column:1}
+#app.compact #top{padding:5px 6px}
+#app.compact #side{display:flex;margin:6px;max-height:none}
+#app.compact.chatpop #side{margin-bottom:38px}
+#app.compact #main{padding:0 6px;gap:0}
+#app.compact #cDock{display:none!important}
+#app.compact #chat.pop{left:6px!important;right:6px!important;width:auto!important}
+#app.compact #chat.pop.collapsed{top:auto!important;bottom:6px!important}
+#app.compact #chat.pop:not(.collapsed){top:auto!important;bottom:6px!important;height:min(380px,72%)!important}
+#app.compact #selfv{left:12px;bottom:46px}
+#app.compact #screens .tile{flex:1 1 100%}
+#app.compact #screens .tile video{max-height:28vh}
+/* ===== tela cheia da transmissao: cobre a tela inteira ===== */
+#app.focus #screens .tile.focus{position:fixed!important;left:0;top:0;right:0;bottom:0;width:auto;height:auto;max-width:none;z-index:200;margin:0;padding:0;border:0;border-radius:0;background:#000;flex:none!important}
+#app.focus .tile.focus>:first-child{display:none}
+#app.focus .tile.focus video{flex:1 1 auto;width:100%;height:auto!important;max-height:none!important;min-height:0;object-fit:contain;background:#000}
+.tile.focus .fsp{display:flex}
+
+/* ===== atividade ao lado do perfil (corta texto longo) ===== */
+.user small,#mest{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user>div{min-width:0}

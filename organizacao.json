@@ -1,0 +1,52 @@
+{
+  "javascript": [
+    "js/modulos/01-inicializacao-perfil.js",
+    "js/modulos/02-galeria-perfil.js",
+    "js/modulos/03-conexao.js",
+    "js/modulos/04-chat-usuarios.js",
+    "js/modulos/05-amigos-presenca.js",
+    "js/modulos/06-chamadas-voz-tela.js",
+    "js/modulos/07-emoticons-temas-sons.js",
+    "js/modulos/08-video-tela-cheia.js",
+    "js/modulos/09-janelas-configuracoes.js",
+    "js/modulos/10-janela-conversa.js",
+    "js/modulos/11-modo-compacto-camera.js",
+    "js/modulos/12-previa-perfil-botoes.js",
+    "js/modulos/13-popups-transmissoes.js",
+    "js/modulos/14-contas.js",
+    "js/modulos/15-mensagens-arquivos.js",
+    "js/modulos/16-sons-fundos-efeitos.js",
+    "js/modulos/17-vidro-volume.js",
+    "js/modulos/18-aplicativos-janelas.js",
+    "js/modulos/19-chat-barra-tarefas.js",
+    "js/modulos/20-menu-iniciar-bandeja.js",
+    "js/modulos/21-leitor-documentos.js",
+    "js/modulos/22-jogos-configuracoes.js",
+    "js/modulos/23-contatos.js",
+    "js/modulos/24-explorador-lixeira.js",
+    "js/modulos/25-calendario.js",
+    "js/modulos/26-desktop-musica.js"
+  ],
+  "css": [
+    "css/base/01-estrutura-controles.css",
+    "css/base/02-perfil-janelas.css",
+    "css/base/03-emoticons-controles.css",
+    "css/base/04-chat-compartilhamento.css",
+    "css/base/05-camera-perfil.css",
+    "css/base/06-janelas-aero.css",
+    "css/base/07-popups.css",
+    "css/base/08-desktop-aplicativos.css",
+    "css/base/09-frutiger-jogos.css",
+    "css/base/10-calculadora-jogos.css",
+    "css/base/11-ajustes-interface.css",
+    "css/base/12-amigos-login.css",
+    "css/base/13-janelas-explorador.css",
+    "css/base/14-media-calendario.css"
+  ],
+  "html": [
+    "html/01-cabecalho.html",
+    "html/02-interface.html",
+    "html/03-scripts.html",
+    "html/04-jogo-incorporado.html"
+  ]
+}

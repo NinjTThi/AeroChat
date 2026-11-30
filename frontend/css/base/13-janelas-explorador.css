@@ -1,0 +1,65 @@
+/* ===== v6: Frutiger Aero + janelas ===== */
+:root{--frame:linear-gradient(115deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.16) 32%,rgba(255,255,255,0) 33%),linear-gradient(var(--fr1),var(--fr2) 44px,var(--fr3))}
+html:not([data-theme=escuro]) .tb>span{text-shadow:0 0 9px #fff,0 0 4px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.7)}
+html .tb{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25)}
+#tbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,40,100,.45),0 -2px 16px rgba(120,205,255,.35)!important;background:linear-gradient(rgba(255,255,255,.42),rgba(140,200,245,.22) 46%,rgba(20,70,150,.26) 50%,rgba(90,160,225,.3))!important}
+.ti.on{box-shadow:inset 0 0 8px rgba(255,255,255,.5),0 0 10px rgba(130,210,255,.5)!important}
+#orb{transition:filter .2s,transform .15s}#orb:hover{filter:brightness(1.18) drop-shadow(0 0 9px #8ef)!important}#orb:active{transform:scale(.93)}
+html[data-orb=win] #orb{background-image:url(../../assets/imagens/interface/imagem-003.png)!important}
+.xw,#chat.pw,.pw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1px 0 #fff,0 10px 30px rgba(0,25,70,.5)}
+.user:hover,.cwt:hover,.ex-it:hover{box-shadow:0 0 8px rgba(110,195,255,.55),inset 0 0 6px rgba(255,255,255,.85)}
+/* desempenho: sem animacao pesada */
+.fr:after{animation:spin 6s steps(72) infinite}@media (prefers-reduced-motion:reduce){.fr:after{animation:none}}
+#fxb .rays{filter:none!important}
+html.fx-ray #fxb .rays,html.fx-sun #fxb .sun{animation-duration:14s!important}
+/* conversa: janela separada */
+html #chat.pw{position:fixed;z-index:54;display:flex;flex-direction:column;padding:0 7px 7px;min-width:260px;min-height:170px;flex:none;background:var(--frame);border:1px solid var(--frbd);border-radius:9px}
+html #chat.pw>.ctb{margin:0 -7px;padding:0 0 0 10px;height:28px;flex:none;background:none;border:0;cursor:move}
+html #chat.pw.min{min-height:0;height:auto!important}#chat.pw.min>.ctb{cursor:pointer}
+#cbody{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;padding:6px;background:linear-gradient(var(--w1),var(--w2));border:1px solid var(--bd);box-shadow:0 0 0 1px var(--frhi)}
+#chat .rz{display:block}#chat .rz-n{right:40px}
+html.fsmode #chat{display:none!important}
+#main{position:relative}
+#screens:not(:empty){flex:1 1 0!important;min-height:0}
+#mh{display:none;margin:auto;padding:22px 34px;text-align:center;color:var(--tx2);line-height:1.5;border-radius:14px;border:1px solid rgba(255,255,255,.75);background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.2));box-shadow:inset 0 1px 0 #fff,0 4px 18px rgba(0,40,100,.18)}
+#mh b{display:block;font-size:15px;color:var(--tx);margin-bottom:4px}
+#main:not(:has(.tile)) #mh{display:block}
+/* janelas de apps redimensionaveis */
+.xw .rz{display:block}.xw .rz-n{right:60px}.xw .rz-ne{width:8px;height:8px}.xw.mx .rz{display:none}
+.dm .dl,.dm .dr{width:clamp(70px,15%,150px);padding:30px 6px}
+.xb>.sol{min-height:0!important}
+.snw{container-type:size}.snw canvas{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:none;max-height:none}
+.pcv{position:relative;display:inline-block;line-height:0;margin:0 8px 8px 0}
+.pgh{position:absolute;width:6px;height:6px;background:#000;border:1px solid #fff;z-index:2}
+.pgh-e{right:-7px;top:50%;margin-top:-3px;cursor:ew-resize}.pgh-s{bottom:-7px;left:50%;margin-left:-3px;cursor:ns-resize}.pgh-se{right:-7px;bottom:-7px;cursor:nwse-resize}
+/* Arquivos / Lixeira (Explorer do Windows 7) */
+.ex-top{display:flex;gap:6px;align-items:center;padding:6px 8px;flex:none;background:linear-gradient(rgba(255,255,255,.8),rgba(205,226,246,.75) 50%,rgba(176,208,238,.8));border-bottom:1px solid #9bb7d4}
+.ex-ad{flex:1;min-width:0;display:flex;align-items:center;gap:1px;height:26px;padding:0 6px;background:#fff;border:1px solid #7f9db9;border-radius:2px;overflow:hidden;white-space:nowrap;color:#000}
+.ex-ad span{cursor:pointer;padding:1px 4px;border:1px solid transparent;border-radius:2px}.ex-ad span:hover{background:linear-gradient(#f3faff,#cde9fb);border-color:#9fd0f0}.ex-ad i{font-style:normal;color:#5a6b80;font-size:9px}
+.ex-srw{position:relative;flex:0 1 190px;min-width:90px}.ex-srw input{width:100%;height:26px;padding-right:24px}.ex-srw i{position:absolute;right:6px;top:4px;font-style:normal;font-size:13px;pointer-events:none}
+.ex-cmd{display:flex;align-items:center;gap:2px;padding:3px 6px;flex:none;flex-wrap:wrap;background:linear-gradient(#fafcff,#e3ebf5);border-bottom:1px solid #b9c7d8}
+.ex-cmd button,.ex-cmd label.btn{border:1px solid transparent;background:none;box-shadow:none;border-radius:3px;padding:3px 10px;color:#1e395b;font-size:12px;text-shadow:none}
+.ex-cmd button:hover,.ex-cmd label.btn:hover{border-color:#9fd0f0;background:linear-gradient(#f4fbff,#cfe9fb 49%,#b6dcf6 50%,#cfeafc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.ex-cmd .sp{flex:1}
+.ex-main{flex:1;min-height:0;display:flex}
+.ex-nav{width:150px;flex:none;overflow:auto;padding:8px 4px;background:linear-gradient(90deg,#fff,#f1f6fc);border-right:1px solid #cfd9e6;color:#1b2f4b}
+.ex-nav div{display:flex;gap:6px;align-items:center;padding:2px 6px;border:1px solid transparent;border-radius:2px;cursor:pointer;white-space:nowrap;overflow:hidden}
+.ex-nav div:hover{background:linear-gradient(#f5fbff,#dbeffd);border-color:#bfe0f5}.ex-nav div.on{background:linear-gradient(#e6f2fc,#cfe3f6);border-color:#a9cdea}
+.ex-nav .gh{font-weight:600;color:#1c4a80;margin-top:10px;cursor:default;padding-left:2px}.ex-nav .gh:hover{background:none;border-color:transparent}
+.ex-nav img{width:16px;height:16px;object-fit:contain;flex:none}
+.ex-ct{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;color:#000}
+.ex-hd{display:flex;align-items:center;gap:8px;flex:none;padding:5px 10px;background:linear-gradient(#fff,#edf3fa);border-bottom:1px solid #dbe4ee}
+.ex-hd b{font-size:15px;font-weight:400;color:#1e395b;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ex-hd button{font-size:11px;padding:1px 8px}
+.ex-gr{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--ex,120px),1fr));grid-auto-rows:max-content;gap:6px;padding:10px;align-content:start}
+.ex-it{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border:1px solid transparent;border-radius:3px;cursor:default;min-width:0;text-align:center}
+.ex-it:hover{background:linear-gradient(#f5fbff,#e0f1fd);border-color:#c4e2f6}.ex-it.sel{background:linear-gradient(#eaf5fe,#cfe5f8);border-color:#8fc4ea}
+.ex-it>div:first-child{height:86px;width:100%;position:relative;display:grid;place-items:center}
+.ex-nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.ex-fd img{height:72px;width:auto;filter:drop-shadow(0 2px 2px rgba(0,30,70,.35))}
+.ex-th img{max-width:92%;max-height:80px;border:3px solid #fff;outline:1px solid #b5c3d4;box-shadow:0 2px 5px rgba(0,30,70,.4)}
+.ex-fl{font-size:44px}
+.stk{position:relative;width:96px;height:82px}
+.stk img{position:absolute;left:calc(8px + var(--j)*13px);top:calc(34px - var(--j)*14px);width:62px;height:46px;object-fit:cover;border:2px solid #fff;outline:1px solid #8b99aa;box-shadow:0 3px 6px rgba(0,30,60,.5);transform:perspective(220px) rotateY(-26deg);transform-origin:0 50%;z-index:calc(3 - var(--j))}
+.ex-st{flex:none;display:flex;align-items:center;gap:8px;padding:2px 10px;background:linear-gradient(#f4f7fb,#dfe6f0);border-top:1px solid #aab6c5;color:#1e395b}.ex-st img{height:28px}
+.ex-em{grid-column:1/-1;text-align:center;color:#6a7a8e;padding:40px 10px;line-height:1.6}
+

@@ -1,0 +1,70 @@
+/* =====================================================================
+   AERO (Windows 7): barras de titulo, moldura de vidro e botoes de legenda
+   ===================================================================== */
+:root{--fr1:rgba(240,247,253,.94);--fr2:rgba(198,223,245,.92);--fr3:rgba(170,203,234,.93);--frbd:rgba(16,34,58,.82);--frhi:rgba(255,255,255,.66);--glow:0 1px 0 rgba(255,255,255,.55);
+ --frame:linear-gradient(var(--fr1),var(--fr2) 44px,var(--fr3))}
+html[data-theme=escuro]{--fr1:rgba(132,152,180,.95);--fr2:rgba(76,98,128,.94);--fr3:rgba(54,72,98,.95);--frbd:rgba(0,0,0,.9);--frhi:rgba(255,255,255,.3);--glow:0 1px 1px rgba(0,0,0,.6)}
+#toast{z-index:90}
+.tb,#top,#me,.tile>:first-child,.wb u{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{--ba1:rgba(241,247,253,.96);--ba2:rgba(201,221,241,.94);--ba3:rgba(174,203,232,.94)}
+html[data-theme=escuro]{--ba1:rgba(109,140,182,.96);--ba2:rgba(77,108,151,.95);--ba3:rgba(58,86,125,.95)}
+
+/* barra de titulo */
+html .tb,html[data-theme=escuro] .tb{color:var(--btx);text-shadow:var(--glow);background:linear-gradient(var(--fr1),var(--fr2) 55%,var(--fr3));border:0;border-bottom:1px solid var(--frbd);box-shadow:inset 0 1px 0 var(--frhi);padding:0 0 0 8px;min-height:22px;font-size:12px;align-items:center}
+#tb,#login>.tb,#pw>.tb,#sw>.tb,#gsw>.tb,.pw>.tb{height:28px;flex:none}
+html .fsp .tb{padding:0 0 0 8px}
+html .ctb{padding:0 0 0 8px}
+html .tile>:first-child{text-shadow:var(--glow);border-bottom:1px solid var(--frbd)}
+
+/* botoes de legenda: grupo unico preso ao topo, como no Windows 7 */
+html .wb{display:flex;gap:0;flex:none;align-self:flex-start;margin:0 6px 0 8px;border:1px solid var(--frbd);border-top:0;border-radius:0 0 6px 6px;background:rgba(255,255,255,.25);box-shadow:0 1px 0 rgba(255,255,255,.4)}
+html .wb u{position:relative;display:block;flex:none;box-sizing:border-box;width:27px;height:19px;margin:0;padding:0;font-size:0;line-height:0;color:transparent;text-shadow:none;
+ border:0;border-left:1px solid rgba(16,34,58,.5);border-radius:0;
+ background:linear-gradient(rgba(255,255,255,.80),rgba(255,255,255,.44) 48%,rgba(150,185,225,.36) 52%,rgba(112,158,214,.64));
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:none;backdrop-filter:none;filter:none;transition:box-shadow .15s,filter .15s}
+html .wb u:first-child{border-left:0;border-radius:0 0 0 5px}html .wb u:last-child{border-radius:0 0 5px 0}html .wb u:only-child{border-radius:0 0 5px 5px}html .wb u:hover{z-index:2}
+html .wb u.x{width:44px;border-left-color:rgba(60,10,4,.65);
+ background:linear-gradient(rgba(255,216,206,.88),rgba(236,132,110,.82) 46%,rgba(204,54,32,.94) 52%,rgba(226,100,72,.96));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+html .wb u:hover{filter:brightness(1.13);box-shadow:0 0 8px 2px rgba(120,200,255,.95),inset 0 0 5px rgba(255,255,255,.9)}
+html .wb u.x:hover{filter:brightness(1.06);border-color:inherit;background:linear-gradient(rgba(255,196,178,.96),rgba(248,98,72,.96) 46%,rgba(222,36,12,.98) 52%,rgba(255,130,86,1));box-shadow:0 0 10px 3px rgba(255,80,50,.9),inset 0 0 6px rgba(255,255,255,.85)}
+html .wb u:active{filter:brightness(.9)}
+html .wb u:after{content:"";position:absolute;inset:0;background:var(--gl) center/16px 16px no-repeat}
+html .wb u[data-g=min]{--gl:url("../../assets/imagens/icones-svg/imagem-007.svg")}
+html .wb u[data-g=max]{--gl:url("../../assets/imagens/icones-svg/imagem-008.svg")}
+html .wb u[data-g=res]{--gl:url("../../assets/imagens/icones-svg/imagem-009.svg")}
+html .wb u.x{--gl:url("../../assets/imagens/icones-svg/imagem-010.svg")}
+html .ctb .wb,html .fsp .wb{margin-right:3px}
+html .ctb .wb u{width:23px;height:19px}html .fsp .wb u{width:23px;height:16px}
+html .ctb .wb u.x,html .fsp .wb u.x{width:36px}
+html .ctb .wb u:after,html .fsp .wb u:after{background-size:13px 13px}
+
+/* janela principal: moldura de vidro de 7px + area de cliente */
+#app.win{border-radius:9px;padding:0 7px 7px;min-width:260px;background:none;border:1px solid var(--frbd);box-shadow:0 6px 22px rgba(0,20,60,.6)}
+#app.win::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:8px;background:var(--frame);box-shadow:inset 0 0 0 1px var(--frhi)}
+#app.win::after{content:"";position:absolute;z-index:-1;left:7px;right:7px;bottom:7px;top:28px;border-radius:0 0 3px 3px;background:linear-gradient(135deg,var(--w2),var(--w1) 45%,var(--w3));box-shadow:0 0 0 1px var(--frbd),0 0 0 2px var(--frhi)}
+#app.win #tb{margin:0 -7px;padding:0 0 0 10px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#app.win .rz-n{right:60px}#app.win .rz-ne{width:8px;height:8px}
+#app.win.compact #chat.pop{left:13px!important;right:13px!important}
+#app.win.compact #chat.pop.collapsed,#app.win.compact #chat.pop:not(.collapsed){bottom:13px!important}
+
+/* login, perfil, configuracoes e pop-ups: mesma moldura */
+#login,#pw,#sw,#gsw,.pw{background:var(--frame);border:1px solid var(--frbd);border-radius:9px;padding:0 7px 7px;box-shadow:inset 0 0 0 1px var(--frhi),0 6px 20px rgba(0,20,60,.55)}
+#login>.tb,#pw>.tb,#sw>.tb,#gsw>.tb,.pw>.tb{margin:0 -7px;padding:0 0 0 10px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#login .pad{margin:0}
+#pbn{border:1px solid var(--bd2);border-bottom:0}
+#pbd{background:linear-gradient(var(--w1),var(--w2));border:1px solid var(--bd2);border-top:0}
+#sw .stabs,#gsw .stabs{margin:0;padding:8px 8px 0;background:linear-gradient(var(--w1),var(--w2));border:1px solid var(--bd2);border-bottom:0}
+#sw .spn,#gsw .spn{margin:0;border:1px solid var(--bd2)}
+
+/* ===== brilho fluido estilo Windows 7: acende rapido, apaga devagar (so opacity/sombra, leve) ===== */
+html .wb u{transition:box-shadow .45s ease-out,filter .45s ease-out}
+html .wb u:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 90% at 50% 20%,rgba(255,255,255,.9),rgba(150,225,255,.55) 55%,rgba(120,200,255,0));transition:opacity .45s ease-out}
+html .wb u.x:before{background:radial-gradient(ellipse 80% 90% at 50% 20%,rgba(255,255,255,.85),rgba(255,170,120,.6) 55%,rgba(255,110,70,0))}
+html .wb u:hover:before{opacity:1;transition-duration:.12s}
+html .wb u:hover{transition-duration:.12s}
+html .wb u:active:before{opacity:.4}
+button,label.btn,select,.user,#emoPop img,input[type=checkbox]{transition:box-shadow .4s ease-out,filter .4s ease-out,border-color .4s ease-out,background-color .4s ease-out}
+button:hover,label.btn:hover,select:hover,.user:hover,#emoPop img:hover,input[type=checkbox]:hover{transition-duration:.12s}
+
+/* ===== pop-ups de telas e cameras (so com o app minimizado) ===== */
+.pw{position:fixed;z-index:51;display:flex;flex-direction:column;min-width:260px;min-height:170px;color:var(--tx)}

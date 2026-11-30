@@ -1,0 +1,114 @@
+<body>
+
+<div id="login"><div class="tb"><span></span><i class="wb"><u>–</u><u>□</u><u class="x">✕</u></i></div><div id="acct" class="pad" hidden><h1>AeroChat</h1><div style="margin-bottom:8px">Entre na sua conta para salvar perfil, aparência e conversas</div>
+<div class="lb">Usuário:</div><input id="au" type="text" maxlength="20" autocomplete="username"><div class="lb">Senha:</div><input id="ap" type="password" maxlength="40" autocomplete="current-password">
+<label style="display:block;margin:8px 0;text-align:left"><input type="checkbox" id="akeep"> Manter conectado</label>
+<div style="display:flex;gap:6px"><button class="green" id="alog" style="flex:1">Entrar</button><button id="areg" style="flex:1">Criar conta</button></div><div style="font-size:11px;margin-top:8px;color:var(--tx2);text-align:left">Seu usuário vira a sua <b>#</b> única (ex.: <b>#AeroChat</b>) — é com ela que seus amigos te adicionam.</div>
+<label class="btn" style="margin-top:8px">📥 Importar conta<input id="aimp" type="file" accept=".json" hidden></label><div id="ast" style="font-size:12px;margin-top:8px;min-height:16px;color:#a02020;font-weight:600"></div></div>
+<div class="pad" id="roomPad" hidden>
+ <h1>AeroChat</h1>
+ <div style="margin-bottom:8px">Conversa, voz e tela com seus amigos</div>
+ <div id="warn" hidden>⚠ Você está vendo uma <b>prévia</b>. Aqui dentro a foto, o microfone e a conexão <b>não funcionam</b>. Baixe o arquivo e abra com dois cliques no Chrome ou Edge.</div>
+ <label style="cursor:default;pointer-events:none"><span class="fr big on"><img id="myav" class="av" src="assets/imagens/fundos/imagem-113.jpg"></span><input id="avfile" type="file" accept="image/*" hidden disabled></label>
+ <div style="font-size:11px;text-align:right">👤 <b id="accn"></b> · <a href="#" id="logout">Sair da conta</a></div><div class="lb">Seu nome:</div><input id="name" type="text" placeholder="Seu nome" maxlength="20">
+ <div class="lb">Nome da sala:</div><input id="room" type="text" placeholder="Nome da sala (ex: estudos)" maxlength="24">
+ <button class="green" id="go" style="margin-top:8px;width:100%">Entrar</button>
+ <div id="st" style="font-size:12px;margin-top:8px;min-height:16px;color:#a02020;font-weight:600"></div>
+ <div style="font-size:11px;margin-top:10px">Todos digitam o <b>mesmo nome de sala</b>. Quem entrar primeiro vira o anfitrião e deve manter o app aberto.</div>
+</div></div>
+
+<div id="app" hidden>
+ <div id="tb" class="tb" title="Clique 2 vezes para alternar tela cheia"><span><span id="roomname"></span></span><i class="wb"><u id="winMin" title="Minimizar (modo compacto)">–</u><u id="fsMin" title="Tela cheia">□</u><u class="x" id="appX" title="Fechar (continua conectado)">✕</u></i></div>
+ <div id="top">
+  
+  <button id="voiceBtn" class="green">🎤 Entrar na voz</button><button id="leaveRoom" type="button" title="Sair da sala do MSN">Sair da sala</button>
+  <button id="muteBtn" hidden>🔇 Mutar</button>
+   <button id="deafBtn" hidden title="Silencia o áudio de todo mundo na chamada (voz e telas)">🔈 Silenciar chamada</button>
+   <button id="camBtn" hidden>📹 Ligar câmera</button>
+  <button id="screenBtn" hidden title="Compartilhar tela (disponível dentro da chamada)">🖥 Compartilhar tela</button>
+   <button id="reoScr" hidden title="Mostrar janela de telas">👁 Ver telas</button>
+   <button id="reoCam" hidden title="Mostrar janela de câmeras">👁 Ver câmeras</button>
+   <button id="pinScr" type="button" hidden title="Soltar as telas em janelas separadas">🗗 Desafixar telas</button>
+  <button id="chatBtn" type="button" title="Reabrir a conversa">💬 Conversa</button>
+ </div>
+ <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.3</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
+ <div id="main">
+  <div id="cams"></div><div id="screens"></div>
+   <div id="mh"><b>Nenhuma tela compartilhada</b>Entre na voz e clique em Compartilhar tela.<br>A conversa fica em uma janela separada.</div>
+ </div>
+</div>
+<div id="chat" class="pw" hidden><div class="tb ctb" id="ctb"><span>💬 Conversa</span><i class="wb"><u id="cMin" data-g="max" title="Separar ou encaixar conversa">□</u><u class="x" id="cX" title="Fechar conversa">✕</u></i></div><div id="cbody"><div id="msgs"></div><div id="typing">&nbsp;</div>
+   <div id="emoPop"></div><div id="pend" hidden></div><div id="bar"><button id="emoBtn" type="button" title="Emoticons"></button><label class="btn" title="Enviar imagem ou arquivo">📎<input id="imgfile" type="file" multiple hidden></label><input id="txt" type="text" placeholder="Escreva uma mensagem..." autocomplete="off"><button id="send">Enviar</button></div></div></div>
+<div id="profm" hidden><div id="pw"><div class="tb"><span id="ptt">Perfil</span><i class="wb"><u class="x" id="pcl">✕</u></i></div><div id="pbn"><img id="pbimg" alt=""></div><div id="pbd"><span class="fr big s-on" id="pfr"><img id="pav" class="av"></span><h2 id="pnm"></h2><div class="ps" id="pst"></div><div class="ps" id="pmu" hidden></div><div class="ps" id="ptag" hidden></div><div id="pstat" hidden><div class="ow" data-s="on" title="Online"><i class="orb o-on"></i><small>Online</small></div><div class="ow" data-s="aw" title="Ausente"><i class="orb o-aw"></i><small>Ausente</small></div><div class="ow" data-s="bz" title="Não perturbe"><i class="orb o-bz"></i><small>Não perturbe</small></div><div class="ow" data-s="off" title="Offline (aparecer offline)"><i class="orb o-off"></i><small>Offline</small></div></div><div class="pb" id="pbio"></div>
+<div id="pedit" hidden><input id="enm" type="text" maxlength="20" placeholder="Apelido (seu nome)"><input id="est" type="text" maxlength="40" placeholder="Mensagem pessoal (ex: estudando 📚)"><input id="emu" type="text" maxlength="60" placeholder="♫ Ouvindo agora (música, jogo...)"><textarea id="ebio" maxlength="200" placeholder="Sobre mim..."></textarea><div class="prow"><label class="btn">🖼 Banner<input id="ebn" type="file" accept="image/*" hidden></label><label class="btn">👤 Foto<input id="eav" type="file" accept="image/*" hidden></label><label>Cor <input id="eco" type="color" value="#3c7fb1"></label><button id="ebnx">Sem banner</button></div><div class="prow"><label>Cor do nome <input id="enc" type="color" value="#000000"></label><button id="encx" type="button">Sem cor</button></div><div class="lb2">Imagens de exibição</div><div id="egal"></div><div class="lb2">Cenas do perfil</div><div class="prow" id="escn"></div><button class="green" id="esv">Salvar perfil</button></div></div></div></div>
+<div id="setm" hidden><div id="sw"><div class="tb"><span>⚙ Configurações do MSN</span><i class="wb"><u class="x" id="scl">✕</u></i></div>
+<div class="stabs"><button class="stab on" data-p="sp_a" type="button">🎧 Áudio</button><button class="stab" data-p="sp_t" type="button">🖥 Tela</button><button class="stab" data-p="sp_m" type="button">💬 Mensagens</button><button class="stab" data-p="sp_r" type="button">🚪 Sala</button></div>
+<div class="spn on" id="sp_a">
+ <div class="srow"><span>🎤 Volume do microfone</span><label class="opt" id="mgBox" title="Aumente se seu amigo te ouve baixo"><input id="micGain" type="range" min="0.5" max="4" step="0.1" value="1.8" style="width:140px"></label></div>
+ <div class="srow"><span>🔔 Sons de notificação</span><input type="checkbox" id="sndOn" checked></div>
+<div class="srow"><span>📞 Som de entrar na chamada</span><span class="mus"><label class="btn">Escolher<input id="callSnd" type="file" accept="audio/*" hidden></label><button id="callTest" type="button">▶</button><button id="callRst" type="button" title="Voltar ao padrão">↺</button></span></div>
+</div>
+<div class="spn" id="sp_t">
+ <label class="srow"><span>Janelas de tela e câmera</span><select id="shareLayout"><option value="group">Uma janela para todas</option><option value="split">Uma janela por transmissão</option></select></label>
+ <div class="srow"><span>Qualidade do compartilhamento</span><select id="quality" title="Qualidade do compartilhamento"><option value="fhd">1080p • 30 fps (nítido)</option><option value="fhd60">1080p • 60 fps (fluido)</option><option value="hd">720p • 30 fps</option><option value="eco">480p • 15 fps (leve)</option></select></div>
+ <label class="srow" title="Marcado = envia o som. Na janela do Chrome marque &quot;Compartilhar áudio&quot; (aba ou sistema). Dica: use fones para ninguém ouvir eco."><span>🔊 Enviar som da tela</span><input type="checkbox" id="shareAudio" checked></label>
+</div>
+<div class="spn" id="sp_m">
+ <div class="srow"><span>Fonte</span><select id="mf_f"></select></div>
+ <div class="srow"><span>Tamanho</span><select id="mf_s"><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></div>
+ <div class="srow"><span>Estilo</span><span class="mus"><label class="opt"><input type="checkbox" id="mf_b"> <b>N</b></label><label class="opt"><input type="checkbox" id="mf_i"> <i>I</i></label><input type="color" id="mf_c" value="#000000" title="Cor do texto"><button id="mf_rst" type="button" title="Voltar ao padrão">↺</button></span></div>
+ <div id="mf_pv">Olá! É assim que seus amigos vão ver suas mensagens :)</div>
+ <label class="srow"><span>🕐 Mostrar hora nas mensagens</span><input type="checkbox" id="mf_t" checked></label>
+</div>
+<div class="spn" id="sp_r">
+ <div class="srow"><span>Sala atual: <b id="rm_cur"></b></span></div>
+ <div class="srow"><input id="rm_new" type="text" maxlength="24" placeholder="Nome de outra sala" style="flex:1"><button class="green" id="rm_go" type="button">Ir para a sala</button></div>
+ <div class="srow"><button class="red" id="rm_out" type="button">🚪 Sair da sala</button></div>
+ <small class="hint">Sair da sala volta para a tela de escolher sala. Sua conta e seu perfil continuam salvos.</small>
+</div>
+</div></div>
+<div id="gsetm" hidden><div id="gsw"><div class="tb"><span>⚙ Configurações do AeroChat</span><i class="wb"><u class="x" id="gscl">✕</u></i></div>
+<div class="stabs"><button class="stab on" data-p="gp_s" type="button">🔊 Som</button><button class="stab" data-p="sp_p" type="button">🎨 Aparência</button><button class="stab" data-p="gp_j" type="button">🎮 Jogos</button><button class="stab" data-p="sp_c" type="button">👤 Conta</button></div>
+<div class="spn on" id="gp_s">
+ <div class="srow"><span>🔊 Volume geral</span><span class="mus"><input id="g_vol" type="range" min="0" max="100" style="width:140px"><b id="g_vp">100%</b></span></div>
+ <label class="srow"><span>🔇 Mudo (todos os sons)</span><input type="checkbox" id="g_mut"></label>
+ <label class="srow"><span>🖥 Som ao entrar numa tela compartilhada</span><input type="checkbox" id="g_scs" checked></label>
+ <small class="hint">Microfone, sons de notificação, som de chamada e música ficam nas configurações do MSN (botão ⚙ dentro do MSN).</small>
+</div>
+<div class="spn" id="sp_p">
+ <div class="srow"><span>Tema</span><select id="theme" title="Tema"><option value="claro">Tema cinza claro</option><option value="escuro">Tema cinza escuro</option><option value="eco">Frutiger Eco</option></select></div>
+<div class="srow"><span>⊞ Ícone do Iniciar</span><select id="orbsel"><option value="azul">Azul (padrão)</option><option value="win">Verde</option></select></div>
+<div class="srow"><span>🖼 Fundo</span><select id="bgsel"><option value="bliss">Campo (original)</option><option value="win7">Windows 7</option><option value="vista">Windows Vista</option><option value="fruaero">Frutiger Aero</option><option value="cor">Cor sólida</option><option value="img">Minha imagem</option></select></div>
+<div class="srow"><label class="btn">Escolher imagem<input id="bgfile" type="file" accept="image/*" hidden></label><input type="color" id="bgcol" value="#3a8fd0" style="width:40px"></div>
+<div class="srow"><span>✨ Efeitos Frutiger Aero</span></div>
+<label class="srow"><span>🫧 Bolhas</span><input type="checkbox" id="fx_bub"></label><label class="srow"><span>☀ Brilho do sol</span><input type="checkbox" id="fx_sun"></label><label class="srow"><span>🌟 Faíscas</span><input type="checkbox" id="fx_spk"></label><label class="srow"><span>🦋 Borboleta</span><input type="checkbox" id="fx_bf"></label><label class="srow"><span>🌈 Raios de luz</span><input type="checkbox" id="fx_ray"></label>
+<div class="srow"><span>Intensidade</span><input type="range" id="fx_n" min="10" max="100" value="50" style="width:140px"></div>
+<div class="srow"><span>🪟 Vidro Aero (janelas transparentes)</span></div>
+<label class="srow"><span>Ativar vidro nas janelas e na barra de tarefas</span><input type="checkbox" id="gl_on"></label>
+<label class="srow"><span>Janela inteira transparente (brilho só nas letras)</span><input type="checkbox" id="gl_all" checked></label>
+<label class="srow"><span>Adaptar o vidro ao tema</span><input type="checkbox" id="gl_th" checked></label>
+<div class="srow"><span>Transparência</span><span class="mus"><input id="gl_t" type="range" min="0" max="100" value="55" style="width:140px"><b id="gl_tp">55%</b></span></div>
+<div class="srow"><span>Desfoque do vidro</span><span class="mus"><input id="gl_b" type="range" min="0" max="14" value="5" style="width:140px"><b id="gl_bp">5px</b></span></div>
+<small class="hint">Só a moldura, a barra de título, a barra de tarefas e o menu Iniciar ficam transparentes. O conteúdo das janelas continua normal. 0% = opaco, 100% = bem transparente.</small>
+</div>
+<div class="spn" id="gp_j">
+ <label class="srow"><span>🎮 Sons dos jogos</span><input type="checkbox" id="g_gsnd" checked></label>
+ <div class="srow"><span>Dificuldade padrão</span><select id="g_gdf"><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></div>
+ <small class="hint">Cada jogo também tem o menu "Dificuldade" na barra de cima.</small>
+</div>
+<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.3</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
+<div class="srow"><button id="exA" type="button">📤 Exportar conta</button><button id="outA" type="button">Sair da conta</button><button class="red" id="delA" type="button">Apagar conta</button></div></div>
+</div></div>
+<div class="pw" id="pwScr" hidden><div class="tb"><span>🖥 Telas compartilhadas</span><i class="wb"><u title="Recolher">–</u><u title="Maximizar">□</u><u class="x" title="Fechar janela">✕</u></i></div><div class="pchips" hidden></div><div class="pbody"></div></div>
+<div class="pw" id="pwCam" hidden><div class="tb"><span>📹 Câmeras</span><i class="wb"><u title="Recolher">–</u><u title="Maximizar">□</u><u class="x" title="Fechar janela">✕</u></i></div><div class="pchips" hidden></div><div class="pbody"></div></div>
+<div id="afm" hidden><div id="aw"><div class="tb"><span><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg>Adicionar contato</span><i class="wb"><u class="x" id="afcl">✕</u></i></div>
+<div class="afb"><div>Digite a <b>#</b> do seu amigo:</div>
+<input id="afin" type="text" maxlength="48" placeholder="#AeroChat" autocomplete="off">
+<small>A <b>#</b> é única de cada pessoa (é o usuário dela). O nome aparece sozinho quando ela estiver online.</small>
+<div style="font-size:12px">Sua #: <b id="afme"></b> <button id="afcp" type="button" style="padding:1px 8px;font-size:11px">📋 Copiar</button></div>
+<div id="afst" style="min-height:16px;font-weight:600"></div>
+<button class="green" id="afgo" type="button">Adicionar</button></div></div></div>
+<div id="hcard"></div>
+<div id="fxb"><div class="rays"></div><div class="sun"></div></div><canvas id="fxc"></canvas><div id="lbx" hidden></div><div id="toast"></div>
+<div id="audios" hidden></div>
+

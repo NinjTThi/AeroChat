@@ -1,0 +1,81 @@
+/* perfil */
+#me{cursor:pointer}.user{cursor:pointer}
+#profm{position:fixed;inset:0;background:rgba(0,20,50,.5);z-index:80;display:flex;align-items:center;justify-content:center}
+#pw{width:350px;max-width:94vw;max-height:94vh;overflow:auto;border:1px solid var(--bd);border-radius:8px 8px 0 0;background:var(--w2);color:var(--tx);box-shadow:0 8px 28px rgba(0,0,0,.6)}
+#pbn{height:115px;overflow:hidden}#pbn img{width:100%;height:100%;object-fit:cover;display:block}
+#pbd{padding:0 14px 14px}#pbd .fr{margin-top:-40px}
+#pbd h2{margin:6px 0 0;font-size:17px}#pbd .ps{color:var(--tx2);font-style:italic;margin:2px 0}
+#pbd .pb{white-space:pre-wrap;word-break:break-word;margin:8px 0;padding:8px;background:var(--in);border:1px solid var(--bd2);border-radius:3px;min-height:40px}
+#pedit{display:flex;flex-direction:column;gap:6px}#pedit[hidden]{display:none}
+#pedit textarea{font:12px "Segoe UI",Tahoma,sans-serif;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:2px;padding:4px 6px;resize:vertical;height:70px}
+.prow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#eco{vertical-align:middle;width:34px;height:24px;padding:0}
+
+/* ===== janela flutuante redimensionavel ===== */
+#app.win{inset:auto;border:1px solid var(--bd);border-radius:8px 8px 0 0;box-shadow:0 12px 44px rgba(0,20,60,.65),inset 0 0 0 1px rgba(255,255,255,.45);overflow:hidden}
+#app.win #tb{cursor:move}
+.rz{position:absolute;z-index:70;display:none}#app.win .rz{display:block}
+.rz-n{top:0;left:10px;right:10px;height:5px;cursor:ns-resize}.rz-s{bottom:0;left:10px;right:10px;height:6px;cursor:ns-resize}
+.rz-e{right:0;top:10px;bottom:10px;width:6px;cursor:ew-resize}.rz-w{left:0;top:10px;bottom:10px;width:6px;cursor:ew-resize}
+.rz-ne{top:0;right:0;width:12px;height:12px;cursor:nesw-resize}.rz-nw{top:0;left:0;width:12px;height:12px;cursor:nwse-resize}
+.rz-se{bottom:0;right:0;width:14px;height:14px;cursor:nwse-resize}.rz-sw{bottom:0;left:0;width:12px;height:12px;cursor:nesw-resize}
+#selfv{position:absolute}
+
+/* ===== botoes de vidro (Windows 7) ===== */
+button,label.btn{background:linear-gradient(rgba(255,255,255,.70),rgba(255,255,255,.34) 49%,rgba(176,208,238,.30) 50%,rgba(138,184,230,.50));border:1px solid rgba(48,78,118,.62);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 1px 2px rgba(0,25,70,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#17283f;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+button:hover,label.btn:hover{border-color:rgba(30,100,170,.85);box-shadow:0 0 8px 2px rgba(110,195,255,.75),inset 0 0 0 1px rgba(255,255,255,.8);background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.85),rgba(150,214,255,.35) 60%,rgba(150,214,255,0)),linear-gradient(rgba(255,255,255,.75),rgba(200,236,255,.40) 49%,rgba(120,200,255,.36) 50%,rgba(160,222,255,.58))}
+button:active{background:linear-gradient(rgba(120,170,220,.55),rgba(170,210,245,.45));box-shadow:inset 0 1px 3px rgba(0,30,80,.45)}
+button.green{border-color:rgba(40,125,28,.7);color:#0d4a05;background:linear-gradient(rgba(255,255,255,.68),rgba(214,248,190,.34) 49%,rgba(130,214,90,.38) 50%,rgba(112,205,70,.55))}
+button.green:hover{border-color:rgba(35,140,22,.9);box-shadow:0 0 8px 2px rgba(110,235,80,.75),inset 0 0 0 1px rgba(255,255,255,.8);background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.9),rgba(160,240,120,.4) 60%,rgba(160,240,120,0)),linear-gradient(rgba(255,255,255,.75),rgba(205,246,180,.42) 49%,rgba(120,220,80,.42) 50%,rgba(130,225,90,.62))}
+button.red{border-color:rgba(165,50,35,.7);color:#6d0e00;background:linear-gradient(rgba(255,255,255,.68),rgba(253,222,214,.34) 49%,rgba(240,140,120,.40) 50%,rgba(235,120,100,.55))}
+button.red:hover{border-color:rgba(190,40,25,.9);box-shadow:0 0 8px 2px rgba(255,110,90,.75),inset 0 0 0 1px rgba(255,255,255,.8);background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.9),rgba(255,160,140,.4) 60%,rgba(255,160,140,0)),linear-gradient(rgba(255,255,255,.75),rgba(255,214,205,.42) 49%,rgba(250,140,120,.42) 50%,rgba(250,150,130,.62))}
+html[data-theme=escuro] button,html[data-theme=escuro] label.btn{color:var(--tx);text-shadow:0 1px 1px rgba(0,0,0,.55);border-color:rgba(0,0,0,.65);background:linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.10) 49%,rgba(0,0,0,.10) 50%,rgba(130,170,220,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.35)}
+html[data-theme=escuro] button:hover,html[data-theme=escuro] label.btn:hover{background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),rgba(150,214,255,.22) 60%,rgba(150,214,255,0)),linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.16) 49%,rgba(60,110,170,.22) 50%,rgba(130,185,240,.38));color:#fff}
+html[data-theme=escuro] button.green{color:#d9ffc8;background:linear-gradient(rgba(255,255,255,.30),rgba(140,230,100,.14) 49%,rgba(40,130,20,.22) 50%,rgba(110,215,70,.38))}
+html[data-theme=escuro] button.red{color:#ffd9d2;background:linear-gradient(rgba(255,255,255,.30),rgba(250,150,130,.14) 49%,rgba(160,30,15,.24) 50%,rgba(240,110,90,.38))}
+.wb u{background:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,.28) 48%,rgba(160,195,230,.30) 52%,rgba(130,175,225,.50));border-color:rgba(48,78,118,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.wb u.x{background:linear-gradient(rgba(255,200,188,.50),rgba(228,100,80,.48) 48%,rgba(200,48,28,.46) 52%,rgba(240,120,90,.55));border-color:rgba(120,28,12,.5);color:#fff;text-shadow:0 0 3px rgba(110,0,0,.75),0 1px 1px rgba(110,0,0,.5)}
+.wb u:hover{box-shadow:0 0 8px 2px rgba(120,200,255,.85),inset 0 0 5px rgba(255,255,255,.8);filter:brightness(1.1)}
+.wb u.x:hover{border-color:rgba(122,16,5,.8);background:radial-gradient(circle 24px at 50% 30%,rgba(255,255,255,.55),transparent 70%),linear-gradient(rgba(255,176,155,.80),rgba(240,68,42,.82) 48%,rgba(208,30,8,.82) 52%,rgba(255,112,72,.85));box-shadow:0 0 10px 3px rgba(255,80,50,.8),inset 0 0 6px rgba(255,255,255,.8)}
+
+/* ===== molduras de avatar (estilo MSN) com luz girando ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.fr{--c1:#c4c4c4;--c2:#8d8d8d;--c3:#e6e6e6;--gc:transparent;position:relative;display:inline-block;flex:none;padding:3px;border-radius:7px;border:1px solid var(--c2);background:linear-gradient(160deg,var(--c3),var(--c1) 50%,var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 5px 1px var(--gc),0 1px 2px rgba(0,0,0,.3)}
+.fr.on,.fr.s-on{--c1:#5ed23d;--c2:#2a8c16;--c3:#b9f6a2;--gc:rgba(90,225,60,.45)}
+.fr.s-aw{--c1:#f6b72e;--c2:#b57300;--c3:#ffe28f;--gc:rgba(255,190,40,.45)}
+.fr.s-bz{--c1:#e6493c;--c2:#98180e;--c3:#ffa597;--gc:rgba(240,70,55,.45)}
+.fr .av{display:block;width:24px;height:24px;object-fit:cover;border:1px solid rgba(255,255,255,.85);border-radius:3px;background:#dfe4ee}
+.fr.big{padding:5px;border-radius:9px}.fr.big .av{width:84px;height:84px;border-radius:4px}
+.fr:after{content:"";display:none;position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 58%,rgba(255,255,255,.95) 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spin 6s steps(90) infinite}
+.fr.big:after{padding:5px}
+.fr.on:after,.fr.s-on:after,.fr.s-aw:after,.fr.s-bz:after{display:block}
+#me .fr .av{width:36px;height:36px}#selfv .fr .av{width:26px;height:26px}
+#me{gap:9px;padding:8px 10px}
+#setBtn{padding:0;width:24px;height:24px;font-size:14px;line-height:1;flex:none;border-radius:50%}
+.user{gap:7px;padding:2px 4px}
+
+/* ===== bolinhas de status (vidro) ===== */
+#pstat{display:flex;gap:14px;margin:8px 0 2px;align-items:flex-start;flex-wrap:wrap}
+.ow{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;user-select:none;min-width:44px}
+.ow small{font-size:10px;color:var(--tx2)}.ow.sel small{color:var(--tx);font-weight:600}
+.orb{display:block;position:relative;width:22px;height:22px;border-radius:50%;border:1px solid var(--o3);background:radial-gradient(circle at 50% 118%,var(--o1),transparent 62%),radial-gradient(circle at 50% 45%,var(--o2),var(--o3));box-shadow:inset 0 0 4px rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.35);transition:box-shadow .18s,transform .18s}
+.orb:before{content:"";position:absolute;left:14%;right:14%;top:6%;height:46%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.08))}
+.o-on{--o1:rgba(180,255,150,.95);--o2:rgba(80,205,50,.85);--o3:#1f7d0f}
+.o-aw{--o1:rgba(255,230,130,.95);--o2:rgba(246,172,30,.85);--o3:#b87400}
+.o-bz{--o1:rgba(255,160,140,.95);--o2:rgba(226,56,40,.85);--o3:#8f1308}
+.o-off{--o1:rgba(240,240,240,.95);--o2:rgba(165,165,165,.85);--o3:#6a6a6a}
+.ow:hover .orb{box-shadow:inset 0 0 4px #fff,0 0 9px 2px var(--o1);transform:scale(1.08)}
+.ow.sel .orb{box-shadow:inset 0 0 4px #fff,0 0 0 2px rgba(255,255,255,.9),0 0 0 3px var(--o3),0 0 10px 3px var(--o1)}
+
+/* ===== janela de configuracoes ===== */
+#setm,#gsetm{position:fixed;inset:0;background:rgba(0,20,50,.5);z-index:85;display:flex;align-items:center;justify-content:center}
+#sw,#gsw{width:410px;max-width:94vw;border:1px solid var(--bd);border-radius:8px 8px 0 0;background:var(--w2);color:var(--tx);box-shadow:0 8px 28px rgba(0,0,0,.6);overflow:hidden}
+.stabs{display:flex;gap:4px;padding:8px 8px 0}
+.stab{border-radius:4px 4px 0 0;border-bottom-color:transparent;padding:4px 12px}
+.stab.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 6px rgba(110,195,255,.7);font-weight:600}
+.spn{display:none;flex-direction:column;gap:14px;padding:14px 16px 18px;margin:0 8px 8px;border:1px solid var(--bd2);background:linear-gradient(var(--w1),var(--w2));min-height:150px}
+.spn.on{display:flex}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:default}
+.srow>span:first-child{flex:none}
+.srow select{max-width:210px}
+
