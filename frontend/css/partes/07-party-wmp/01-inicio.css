@@ -1,0 +1,37 @@
+
+/* Jukebox Party — visual de Media Player em verde (combina com o MSN) */
+#partyPanel.xw{width:min(440px,calc(100vw - 16px));background:linear-gradient(rgba(214,250,222,.93),rgba(104,190,128,.93));border-color:rgba(255,255,255,.8)}
+#partyPanel.xw:before{background:linear-gradient(118deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.08) 42%,transparent 43%)}
+#partyPanel.xw>.tb{background:linear-gradient(120deg,#ffffff70,#c6f0d0 45%,#f2fff4aa);border-bottom:1px solid #8cc79b88;color:#14452a}
+#partyPanel .party-body{padding:0;gap:0;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:linear-gradient(#f4fcf6,#d3ecdb);color:#1d4a30;font:12px "Segoe UI",Tahoma,sans-serif}
+#partyPanel .party-body p{margin:0}
+#partyPanel .p-nav{display:flex;align-items:center;gap:6px;padding:4px 7px;min-height:34px;background:linear-gradient(#f6fdf8,#d4ecdb);border-bottom:1px solid #a7d1b3}
+#partyPanel .p-info{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#2f6a46}
+#partyPanel button{font:inherit;color:#1d4a30;border:1px solid transparent;background:transparent;padding:4px 8px;border-radius:4px;white-space:nowrap;cursor:pointer}
+#partyPanel button:hover:not(:disabled){background:#e0f6e6;border-color:#8fcba2}
+#partyPanel button:disabled{opacity:.42;cursor:default}
+#partyPanel .p-add{width:28px;height:26px;padding:0;display:grid;place-items:center;border:1px solid #8fbf9f;background:linear-gradient(#fafffb,#d3ecdb);border-radius:4px}
+#partyPanel .p-add svg{width:14px;height:14px;fill:none;stroke:#237a45;stroke-width:2;stroke-linecap:round}
+#partyPanel .p-display{position:relative;height:118px;flex:none;display:grid;place-items:center;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 48% 56%,#2f7a4c,#12301f 67%,#07140d)}
+#partyPanel .p-note{font:bold 78px/1 Georgia,serif;color:#c9f3d5;text-shadow:0 1px 1px #fff,0 5px 16px #6fe39a90}
+#partyPanel .p-now{position:absolute;inset:0 0 auto;padding:6px 9px;background:#07140dc9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#partyPanel .p-empty{padding:18px;text-align:center;color:#3d6b52}
+#partyPanel .p-empty button{margin-top:10px;border-color:#8fbf9f;background:linear-gradient(#fafffb,#d3ecdb);padding:6px 14px}
+#partyPanel .party-tracks{list-style:none;margin:0;padding:5px;flex:1;min-height:56px;max-height:150px;overflow:auto;background:#f4fbf6;border-top:1px solid #a7d1b3}
+#partyPanel .party-tracks li{display:flex;margin:0;gap:2px}
+#partyPanel .party-tracks li button:first-child{flex:1;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
+#partyPanel .party-tracks li button[aria-current]{background:#d3f0dc;border-color:#9fd0ae;font-weight:600}
+#partyPanel .p-foot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 8px 7px;background:linear-gradient(#ecf9f0,#c9e5d2);border-top:1px solid #9fc8ac}
+#partyPanel .p-seekrow{display:flex;gap:7px;align-items:center;width:100%}
+#partyPanel .p-seekrow input{flex:1;min-width:0}#partyPanel .p-time{min-width:66px;text-align:right;color:#2f6a46}
+#partyPanel input[type=range]{accent-color:#2f9a52;height:12px;margin:0}
+#partyPanel .p-ctl{display:flex;gap:3px;align-items:center;justify-content:center;max-width:100%}
+#partyPanel .p-ctl>button{border:1px solid #9fc8ac;background:linear-gradient(#fafffb,#d6ecdd);color:#237a45;padding:3px 7px}
+#partyPanel .p-ctl>.p-play{width:36px;height:36px;border-radius:50%;padding:0;color:#fff;font-size:15px;text-shadow:0 1px 2px #134;background:linear-gradient(#a6e8b3,#2f9a4f 50%,#0b6b2f 51%,#47d170);box-shadow:inset 0 0 0 2px #f2fff499}
+#partyPanel .p-ctl>.p-play:hover:not(:disabled){background:linear-gradient(#bff5c9,#37ae5a 50%,#0f7d38 51%,#66e08b)}
+#partyPanel .p-vol{display:flex;align-items:center;gap:4px;margin-left:6px}#partyPanel .p-vol input{width:clamp(48px,16vw,92px)}
+#partyPanel .p-vol .p-mute{border:1px solid #9fc8ac;background:linear-gradient(#fafffb,#d6ecdd);padding:3px 6px}
+#partyPanel .p-vol output{min-width:26px;color:#2f6a46;font-size:11px}
+#partyPanel .party-web{background:#d3ecdb}
+.ti.party-ti{font-size:19px;color:#eafff0;text-shadow:0 1px 2px #0a3a1c}
+.ti.party-ti.on{background:linear-gradient(#a4ddb451,#1f6a3470 52%,#7fcf9b71)}

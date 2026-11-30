@@ -1,0 +1,9 @@
+/* barra de tarefas: mais transparente e discreta */
+#tbar{background:linear-gradient(rgba(255,255,255,.30),rgba(150,195,235,.16) 45%,rgba(30,80,150,.18) 50%,rgba(90,150,215,.20))!important;-webkit-backdrop-filter:blur(7px)!important;backdrop-filter:blur(7px)!important;border-top:1px solid rgba(255,255,255,.45)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 -1px 8px rgba(0,40,100,.18)!important}
+#tbar:before{display:none!important;animation:none!important}
+.ti.on{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.3)!important;box-shadow:none!important}
+.ti:hover{box-shadow:inset 0 0 5px rgba(255,255,255,.35)!important;border-color:rgba(255,255,255,.4)!important}
+.ti.on:after{background:rgba(190,225,255,.8)!important;box-shadow:none!important}
+#tray{text-shadow:0 0 3px rgba(0,40,90,.6)!important}#sdk{opacity:.5}
+#orb{background:url("../assets/imagens/geral/416a17d5f9e3ae1c2e8d.png") center/contain no-repeat!important;border:0!important;box-shadow:none!important;font-size:0!important;width:44px;height:44px;margin:-8px 4px 0 2px;filter:drop-shadow(0 1px 3px rgba(0,30,90,.55))}
+#orb:hover{filter:brightness(1.15) drop-shadow(0 0 6px #7cf)!important}

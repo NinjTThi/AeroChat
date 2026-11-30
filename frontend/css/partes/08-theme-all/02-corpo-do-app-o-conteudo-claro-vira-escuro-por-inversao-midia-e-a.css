@@ -1,0 +1,5 @@
+/* corpo do app: o conteudo claro vira escuro por inversao; midia e apps ja escuros ficam como estao */
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window){background-color:#d2cfca;border-color:var(--frbd);color:#111;filter:var(--INV)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) :is(canvas,video,img,.sol,.pal2,.pcb,iframe){filter:var(--INV)}
+html[data-theme=escuro] .xw .xb :is(.npg,.ex-ct,.ex-ad,.cl-sd,.cl-nv,.cl-mn){background-color:#dcd9d4}
+html[data-theme=escuro] .xw .xb.media-window,html[data-theme=escuro] .xw .xb.gallery-window{background:var(--w3);color:var(--tx);border-color:var(--frbd)}

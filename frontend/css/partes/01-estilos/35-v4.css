@@ -1,0 +1,10 @@
+/* ===== v4 ===== */
+.gbd{display:grid;grid-template-columns:repeat(8,var(--q,46px))}
+.gbd i{width:var(--q,46px);height:var(--q,46px);display:grid;place-items:center;font-style:normal;cursor:pointer;position:relative;filter:none!important}
+.gbd i.s{box-shadow:inset 0 0 0 3px #5fe05f,inset 0 0 14px #4f4}
+.gbd i.m:after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(80,230,90,.8);box-shadow:0 0 10px #4f4}
+.gst{font:13px "Segoe UI",sans-serif;color:#fff;text-shadow:0 1px 2px #000;padding:4px 8px}
+.xw{max-width:100vw;max-height:calc(100vh - 44px);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#fxb .sun,#fxb .rays,#fxb .sun:before{will-change:transform,opacity}
+.gmn{display:flex;gap:2px;padding:2px 4px;background:linear-gradient(#fafcff,#e4ebf5);border-bottom:1px solid #b9c4d2;font:12px "Segoe UI",sans-serif;color:#000;flex:none;width:100%}
+.gmn span{padding:1px 8px;border:1px solid transparent;border-radius:2px;cursor:default}.gmn span:hover{background:linear-gradient(#f3faff,#cde9fb);border-color:#9fd0f0}

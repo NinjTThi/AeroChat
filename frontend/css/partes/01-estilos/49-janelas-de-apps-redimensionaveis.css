@@ -1,0 +1,8 @@
+/* janelas de apps redimensionaveis */
+.xw .rz{display:block}.xw .rz-n{right:60px}.xw .rz-ne{width:8px;height:8px}.xw.mx .rz{display:none}
+.dm .dl,.dm .dr{width:clamp(70px,15%,150px);padding:30px 6px}
+.xb>.sol{min-height:0!important}
+.snw{container-type:size}.snw canvas{width:min(100cqw,100cqh);height:min(100cqw,100cqh);max-width:none;max-height:none}
+.pcv{position:relative;display:inline-block;line-height:0;margin:0 8px 8px 0}
+.pgh{position:absolute;width:6px;height:6px;background:#000;border:1px solid #fff;z-index:2}
+.pgh-e{right:-7px;top:50%;margin-top:-3px;cursor:ew-resize}.pgh-s{bottom:-7px;left:50%;margin-left:-3px;cursor:ns-resize}.pgh-se{right:-7px;bottom:-7px;cursor:nwse-resize}

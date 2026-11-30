@@ -1,0 +1,13 @@
+/* ===== bolinhas de status (vidro) ===== */
+#pstat{display:flex;gap:14px;margin:8px 0 2px;align-items:flex-start;flex-wrap:wrap}
+.ow{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;user-select:none;min-width:44px}
+.ow small{font-size:10px;color:var(--tx2)}.ow.sel small{color:var(--tx);font-weight:600}
+.orb{display:block;position:relative;width:22px;height:22px;border-radius:50%;border:1px solid var(--o3);background:radial-gradient(circle at 50% 118%,var(--o1),transparent 62%),radial-gradient(circle at 50% 45%,var(--o2),var(--o3));box-shadow:inset 0 0 4px rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.35);transition:box-shadow .18s,transform .18s}
+.orb:before{content:"";position:absolute;left:14%;right:14%;top:6%;height:46%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.08))}
+.o-on{--o1:rgba(180,255,150,.95);--o2:rgba(80,205,50,.85);--o3:#1f7d0f}
+.o-aw{--o1:rgba(255,230,130,.95);--o2:rgba(246,172,30,.85);--o3:#b87400}
+.o-bz{--o1:rgba(255,160,140,.95);--o2:rgba(226,56,40,.85);--o3:#8f1308}
+.o-off{--o1:rgba(240,240,240,.95);--o2:rgba(165,165,165,.85);--o3:#6a6a6a}
+.ow:hover .orb{box-shadow:inset 0 0 4px #fff,0 0 9px 2px var(--o1);transform:scale(1.08)}
+.ow.sel .orb{box-shadow:inset 0 0 4px #fff,0 0 0 2px rgba(255,255,255,.9),0 0 0 3px var(--o3),0 0 10px 3px var(--o1)}
+

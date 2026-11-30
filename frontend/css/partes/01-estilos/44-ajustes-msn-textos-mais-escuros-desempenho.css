@@ -1,0 +1,10 @@
+/* ===== ajustes: MSN, textos mais escuros, desempenho ===== */
+.c7 button,.c7d span{-webkit-text-stroke:.3px #000;paint-order:stroke fill}
+.xw .nsv{color:#000;text-shadow:none;-webkit-text-stroke:.3px #000}
+#app.amin{animation:wmin .18s ease-in forwards;pointer-events:none}
+#app.appmin{display:none!important}
+#app.aopen{animation:wopen .24s cubic-bezier(.2,.9,.3,1.12)}
+#sm7{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(135deg,rgba(206,232,253,.95),rgba(98,166,228,.94) 50%,rgba(46,106,186,.95));will-change:transform,opacity}
+#sm7.warm{visibility:visible!important;opacity:.01!important;pointer-events:none!important;transition:none!important}
+#fly{will-change:transform,opacity}
+

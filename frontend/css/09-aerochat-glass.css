@@ -1,0 +1,64 @@
+
+/* VIDRO AERO (leve): tinta no proprio fundo da janela (barato) + desfoque so na faixa da barra de titulo */
+html.glass{
+ --gt1:238,247,255;--gt2:184,214,242;--gt3:156,196,236;--gsh:.34;
+ --gh:0 0 2px rgba(255,255,255,.95),0 0 5px rgba(240,246,255,.75);
+ --gk1:40,80,124;--gk2:16,38,74;
+}
+html.glass.glth[data-theme=escuro]{--gt1:104,122,148;--gt2:66,84,112;--gt3:46,60,86;--gsh:.12;--gk1:40,46,58;--gk2:14,17,24;--gh:0 0 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.6)}
+html.glass.glth[data-theme=eco]{--gt1:226,255,251;--gt2:150,230,222;--gt3:118,212,204;--gk1:40,108,118;--gk2:14,62,78}
+html.glass #partyPanel.xw{--gt1:224,252,231;--gt2:132,208,154;--gt3:104,186,130}
+html.glass :is(.xw,.pw:not(#chat),#app.win,#partyPanel.xw,#login,#pw,#sw,#gsw,#aw){background:linear-gradient(115deg,rgba(255,255,255,var(--gsh)) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,calc(var(--gsh)*.4)) 63%,rgba(255,255,255,0) 78%),linear-gradient(rgba(var(--gt1),var(--ga)),rgba(var(--gt2),var(--ga)) 44px,rgba(var(--gt3),var(--ga)))!important}
+html.glass :is(#pw,#sw,#gsw,#aw){position:relative;isolation:isolate}
+html.glass :is(.pw,#chat.pw){isolation:isolate}
+html.glass :is(.xw,.pw:not(#chat),#app.win,#login,#pw,#sw,#gsw,#aw):before{
+ content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;height:36px!important;
+ z-index:-1!important;border-radius:9px 9px 0 0!important;pointer-events:none!important;background:none!important;box-shadow:none!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important}
+
+/* 3) barras de titulo viram parte do vidro */
+html.glass :is(.xw,.pw:not(#chat),#login,#pw,#sw,#gsw,#aw,#chat.dk,#app.win)>.tb,
+html.glass[data-theme=escuro] :is(.xw,.pw:not(#chat),#login,#pw,#sw,#gsw,#aw,#chat.dk,#app.win)>.tb,
+html.glass[data-theme=eco] :is(.xw,.pw:not(#chat),#login,#pw,#sw,#gsw,#aw,#chat.dk,#app.win)>.tb,
+html.glass #partyPanel.xw>.tb{background:none!important;border-bottom:0!important;box-shadow:none!important}
+html.glass[data-theme=eco] #partyPanel.xw>.tb,html.glass #partyPanel.xw>.tb{color:#10361f}
+
+/* 4) barra de tarefas: vidro escuro como no Windows 7 */
+html.glass #tbar{
+ background:
+  linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.07) 48%,rgba(255,255,255,0) 50%),
+  linear-gradient(115deg,rgba(255,255,255,.10) 0,rgba(255,255,255,0) 38%,rgba(255,255,255,.07) 60%,rgba(255,255,255,0) 75%),
+  linear-gradient(rgba(var(--gk1),var(--gat)),rgba(var(--gk2),var(--gat)))!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important;
+ border-top:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(0,0,0,.25),0 -1px 7px rgba(0,20,50,.28)!important}
+html.glass #tbar .ti.on{background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.07) 50%,rgba(255,255,255,.14))!important;border-color:rgba(255,255,255,.42)!important}
+html.glass #tbar #tray,html.glass #tbar #clk{color:#fff;text-shadow:0 0 4px rgba(0,20,50,.85),0 1px 1px rgba(0,0,0,.6)!important}
+
+/* 5) menu Iniciar e miniaturas da barra: tambem vidro (painel branco da esquerda continua opaco) */
+html.glass #sm7{
+ background:
+  linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),
+  linear-gradient(rgba(var(--gk1),var(--gat)),rgba(var(--gk2),var(--gat)))!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important;
+ border-color:rgba(255,255,255,.55)!important;
+ box-shadow:0 0 0 1px rgba(0,25,70,.6),0 10px 30px rgba(0,25,70,.55),inset 0 0 0 1px rgba(255,255,255,.25)!important}
+html.glass #sm7:before{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,0) 30%)!important}
+html.glass #tp{
+ background:linear-gradient(rgba(var(--gt1),calc(var(--ga) + .12)),rgba(var(--gt2),calc(var(--ga) + .12)))!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important}
+
+/* ===== janela inteira transparente: so as letras ganham brilho claro ===== */
+html.glass.glall :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw){text-shadow:var(--gh)}
+/* desfoque so na faixa do titulo, taskbar e menu iniciar (blur na janela inteira travava) */
+html.glass.glall #app.win:after{background:none!important;box-shadow:none!important}
+html.glass.glall :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw) :is(#top,#me,#msgs,#cbody,.afb,#pbd,.stabs,.spn,.pad){background:none!important;box-shadow:none!important}
+html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) #me small{color:#3d536b!important}
+/* lista de contatos: cinza-azulado claro (menos branco) */
+html.glass.glall:not([data-theme=escuro]):not([data-theme=eco]) #app.win #side,html.glass.glall:not(.glth) #app.win #side{background:rgba(214,225,238,.88)!important}
+/* sem adaptar ao tema: vidro azul classico com texto escuro em qualquer tema */
+html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw){--tx:#17283d;--tx2:#3d536b;--btx:#1a2f4a;--in:#fbfbfc;--hov:#e6edf5;--w1:#f6f7f8;--w2:#e6eaee;--w3:#d3d9e0;--bd:#7f9bb8;--bd2:#c2cfdc;color:#17283d}
+html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#aw,#login,#pw,#sw,#gsw)>.tb,html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) :is(#app.win,#aw,#login,#pw,#sw,#gsw)>.tb>span{color:#1a2f4a;text-shadow:0 0 3px #fff,0 0 7px rgba(255,255,255,.85),0 1px 0 rgba(255,255,255,.6)}
+
+/* performance: com desfoque ligado, para o sol/raios animados (atras do vidro eles refazem o blur a cada quadro e travavam) */
+html.glblur #fxb .sun,html.glblur #fxb .rays,html.glblur #fxb .sun:before,html.glblur #fxb:after{animation:none!important;will-change:auto!important}

@@ -1,0 +1,8 @@
+/* ===== atividade ao lado do perfil (corta texto longo) ===== */
+.user small,#mest{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user>div{min-width:0}
+/* ===== cameras ===== */
+#cams{display:flex;gap:6px;flex-wrap:wrap;flex:none;max-height:36%;overflow:auto}#cams:empty{display:none}
+#cams .tile{flex:0 0 200px;display:flex;flex-direction:column;min-width:0}
+#cams .tile video{display:block;width:100%;height:120px;max-height:none;object-fit:cover;background:#000}
+#cams #cam_me video{transform:scaleX(-1)}
+#app.focus #cams{display:none}

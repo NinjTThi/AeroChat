@@ -1,0 +1,16 @@
+/* desempenho: sem animacao pesada */
+.fr:after{animation:spin 6s steps(72) infinite}@media (prefers-reduced-motion:reduce){.fr:after{animation:none}}
+#fxb .rays{filter:none!important}
+html.fx-ray #fxb .rays,html.fx-sun #fxb .sun{animation-duration:14s!important}
+/* conversa: janela separada */
+html #chat.pw{position:fixed;z-index:54;display:flex;flex-direction:column;padding:0 7px 7px;min-width:260px;min-height:170px;flex:none;background:var(--frame);border:1px solid var(--frbd);border-radius:9px}
+html #chat.pw>.ctb{margin:0 -7px;padding:0 0 0 10px;height:28px;flex:none;background:none;border:0;cursor:move}
+html #chat.pw.min{min-height:0;height:auto!important}#chat.pw.min>.ctb{cursor:pointer}
+#cbody{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;padding:6px;background:linear-gradient(var(--w1),var(--w2));border:1px solid var(--bd);box-shadow:0 0 0 1px var(--frhi)}
+#chat .rz{display:block}#chat .rz-n{right:40px}
+html.fsmode #chat{display:none!important}
+#main{position:relative}
+#screens:not(:empty){flex:1 1 0!important;min-height:0}
+#mh{display:none;margin:auto;padding:22px 34px;text-align:center;color:var(--tx2);line-height:1.5;border-radius:14px;border:1px solid rgba(255,255,255,.75);background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.2));box-shadow:inset 0 1px 0 #fff,0 4px 18px rgba(0,40,100,.18)}
+#mh b{display:block;font-size:15px;color:var(--tx);margin-bottom:4px}
+#main:not(:has(.tile)) #mh{display:block}

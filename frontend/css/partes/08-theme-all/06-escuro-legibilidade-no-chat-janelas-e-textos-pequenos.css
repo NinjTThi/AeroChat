@@ -1,0 +1,17 @@
+/* ---------- ESCURO: legibilidade no chat, janelas e textos pequenos ---------- */
+html[data-theme=escuro]{--tx2:#c4c9d1;--fr1:rgba(108,127,156,.96);--fr2:rgba(68,88,118,.95);--fr3:rgba(50,66,92,.96);--ba1:rgba(98,122,158,.96);--ba2:rgba(68,92,130,.95);--ba3:rgba(50,74,110,.95)}
+html[data-theme=escuro] ::placeholder{color:#aab1bb;opacity:1}
+html[data-theme=escuro] a{color:#8ec5ff}html[data-theme=escuro] a:visited{color:#c1a8ff}
+html[data-theme=escuro] .fil a{color:#8ec5ff}
+html[data-theme=escuro] #st{color:#ff9d8f!important}
+html[data-theme=escuro] #warn{background:#4d4830;border-color:#8c8552;color:#ffeaa0}
+html[data-theme=escuro] .msg .bub>b{color:#d4d9e0}
+html[data-theme=escuro] .msg time{color:#aab1bb}
+html[data-theme=escuro] #typing{color:#a9cbee}
+html[data-theme=escuro] #pend u,html[data-theme=escuro] .msg.fail:after{color:#ff9d8f}
+html[data-theme=escuro] #mest{color:#e3ebf6}
+html[data-theme=escuro] button.green{color:#fff;text-shadow:0 1px 2px rgba(0,30,0,.85)}
+html[data-theme=escuro] button.red{color:#fff;text-shadow:0 1px 2px rgba(40,0,0,.85)}
+html[data-theme=escuro] #sm7 .smr,html[data-theme=escuro] #sm7 .smr *{text-shadow:0 1px 3px rgba(0,0,0,.95)}
+html[data-theme=escuro] #sm7{background:linear-gradient(135deg,rgba(70,92,125,.96),rgba(44,66,100,.96) 50%,rgba(30,48,80,.97))}
+html[data-theme=escuro] #sm7 .smoff{color:#fff}

@@ -1,0 +1,2 @@
+// brilho que segue o mouse nos botoes (estilo Windows 7)
+{let hb=null,hr=null,hx=0,hy=0,hq=0;document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('button,label.btn');if(!b){hb=null;return}if(b!==hb){hb=b;hr=b.getBoundingClientRect()}hx=e.clientX-hr.left;hy=e.clientY-hr.top;if(hq)return;hq=requestAnimationFrame(()=>{hq=0;if(!hb)return;hb.style.setProperty('--mx',hx+'px');hb.style.setProperty('--my',hy+'px')})},{passive:true})}

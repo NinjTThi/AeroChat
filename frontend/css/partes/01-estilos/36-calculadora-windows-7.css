@@ -1,0 +1,6 @@
+/* calculadora Windows 7 */
+.c7{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:46px repeat(6,minmax(30px,1fr));gap:5px;padding:8px;flex:1;width:100%;background:#eef2f8}
+.c7d{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;font:26px "Segoe UI",sans-serif;padding:0 8px;color:#000;background:#fff;border:1px solid #8a97a8;border-radius:3px;box-shadow:inset 0 1px 3px rgba(0,0,0,.25);position:relative}
+.c7m{position:absolute;left:6px;bottom:1px;font:11px "Segoe UI",sans-serif;font-style:normal;color:#555}
+.c7 button{padding:0;font:15px "Segoe UI",sans-serif;color:#000;border:1px solid #7a8899;border-radius:3px;background:linear-gradient(#fdfeff,#e6ecf4 49%,#d3dbe7 50%,#e4ebf3);box-shadow:inset 0 0 0 1px #fff;text-shadow:none}
+.c7 button:hover{border-color:#3c7fb1;background:linear-gradient(#f7fcff,#dff1fe 49%,#bfe2fb 50%,#d6eefd)}

@@ -1,0 +1,8 @@
+/* ===== emoticons MSN ===== */
+.emo{width:22px;height:22px;vertical-align:-6px}
+#emoPop{grid-template-columns:repeat(10,1fr);max-width:calc(100% - 12px)}
+#emoPop img{width:26px;height:26px;padding:1px}
+#emoBtn img{width:20px;height:20px}
+
+@media(max-width:700px){#app{grid-template-rows:auto auto auto 1fr}#side{display:flex;margin:0;border-radius:0;max-height:34vh}}
+

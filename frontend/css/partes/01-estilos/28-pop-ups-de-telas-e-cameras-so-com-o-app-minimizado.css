@@ -1,0 +1,19 @@
+/* ===== pop-ups de telas e cameras (so com o app minimizado) ===== */
+.pw{position:fixed;z-index:51;display:flex;flex-direction:column;min-width:260px;min-height:170px;color:var(--tx)}
+.pw>.tb{cursor:move}
+.pw .pchips{flex:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 6px;background:linear-gradient(var(--w1),var(--w2));border:1px solid var(--bd);border-bottom-color:var(--bd2)}
+.pw .pchips button{padding:1px 10px;font-size:11px;border-radius:11px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw .pchips button.chip:not(.on){opacity:.5}
+.pw .pchips button.chip.on{font-weight:600;box-shadow:0 0 6px rgba(110,195,255,.9),inset 0 0 0 1px rgba(255,255,255,.85)}
+.pw .pbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:#0e1115;border:1px solid var(--bd)}
+.pw #screens,.pw #cams{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow:auto!important;display:flex;flex-wrap:wrap!important;gap:2px;padding:0;align-content:stretch}
+.pw #screens:empty,.pw #cams:empty{display:none}
+.pw .tile{flex:1 1 170px!important;min-width:0;min-height:90px;max-width:none;display:flex;flex-direction:column;padding:0;border:0;border-radius:0;background:#000}
+.pw .tile>:first-child{margin:0;padding:3px 8px}
+.pw .tile video{flex:1 1 0!important;min-height:0;width:100%;height:auto!important;max-height:none!important;object-fit:contain!important;background:#000}
+.pw .tile>:first-child input[type=range]{width:70px}
+.pw.max{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
+.pw.min{height:auto!important;min-height:0}.pw.min>:not(.tb){display:none}
+.pw .rz{display:block}.pw.max .rz,.pw.min .rz{display:none}
+.pw .rz-n{right:60px}.pw .rz-ne{width:8px;height:8px}
+

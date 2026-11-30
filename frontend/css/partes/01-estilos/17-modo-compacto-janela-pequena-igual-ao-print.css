@@ -1,0 +1,14 @@
+/* ===== modo compacto (janela pequena, igual ao print) ===== */
+#app.compact{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
+#app.compact #tb,#app.compact #top,#app.compact #side,#app.compact #main{grid-column:1}
+#app.compact #top{padding:5px 6px}
+#app.compact #side{display:flex;margin:6px;max-height:none}
+#app.compact.chatpop #side{margin-bottom:38px}
+#app.compact #main{padding:0 6px;gap:0}
+#app.compact #cDock{display:none!important}
+#app.compact #chat.pop{left:6px!important;right:6px!important;width:auto!important}
+#app.compact #chat.pop.collapsed{top:auto!important;bottom:6px!important}
+#app.compact #chat.pop:not(.collapsed){top:auto!important;bottom:6px!important;height:min(380px,72%)!important}
+#app.compact #selfv{left:12px;bottom:46px}
+#app.compact #screens .tile{flex:1 1 100%}
+#app.compact #screens .tile video{max-height:28vh}

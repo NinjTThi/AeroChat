@@ -1,0 +1,18 @@
+
+/* VIDRO AERO (leve): tinta no proprio fundo da janela (barato) + desfoque so na faixa da barra de titulo */
+html.glass{
+ --gt1:238,247,255;--gt2:184,214,242;--gt3:156,196,236;--gsh:.34;
+ --gh:0 0 2px rgba(255,255,255,.95),0 0 5px rgba(240,246,255,.75);
+ --gk1:40,80,124;--gk2:16,38,74;
+}
+html.glass.glth[data-theme=escuro]{--gt1:104,122,148;--gt2:66,84,112;--gt3:46,60,86;--gsh:.12;--gk1:40,46,58;--gk2:14,17,24;--gh:0 0 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.6)}
+html.glass.glth[data-theme=eco]{--gt1:226,255,251;--gt2:150,230,222;--gt3:118,212,204;--gk1:40,108,118;--gk2:14,62,78}
+html.glass #partyPanel.xw{--gt1:224,252,231;--gt2:132,208,154;--gt3:104,186,130}
+html.glass :is(.xw,.pw:not(#chat),#app.win,#partyPanel.xw,#login,#pw,#sw,#gsw,#aw){background:linear-gradient(115deg,rgba(255,255,255,var(--gsh)) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,calc(var(--gsh)*.4)) 63%,rgba(255,255,255,0) 78%),linear-gradient(rgba(var(--gt1),var(--ga)),rgba(var(--gt2),var(--ga)) 44px,rgba(var(--gt3),var(--ga)))!important}
+html.glass :is(#pw,#sw,#gsw,#aw){position:relative;isolation:isolate}
+html.glass :is(.pw,#chat.pw){isolation:isolate}
+html.glass :is(.xw,.pw:not(#chat),#app.win,#login,#pw,#sw,#gsw,#aw):before{
+ content:""!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;height:36px!important;
+ z-index:-1!important;border-radius:9px 9px 0 0!important;pointer-events:none!important;background:none!important;box-shadow:none!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important}
+

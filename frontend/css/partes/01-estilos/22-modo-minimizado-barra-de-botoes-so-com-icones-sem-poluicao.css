@@ -1,0 +1,17 @@
+/* ===== modo minimizado: barra de botoes so com icones (sem poluicao) ===== */
+#app.compact #top{gap:4px;padding:4px 6px}
+#app.compact #top button{padding:3px 0;width:32px;text-align:center;font-size:14px;line-height:1.25}
+#app.compact #top button .tx{display:none}
+#app.compact #tb>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* =====================================================================
+   AERO (Windows 7): barras de titulo, moldura de vidro e botoes de legenda
+   ===================================================================== */
+:root{--fr1:rgba(240,247,253,.94);--fr2:rgba(198,223,245,.92);--fr3:rgba(170,203,234,.93);--frbd:rgba(16,34,58,.82);--frhi:rgba(255,255,255,.66);--glow:0 1px 0 rgba(255,255,255,.55);
+ --frame:linear-gradient(var(--fr1),var(--fr2) 44px,var(--fr3))}
+html[data-theme=escuro]{--fr1:rgba(132,152,180,.95);--fr2:rgba(76,98,128,.94);--fr3:rgba(54,72,98,.95);--frbd:rgba(0,0,0,.9);--frhi:rgba(255,255,255,.3);--glow:0 1px 1px rgba(0,0,0,.6)}
+#toast{z-index:90}
+.tb,#top,#me,.tile>:first-child,.wb u{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{--ba1:rgba(241,247,253,.96);--ba2:rgba(201,221,241,.94);--ba3:rgba(174,203,232,.94)}
+html[data-theme=escuro]{--ba1:rgba(109,140,182,.96);--ba2:rgba(77,108,151,.95);--ba3:rgba(58,86,125,.95)}
+

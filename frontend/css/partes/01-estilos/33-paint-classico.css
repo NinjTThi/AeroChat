@@ -1,0 +1,11 @@
+/* paint classico */
+.pm{display:flex;gap:2px;padding:2px 3px;background:#c0c0c0;border-bottom:1px solid #808080;box-shadow:0 1px #fff;flex:none}.pm span{padding:2px 9px;cursor:default}.pm span:hover{background:#000080;color:#fff}
+.pr{flex:1;display:flex;min-height:0;background:#c0c0c0}.pl{width:62px;padding:5px 4px;display:flex;flex-direction:column;gap:6px;flex:none}
+.pt2{display:grid;grid-template-columns:repeat(2,26px);gap:0}.pt2 .pt{width:26px;height:26px;padding:0;display:grid;place-items:center;border:2px solid;border-color:#fff #808080 #808080 #fff;border-radius:0;background:#c0c0c0;box-shadow:none}
+.pt2 .pt.on{border-color:#808080 #fff #fff #808080;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/2px 2px}.pt2 .pt:active{transform:none}
+.po{width:52px;height:66px;border:2px solid;border-color:#808080 #fff #fff #808080;display:flex;flex-direction:column;justify-content:space-around;padding:4px 3px}.po .pz{padding:3px 4px;display:flex;align-items:center}.po .pz i{display:block;width:100%;background:#000}.po .pz.on{background:#000080}.po .pz.on i{background:#fff}
+.pcw{flex:1;min-width:0;overflow:auto;background:#808080;padding:3px;border:2px solid;border-color:#808080 #fff #fff #808080}.pcw canvas{display:block;background:#fff;cursor:crosshair;touch-action:none}
+.pf{display:flex;gap:6px;padding:3px 5px;background:#c0c0c0;flex:none;border-top:1px solid #fff}.pcb{position:relative;width:34px;height:34px;border:2px solid;border-color:#808080 #fff #fff #808080;flex:none}
+.pcb i{position:absolute;width:15px;height:15px;border:1px solid #000;box-shadow:0 0 0 1px #fff}.pcb .pbg{right:3px;bottom:3px}.pcb .pfg{left:3px;top:3px;z-index:1}
+.pal2{display:grid;grid-template-columns:repeat(14,16px);grid-auto-rows:16px;border:2px solid;border-color:#808080 #fff #fff #808080}.pal2 b{border:1px solid;border-color:#808080 #fff #fff #808080;cursor:default}
+.ps{padding:2px 6px;background:#c0c0c0;border-top:1px solid #808080;flex:none;color:#000}

@@ -1,0 +1,13 @@
+/* tela cheia: livre, sem barra, com mini janela estilo MSN */
+#screens #sc_me{flex:0 0 340px}#screens #sc_me video{flex:none;height:190px}
+#screens .tile:fullscreen>:first-child{display:none}
+#screens .tile:fullscreen video,#screens #sc_me:fullscreen video{flex:1;height:auto;width:100%;min-height:0;max-height:none;object-fit:contain}
+.tile:fullscreen .fsv{display:none}
+.fsp{display:none;position:absolute;right:16px;bottom:16px;width:270px;z-index:9;flex-direction:column;border:1px solid var(--bd);border-radius:6px 6px 0 0;box-shadow:0 4px 16px rgba(0,0,0,.7);background:var(--w2);color:var(--tx);opacity:.97}
+.tile:fullscreen .fsp{display:flex}
+.fsp .tb{cursor:default;padding:3px 3px 3px 8px;font-size:12px}
+.fsp.new.min .tb{animation:fl .6s infinite alternate}@keyframes fl{to{background:#ffb347}}
+.fsp .bd{padding:6px;display:flex;flex-direction:column;gap:5px}.fsp.min .bd{display:none}
+.fsp .row{display:flex;gap:4px;align-items:center}.fsp .row input{flex:1;min-width:0}
+.fsm{height:100px;overflow:auto;background:var(--in);border:1px solid var(--bd2);padding:3px 5px;font-size:11px}
+.fsp input[type=text]{width:100%}

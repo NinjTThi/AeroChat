@@ -1,0 +1,14 @@
+/* ---------- ECO ---------- */
+html[data-theme=eco] .xw,html[data-theme=eco] #partyPanel.xw{background:linear-gradient(#e2fffb,#a9ece4 44px,#8edcd3);border-color:#2f6f9a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 30px rgba(0,50,80,.55)}
+html[data-theme=eco] .xw:not(.share-source)>.tb,html[data-theme=eco] .xw>.tb{background:linear-gradient(#f4fffd,#bff4ec 55%,#8edcd3);color:#0b2a3a;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-theme=eco] .xw>.tb>span{color:#0b2a3a;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-theme=eco] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window){border-color:#2f6f9a;filter:hue-rotate(-34deg)}
+html[data-theme=eco] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) :is(canvas,video,img,.sol,.pal2,.pcb,iframe){filter:hue-rotate(34deg)}
+html[data-theme=eco] .xw .xb.media-window,html[data-theme=eco] .xw .xb.gallery-window{background:var(--w1);color:var(--tx);border-color:#2f6f9a}
+html[data-theme=eco] #sm7 .sml{background:rgba(240,255,252,.96)}
+html[data-theme=eco] .smi{color:#173039}html[data-theme=eco] .smi:hover{background:linear-gradient(#f0fffc,#bff4ec);border-color:#6fcfc4}
+html[data-theme=eco] #sm7 .smsr{background:linear-gradient(#effffc,#bff4ec)}
+html[data-theme=eco] #tp,html[data-theme=eco] #fly{background:linear-gradient(rgba(240,255,252,.96),rgba(168,232,224,.96));border-color:#2f6f9a;color:#173039}
+html[data-theme=eco] #ctx{background:linear-gradient(rgba(245,255,253,.98),rgba(190,240,232,.98));border-color:#2f6f9a;color:#173039}
+html[data-theme=eco] #ctx .ci:hover{background:linear-gradient(#f0fffc,#bff4ec);border-color:#6fcfc4}
+html[data-theme=eco] #fly .fh{background:linear-gradient(#f4fffd,#a9ece4);border-bottom-color:#6fcfc4}

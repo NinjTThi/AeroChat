@@ -1,0 +1,7 @@
+/* 3) barras de titulo viram parte do vidro */
+html.glass :is(.xw,.pw:not(#chat),#login,#pw,#sw,#gsw,#aw,#chat.dk,#app.win)>.tb,
+html.glass[data-theme=escuro] :is(.xw,.pw:not(#chat),#login,#pw,#sw,#gsw,#aw,#chat.dk,#app.win)>.tb,
+html.glass[data-theme=eco] :is(.xw,.pw:not(#chat),#login,#pw,#sw,#gsw,#aw,#chat.dk,#app.win)>.tb,
+html.glass #partyPanel.xw>.tb{background:none!important;border-bottom:0!important;box-shadow:none!important}
+html.glass[data-theme=eco] #partyPanel.xw>.tb,html.glass #partyPanel.xw>.tb{color:#10361f}
+

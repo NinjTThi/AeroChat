@@ -1,0 +1,12 @@
+
+.crop-ov{position:fixed;inset:0;z-index:60000;background:rgba(0,20,50,.55)}
+.crop-win{z-index:60001;left:50%;top:50%;transform:translate(-50%,-50%);max-width:96vw}
+.crop-body{padding:10px;background:linear-gradient(#f4f9fe,#d9e8f6);border:1px solid #7f9bb8;color:#1d3b57;font:12px "Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px}
+.crop-body canvas{display:block;border:1px solid #5d7e9e;border-radius:3px;cursor:grab;touch-action:none;background:#0b1520;max-width:100%}
+.crop-body canvas:active{cursor:grabbing}
+.crop-ctl{display:flex;align-items:center;gap:8px;width:100%}.crop-ctl input{flex:1;accent-color:#2f8bbd}
+.crop-body small{color:#4a6a86;text-align:center}
+.crop-act{display:flex;gap:8px;justify-content:flex-end;width:100%}
+.crop-act button{font:12px "Segoe UI",sans-serif;padding:5px 14px;border:1px solid #7f9bb8;border-radius:4px;background:linear-gradient(#fff,#d5e5f3);color:#1d3b57;cursor:pointer}
+.crop-act button:hover{background:linear-gradient(#fff,#bfdcf3);border-color:#4f86b8}
+.crop-act .cok{background:linear-gradient(#a6d4f5,#4f93cf 50%,#2a72b4 51%,#58b4ec);color:#fff;text-shadow:0 1px 1px #135;border-color:#2a6aa0}

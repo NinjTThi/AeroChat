@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AeroChat: atualizar com HTML do Claude",
+      "type": "process",
+      "command": "python",
+      "args": ["${workspaceFolder}/atualizar_site.py"],
+      "problemMatcher": [],
+      "group": {"kind": "build", "isDefault": true}
+    }
+  ]
+}

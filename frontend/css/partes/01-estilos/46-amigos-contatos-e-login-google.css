@@ -1,0 +1,55 @@
+/* ===== amigos (#), contatos e login Google ===== */
+#findrow{display:flex;gap:4px;align-items:center;margin:6px}
+#findrow #find{margin:0;flex:1;width:auto;min-width:0}
+#addFr{padding:0;width:26px;height:24px;flex:none;border-radius:50%;font-size:12px;line-height:1}
+.fhint{margin:10px 8px;padding:8px;border:1px dashed var(--bd2);border-radius:4px;color:var(--tx2);font-size:11px;text-align:center}
+#afm{position:fixed;inset:0;background:rgba(0,20,50,.5);z-index:50000;display:flex;align-items:center;justify-content:center}
+#aw{width:400px;max-width:94vw;border:1px solid var(--frbd);border-radius:9px;padding:0 7px 7px;background:var(--frame);color:var(--tx);box-shadow:inset 0 0 0 1px var(--frhi),0 8px 28px rgba(0,0,0,.6);overflow:hidden}
+#aw>.tb{margin:0 -7px;padding:0 0 0 10px;background:none;border:0;box-shadow:none;height:28px;flex:none}
+.afb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--bd2);background:linear-gradient(var(--w1),var(--w2))}
+.afb input[type=text]{width:100%;font-size:14px;padding:6px 8px}
+.afb small{font-size:11px;color:var(--tx2)}
+#chatBtn{display:none}#app.chatoff #chatBtn{display:inline-block}
+#app.compact #cMin{display:none!important}
+#gmsg{font-size:11px;margin-top:6px;color:var(--tx2);text-align:left}
+.cwh{flex:none;width:100%;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(#fafdff,#d9e8f7);border-bottom:1px solid #9fbbd8}
+.cwme{display:flex;align-items:center;gap:6px;font-size:12px;color:#1c3a5c}.cwme b{font-size:14px;color:#0d4a8a}
+.cwsr{display:flex;gap:6px}.cwsr input{flex:1;min-width:0;border-radius:10px;padding:3px 10px}
+.cwg{flex:1;min-height:0;width:100%;overflow:auto;padding:4px 10px 10px;background:linear-gradient(#fbfdff,#e8f1fa)}
+.cwgh{font-weight:600;color:#1c4a80;margin:10px 0 6px;font-size:12px}
+.cwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.cwt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 6px;border:1px solid transparent;border-radius:5px;cursor:pointer;text-align:center;min-width:0;transition:box-shadow .4s ease-out,background .4s ease-out,border-color .4s ease-out}
+.cwt:hover{background:linear-gradient(#f3faff,#cdeaff);border-color:#9fd0f0;box-shadow:0 0 8px rgba(110,195,255,.6),inset 0 0 6px rgba(255,255,255,.8);transition-duration:.12s}
+.cwt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#10243e}
+.cwt small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#4a6b8a}
+.cwt.off{opacity:.72}
+.cwt .fr.big{padding:4px}.cwt .fr.big .av{width:60px;height:60px}
+.cws{flex:none;width:100%;padding:3px 10px;font-size:11px;color:#34557b;border-top:1px solid #aab6c5;background:linear-gradient(#f4f7fb,#dfe6f0)}
+.cwg .fhint{color:#4a6b8a;border-color:#9fbbd8}
+#ftip{position:fixed;z-index:2147482000;width:264px;max-width:calc(100vw - 16px);pointer-events:none;visibility:hidden;opacity:0;transform:translateY(6px);padding:10px 12px;border:1px solid rgba(35,65,105,.6);border-radius:9px;color:#10243e;font:12px "Segoe UI",Tahoma,sans-serif;background:linear-gradient(rgba(255,255,255,.95),rgba(232,243,253,.93) 45%,rgba(196,219,241,.93));box-shadow:0 10px 30px rgba(0,25,70,.42),inset 0 0 0 1px rgba(255,255,255,.7);transition:opacity .15s ease,transform .18s ease,visibility 0s linear .18s}
+#ftip.show{visibility:visible;opacity:1;transform:none;transition:opacity .15s ease,transform .18s ease,visibility 0s}
+html[data-theme=escuro] #ftip{color:#fff;border-color:#000;background:linear-gradient(rgba(120,132,150,.97),rgba(62,70,84,.96) 50%,rgba(40,46,58,.97))}
+#ftip .ftt{display:flex;gap:9px;align-items:center;margin-bottom:6px}
+#ftip .ftb{font-weight:700;font-size:14px;word-break:break-word}
+#ftip .fts{font-size:11px;opacity:.75;word-break:break-word}
+#ftip .ftl{font-weight:600;margin:2px 0;word-break:break-word}
+#ftip .ftm{color:#9a5200;margin:2px 0;word-break:break-word}
+html[data-theme=escuro] #ftip .ftm{color:#ffc46b}
+#ftip .ftbio{white-space:pre-wrap;word-break:break-word;margin:6px 0 2px;padding:6px 8px;background:rgba(255,255,255,.55);border:1px solid rgba(60,90,125,.35);border-radius:4px}
+html[data-theme=escuro] #ftip .ftbio{background:rgba(0,0,0,.28);border-color:rgba(0,0,0,.5)}
+#ftip .ftf{margin-top:6px;font-size:10.5px;opacity:.7}
+.fw{min-width:300px}
+.fw .xb.fwb{padding:0;gap:0;justify-content:flex-start;align-items:stretch;background:linear-gradient(#f4f9ff,#dbe9f7);color:#10243e;overflow:auto;font:12px "Segoe UI",Tahoma,sans-serif}
+.fwbn{height:96px;flex:none;overflow:hidden}.fwbn img{width:100%;height:100%;object-fit:cover;display:block}
+.fwhd{padding:0 14px 6px;flex:none}.fwhd .fr{margin-top:-42px}
+.fwhd h2{margin:6px 0 0;font-size:18px;word-break:break-word}
+.fwsub{color:#4a6b8a;font-size:12px}
+.fwtag{display:flex;align-items:center;gap:6px;margin:4px 0}.fwtag b{color:#0d4a8a;font-size:13px}
+.fwst{display:flex;align-items:center;gap:6px;margin:6px 0;font-weight:600;word-break:break-word}
+.fwst .orb{width:14px;height:14px;flex:none}
+.fwmu{color:#7a4a00;margin:2px 0;word-break:break-word}
+.fwsec{padding:8px 14px 0;flex:none}.fwsec h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#34557b}
+.fwbio{white-space:pre-wrap;word-break:break-word;padding:8px;background:#fff;border:1px solid #b5cde6;border-radius:3px;min-height:44px;max-height:140px;overflow:auto}
+.fwgrid{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.fwgrid span:nth-child(odd){color:#4a6b8a}
+.fwact{display:flex;gap:6px;padding:12px 14px 14px;margin-top:auto;flex:none}.fwact button{flex:1}
+

@@ -1,0 +1,30 @@
+
+#top #leaveRoom{white-space:nowrap}
+#chat:is(.dk,.pw)>.ctb{cursor:grab;touch-action:none}
+#chat .ctb:active{cursor:grabbing}
+#chat.pw{z-index:8850!important}
+.share-source[data-kind=camera] .tile.cam>div:first-child{display:none}
+.camera-ended video{opacity:.45}
+.camera-waiting:not(.camera-ended)::after{content:"Aguardando imagem da câmera…";position:absolute;inset:45% 0 auto;text-align:center;color:white;pointer-events:none}
+.camera-ended::after{content:"Câmera desconectada";position:absolute;inset:45% 0 auto;text-align:center;color:white;pointer-events:none}
+#pwScr:has(.tile.focus),.share-source:has(.tile.focus){z-index:24000!important}
+.tile.focus video{flex:1;min-height:0;width:100%;height:100%;object-fit:contain;max-height:none!important}
+#pwScr .pbody .tile.focus>div:first-child,.share-source .tile.focus>div:first-child{display:none!important}
+#floatingCams{position:fixed;right:12px;top:12px;z-index:40000;display:flex;flex-direction:column;gap:6px;max-height:80vh;overflow:auto;max-width:22vw}
+#floatingCams[hidden]{display:none}
+#floatingCams figure{position:relative;margin:0;border:1px solid #9eb5ca;border-radius:5px;overflow:hidden;background:#101722;width:clamp(82px,16vw,195px);box-shadow:0 2px 9px #0009}
+#floatingCams video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#floatingCams figcaption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 5px;background:#101722;color:#fff;font:11px "Segoe UI",sans-serif}
+#msgs .chat-attachment{display:block;width:min(100%,420px);margin:6px 0;border-radius:5px}
+#msgs video.chat-attachment{max-height:300px;background:#0f1822}
+#msgs .chat-attachment[hidden]{display:none}
+.party-web video,.party-web audio{width:100%;max-height:235px}
+.media-shell,.gallery-window .gl{color:var(--tx);background:var(--w1);font:12px "Segoe UI",Tahoma,sans-serif}
+.media-shell .media-nav,.media-shell .media-tools,.gallery-window .gl-nav,.gallery-window .gl-top,.media-shell .media-footer,.gallery-window .gl-st{background:linear-gradient(var(--w1),var(--w2));border-color:var(--bd2)}
+.media-shell .media-library nav,.gallery-window .gl-pn{background:linear-gradient(var(--w1),var(--w2));border-color:var(--bd2);color:var(--tx)}
+.media-shell .media-results table,.gallery-window .gl-sc,.media-shell .media-queue{background:var(--in);color:var(--tx)}
+.media-shell .media-results th,.gallery-window .gl-gh{background:linear-gradient(var(--w1),var(--w2));color:var(--tx2);border-color:var(--bd2)}
+.media-shell .media-results td,.media-shell .media-queue{border-color:var(--bd2)}
+.media-shell .media-library nav button:is(.on,:hover),.gallery-window .gl-pn .gallery-tree:is(.on,:hover),.media-results tr.selected td,.gallery-window .gl-c.on{background:var(--w2);border-color:var(--bd)}
+.media-shell .media-tools button,.gallery-window .gl-nav button:not(.nav-arrow){color:var(--tx);font-size:12px;padding:3px 9px}
+.media-shell[data-mode=compact] .media-footer{background:linear-gradient(var(--w1),var(--w2));color:var(--tx)}

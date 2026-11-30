@@ -1,0 +1,22 @@
+/* botoes de legenda: grupo unico preso ao topo, como no Windows 7 */
+html .wb{display:flex;gap:0;flex:none;align-self:flex-start;margin:0 6px 0 8px;border:1px solid var(--frbd);border-top:0;border-radius:0 0 6px 6px;background:rgba(255,255,255,.25);box-shadow:0 1px 0 rgba(255,255,255,.4)}
+html .wb u{position:relative;display:block;flex:none;box-sizing:border-box;width:27px;height:19px;margin:0;padding:0;font-size:0;line-height:0;color:transparent;text-shadow:none;
+ border:0;border-left:1px solid rgba(16,34,58,.5);border-radius:0;
+ background:linear-gradient(rgba(255,255,255,.80),rgba(255,255,255,.44) 48%,rgba(150,185,225,.36) 52%,rgba(112,158,214,.64));
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:none;backdrop-filter:none;filter:none;transition:box-shadow .15s,filter .15s}
+html .wb u:first-child{border-left:0;border-radius:0 0 0 5px}html .wb u:last-child{border-radius:0 0 5px 0}html .wb u:only-child{border-radius:0 0 5px 5px}html .wb u:hover{z-index:2}
+html .wb u.x{width:44px;border-left-color:rgba(60,10,4,.65);
+ background:linear-gradient(rgba(255,216,206,.88),rgba(236,132,110,.82) 46%,rgba(204,54,32,.94) 52%,rgba(226,100,72,.96));box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+html .wb u:hover{filter:brightness(1.13);box-shadow:0 0 8px 2px rgba(120,200,255,.95),inset 0 0 5px rgba(255,255,255,.9)}
+html .wb u.x:hover{filter:brightness(1.06);border-color:inherit;background:linear-gradient(rgba(255,196,178,.96),rgba(248,98,72,.96) 46%,rgba(222,36,12,.98) 52%,rgba(255,130,86,1));box-shadow:0 0 10px 3px rgba(255,80,50,.9),inset 0 0 6px rgba(255,255,255,.85)}
+html .wb u:active{filter:brightness(.9)}
+html .wb u:after{content:"";position:absolute;inset:0;background:var(--gl) center/16px 16px no-repeat}
+html .wb u[data-g=min]{--gl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Crect%20x%3D%273%27%20y%3D%279%27%20width%3D%2710%27%20height%3D%273.6%27%20rx%3D%271.2%27%20fill%3D%27white%27%20stroke%3D%27%231c2c3d%27%20stroke-width%3D%271.1%27/%3E%3C/svg%3E")}
+html .wb u[data-g=max]{--gl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Crect%20x%3D%273.4%27%20y%3D%273.6%27%20width%3D%279.2%27%20height%3D%278.4%27%20fill%3D%27none%27%20stroke%3D%27%231c2c3d%27%20stroke-width%3D%273.4%27/%3E%3Crect%20x%3D%273.4%27%20y%3D%273.6%27%20width%3D%279.2%27%20height%3D%278.4%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.5%27/%3E%3Crect%20x%3D%272.7%27%20y%3D%272.9%27%20width%3D%2710.6%27%20height%3D%272.6%27%20fill%3D%27white%27/%3E%3C/svg%3E")}
+html .wb u[data-g=res]{--gl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M6%205V2.8h7.4v7.2H11%27%20fill%3D%27none%27%20stroke%3D%27%231c2c3d%27%20stroke-width%3D%273.2%27/%3E%3Cpath%20d%3D%27M6%205V2.8h7.4v7.2H11%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.3%27/%3E%3Crect%20x%3D%272.8%27%20y%3D%276%27%20width%3D%277.4%27%20height%3D%277.4%27%20fill%3D%27none%27%20stroke%3D%27%231c2c3d%27%20stroke-width%3D%273.2%27/%3E%3Crect%20x%3D%272.8%27%20y%3D%276%27%20width%3D%277.4%27%20height%3D%277.4%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.3%27/%3E%3Crect%20x%3D%272.2%27%20y%3D%275.4%27%20width%3D%278.6%27%20height%3D%272.4%27%20fill%3D%27white%27/%3E%3C/svg%3E")}
+html .wb u.x{--gl:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M4%204L12%2012M12%204L4%2012%27%20stroke%3D%27%231c2c3d%27%20stroke-width%3D%274.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M4%204L12%2012M12%204L4%2012%27%20stroke%3D%27white%27%20stroke-width%3D%272.7%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E")}
+html .ctb .wb,html .fsp .wb{margin-right:3px}
+html .ctb .wb u{width:23px;height:19px}html .fsp .wb u{width:23px;height:16px}
+html .ctb .wb u.x,html .fsp .wb u.x{width:36px}
+html .ctb .wb u:after,html .fsp .wb u:after{background-size:13px 13px}
+

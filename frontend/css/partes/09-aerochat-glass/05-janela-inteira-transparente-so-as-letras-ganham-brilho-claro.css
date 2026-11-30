@@ -1,0 +1,6 @@
+/* ===== janela inteira transparente: so as letras ganham brilho claro ===== */
+html.glass.glall :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw){text-shadow:var(--gh)}
+/* desfoque so na faixa do titulo, taskbar e menu iniciar (blur na janela inteira travava) */
+html.glass.glall #app.win:after{background:none!important;box-shadow:none!important}
+html.glass.glall :is(#app.win,#chat.pw,#aw,#login,#pw,#sw,#gsw) :is(#top,#me,#msgs,#cbody,.afb,#pbd,.stabs,.spn,.pad){background:none!important;box-shadow:none!important}
+html.glass:is(:not(.glth),:not([data-theme=escuro]):not([data-theme=eco])) #me small{color:#3d536b!important}

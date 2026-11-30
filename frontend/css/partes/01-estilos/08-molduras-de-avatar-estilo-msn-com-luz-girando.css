@@ -1,0 +1,17 @@
+/* ===== molduras de avatar (estilo MSN) com luz girando ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.fr{--c1:#c4c4c4;--c2:#8d8d8d;--c3:#e6e6e6;--gc:transparent;position:relative;display:inline-block;flex:none;padding:3px;border-radius:7px;border:1px solid var(--c2);background:linear-gradient(160deg,var(--c3),var(--c1) 50%,var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 5px 1px var(--gc),0 1px 2px rgba(0,0,0,.3)}
+.fr.on,.fr.s-on{--c1:#5ed23d;--c2:#2a8c16;--c3:#b9f6a2;--gc:rgba(90,225,60,.45)}
+.fr.s-aw{--c1:#f6b72e;--c2:#b57300;--c3:#ffe28f;--gc:rgba(255,190,40,.45)}
+.fr.s-bz{--c1:#e6493c;--c2:#98180e;--c3:#ffa597;--gc:rgba(240,70,55,.45)}
+.fr .av{display:block;width:24px;height:24px;object-fit:cover;border:1px solid rgba(255,255,255,.85);border-radius:3px;background:#dfe4ee}
+.fr.big{padding:5px;border-radius:9px}.fr.big .av{width:84px;height:84px;border-radius:4px}
+.fr:after{content:"";display:none;position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 58%,rgba(255,255,255,.95) 84%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spin 6s steps(90) infinite}
+.fr.big:after{padding:5px}
+.fr.on:after,.fr.s-on:after,.fr.s-aw:after,.fr.s-bz:after{display:block}
+#me .fr .av{width:36px;height:36px}#selfv .fr .av{width:26px;height:26px}
+#me{gap:9px;padding:8px 10px}
+#setBtn{padding:0;width:24px;height:24px;font-size:14px;line-height:1;flex:none;border-radius:50%}
+.user{gap:7px;padding:2px 4px}
+

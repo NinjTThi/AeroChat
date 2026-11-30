@@ -1,0 +1,10 @@
+/* xadrez (Chess Titans) */
+.xz{perspective:1100px;padding:0!important;justify-content:flex-start!important;gap:0!important;background:radial-gradient(ellipse at 30% 10%,#6fe3f2,#1f9ccd 35%,#1c6aa8 60%,#2a9d7e 100%)!important}
+.xz .gst{margin:6px 0 0;text-align:center;width:100%}
+.xz .gbd{--q:56px;margin:14px auto 0;transform:rotateX(40deg);transform-style:preserve-3d;border:20px solid #cfc8b4;border-radius:4px;box-shadow:inset 0 0 0 2px #8f8872,0 40px 40px -8px rgba(0,30,60,.55);background:#b8b29c}
+.xz .gbd i{transform-style:preserve-3d}
+.xz .gbd i.l{background:radial-gradient(circle at 30% 25%,#fffdf4,#dcd7c6 60%,#c9c3b0)}
+.xz .gbd i.d{background:radial-gradient(circle at 30% 25%,#b3ad98,#807a68 65%,#6d6858)}
+.xz .gbd i b{display:block;font-weight:400;font-size:calc(var(--q)*.92);line-height:1;transform-origin:50% 88%;transform:rotateX(-40deg) translateZ(1px);filter:drop-shadow(0 5px 2px rgba(0,0,0,.4));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:"Segoe UI Symbol","Arial Unicode MS",sans-serif}
+.xz b.w{background-image:linear-gradient(#fff,#dfe2e7 50%,#8f949d);-webkit-text-stroke:.7px #505560}
+.xz b.k{background-image:linear-gradient(#7b7e86,#222428 45%,#000);-webkit-text-stroke:.7px #000}

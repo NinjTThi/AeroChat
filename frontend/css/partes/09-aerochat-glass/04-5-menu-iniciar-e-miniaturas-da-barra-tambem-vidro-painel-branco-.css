@@ -1,0 +1,13 @@
+/* 5) menu Iniciar e miniaturas da barra: tambem vidro (painel branco da esquerda continua opaco) */
+html.glass #sm7{
+ background:
+  linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),
+  linear-gradient(rgba(var(--gk1),var(--gat)),rgba(var(--gk2),var(--gat)))!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important;
+ border-color:rgba(255,255,255,.55)!important;
+ box-shadow:0 0 0 1px rgba(0,25,70,.6),0 10px 30px rgba(0,25,70,.55),inset 0 0 0 1px rgba(255,255,255,.25)!important}
+html.glass #sm7:before{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,0) 30%)!important}
+html.glass #tp{
+ background:linear-gradient(rgba(var(--gt1),calc(var(--ga) + .12)),rgba(var(--gt2),calc(var(--ga) + .12)))!important;
+ -webkit-backdrop-filter:var(--gbf,none)!important;backdrop-filter:var(--gbf,none)!important}
+

@@ -1,0 +1,4 @@
+/* cobrinha */
+.snh{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font:600 13px "Segoe UI",sans-serif;color:#10375e;background:linear-gradient(rgba(255,255,255,.85),rgba(190,225,250,.8) 50%,rgba(150,200,240,.8) 51%,rgba(210,236,255,.85));border-bottom:1px solid #6a9ac8;flex:none}
+.snh .sttl{font-size:16px;letter-spacing:.5px;text-shadow:0 1px 0 #fff}.snh b{font-size:15px;color:#0a6a1a}
+.snw{flex:1;display:grid;place-items:center;padding:10px;min-height:0}.snw canvas{max-width:100%;max-height:100%;border-radius:10px;border:3px solid #fff;box-shadow:0 0 0 1px #4d86b8,0 6px 18px rgba(0,50,110,.5),0 0 22px rgba(120,220,255,.6);cursor:pointer}

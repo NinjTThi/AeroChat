@@ -1,0 +1,87 @@
+
+/* ===== TEMAS EM TODOS OS APPS (claro / escuro / eco) ===== */
+:root{--INV:invert(1) hue-rotate(180deg)}
+/* ---------- ESCURO ---------- */
+html[data-theme=escuro] .xw,html[data-theme=escuro] #partyPanel.xw{background:linear-gradient(var(--fr1),var(--fr2) 44px,var(--fr3));border-color:var(--frbd);box-shadow:inset 0 0 0 1px var(--frhi),0 10px 30px rgba(0,0,0,.7)}
+html[data-theme=escuro] .xw:before{background:linear-gradient(118deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.02) 42%,transparent 43%)}
+html[data-theme=escuro] .xw:not(.share-source)>.tb,html[data-theme=escuro] .xw>.tb{background:linear-gradient(var(--fr1),var(--fr2) 55%,var(--fr3));color:#fff;text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.8)}
+html[data-theme=escuro] .xw>.tb>span{color:#fff;text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.8)}
+/* corpo do app: o conteudo claro vira escuro por inversao; midia e apps ja escuros ficam como estao */
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window){background-color:#d2cfca;border-color:var(--frbd);color:#111;filter:var(--INV)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) :is(canvas,video,img,.sol,.pal2,.pcb,iframe){filter:var(--INV)}
+html[data-theme=escuro] .xw .xb :is(.npg,.ex-ct,.ex-ad,.cl-sd,.cl-nv,.cl-mn){background-color:#dcd9d4}
+html[data-theme=escuro] .xw .xb.media-window,html[data-theme=escuro] .xw .xb.gallery-window{background:var(--w3);color:var(--tx);border-color:var(--frbd)}
+/* Media Player / Galeria (ja escuros): corrige textos e campos claros */
+html[data-theme=escuro] .xb.media-window input,html[data-theme=escuro] .xb.gallery-window input{background:var(--in);color:var(--tx);border-color:var(--bd2)}
+html[data-theme=escuro] .xb.media-window input::placeholder,html[data-theme=escuro] .xb.gallery-window input::placeholder{color:var(--tx2)}
+html[data-theme=escuro] .xb.media-window :is(p.media-empty,.gl-em),html[data-theme=escuro] .xb.gallery-window :is(p.media-empty,.gl-em){color:#c9d2dd}
+html[data-theme=escuro] .xb.gallery-window label,html[data-theme=escuro] .xb.media-window label{color:var(--tx)}
+html[data-theme=escuro] .xb.gallery-window span.cn,html[data-theme=escuro] .xb.media-window span.cn{color:#e8f0fa;text-shadow:0 1px 1px #000}
+html[data-theme=escuro] .xb.media-window button,html[data-theme=escuro] .xb.gallery-window button,html[data-theme=escuro] .xb.gallery-window label.btn{color:var(--tx)}
+html[data-theme=escuro] .xb :is(.ex-nv.nav-arrow){color:#dce8f5}
+/* dentro do app invertido, os controles voltam ao visual claro (a inversao os deixa escuros) */
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window){--w1:#f4f4f5;--w2:#dcdde0;--w3:#bfc1c6;--bd:#8b8e95;--bd2:#c3c5ca;--tx:#23262b;--tx2:#5b6068;--in:#fff;--hov:#e8eaee}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button,html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) label.btn{background:linear-gradient(rgba(255,255,255,.70),rgba(255,255,255,.34) 49%,rgba(176,208,238,.30) 50%,rgba(138,184,230,.50));border:1px solid rgba(48,78,118,.62);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 1px 2px rgba(0,25,70,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#17283f;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button:hover,html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) label.btn:hover{border-color:rgba(30,100,170,.85);box-shadow:0 0 8px 2px rgba(110,195,255,.75),inset 0 0 0 1px rgba(255,255,255,.8);background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.85),rgba(150,214,255,.35) 60%,rgba(150,214,255,0)),linear-gradient(rgba(255,255,255,.75),rgba(200,236,255,.40) 49%,rgba(120,200,255,.36) 50%,rgba(160,222,255,.58))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button:active{background:linear-gradient(rgba(120,170,220,.55),rgba(170,210,245,.45));box-shadow:inset 0 1px 3px rgba(0,30,80,.45)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button.green{border-color:rgba(40,125,28,.7);color:#0d4a05;background:linear-gradient(rgba(255,255,255,.68),rgba(214,248,190,.34) 49%,rgba(130,214,90,.38) 50%,rgba(112,205,70,.55))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button.green:hover{border-color:rgba(35,140,22,.9);box-shadow:0 0 8px 2px rgba(110,235,80,.75),inset 0 0 0 1px rgba(255,255,255,.8);background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.9),rgba(160,240,120,.4) 60%,rgba(160,240,120,0)),linear-gradient(rgba(255,255,255,.75),rgba(205,246,180,.42) 49%,rgba(120,220,80,.42) 50%,rgba(130,225,90,.62))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button.red{border-color:rgba(165,50,35,.7);color:#6d0e00;background:linear-gradient(rgba(255,255,255,.68),rgba(253,222,214,.34) 49%,rgba(240,140,120,.40) 50%,rgba(235,120,100,.55))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) button.red:hover{border-color:rgba(190,40,25,.9);box-shadow:0 0 8px 2px rgba(255,110,90,.75),inset 0 0 0 1px rgba(255,255,255,.8);background:radial-gradient(circle 46px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.9),rgba(255,160,140,.4) 60%,rgba(255,160,140,0)),linear-gradient(rgba(255,255,255,.75),rgba(255,214,205,.42) 49%,rgba(250,140,120,.42) 50%,rgba(250,150,130,.62))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=checkbox]{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin:0;vertical-align:middle;cursor:pointer;border:1px solid rgba(48,78,118,.7);border-radius:2px;background:linear-gradient(rgba(255,255,255,.85),rgba(210,228,245,.45) 50%,rgba(170,200,232,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);transition:box-shadow .15s,border-color .15s}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=checkbox]:hover{border-color:rgba(30,100,170,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 6px 1px rgba(110,195,255,.85)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=checkbox]:checked{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M3.2 7.6l2.7 2.9 5.9-6.6' fill='none' stroke='%231d4f91' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(rgba(255,255,255,.85),rgba(210,228,245,.45) 50%,rgba(170,200,232,.5))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:20px;margin:0;cursor:pointer}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]:focus{outline:0}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]::-webkit-slider-runnable-track{height:6px;border:1px solid rgba(60,90,125,.65);border-radius:3px;background:linear-gradient(rgba(110,140,175,.40),rgba(255,255,255,.55));box-shadow:inset 0 1px 2px rgba(0,30,70,.3)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:19px;margin-top:-7px;border:1px solid rgba(48,78,118,.75);border-radius:3px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.4) 49%,rgba(170,205,238,.4) 50%,rgba(130,180,232,.6));box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 1px 2px rgba(0,25,70,.3);transition:box-shadow .15s}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]:hover::-webkit-slider-thumb,html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]:active::-webkit-slider-thumb{border-color:rgba(30,100,170,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 7px 2px rgba(110,195,255,.9)}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]::-moz-range-track{height:6px;border:1px solid rgba(60,90,125,.65);border-radius:3px;background:linear-gradient(rgba(110,140,175,.40),rgba(255,255,255,.55))}
+html[data-theme=escuro] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) input[type=range]::-moz-range-thumb{width:9px;height:17px;border:1px solid rgba(48,78,118,.75);border-radius:3px;background:linear-gradient(rgba(255,255,255,.9),rgba(130,180,232,.6))}
+/* ---------- menus e paineis do sistema (escuro) ---------- */
+html[data-theme=escuro] #sm7 .sml{background:rgba(38,41,46,.97);border-color:rgba(0,0,0,.7)}
+html[data-theme=escuro] .smi{color:var(--tx)}
+html[data-theme=escuro] .smi:hover{background:linear-gradient(#5b7ea8,#3d5f8a);border-color:#8fb4de;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+html[data-theme=escuro] #sm7 .smsr{background:linear-gradient(#3a3d42,#2f3235);border-top-color:#17181a}
+html[data-theme=escuro] #sm7 .smsr input{background:var(--in);color:var(--tx);border-color:#17181a;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+html[data-theme=escuro] #tp{background:linear-gradient(rgba(96,108,126,.97),rgba(54,62,76,.97));border-color:#000;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 4px 16px rgba(0,0,0,.7)}
+html[data-theme=escuro] #tp .tvm{background:var(--in);color:var(--tx)}
+html[data-theme=escuro] #ctx{background:linear-gradient(rgba(70,74,82,.98),rgba(46,49,55,.98));border-color:#000;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 20px rgba(0,0,0,.7)}
+html[data-theme=escuro] #ctx .ch{border-bottom-color:#17181a}html[data-theme=escuro] #ctx .cs{background:#17181a}
+html[data-theme=escuro] #ctx .ci:hover{background:linear-gradient(#5b7ea8,#3d5f8a);border-color:#8fb4de}
+html[data-theme=escuro] #fly{background:linear-gradient(rgba(70,74,82,.98),rgba(46,49,55,.98));border-color:#000;color:var(--tx)}
+html[data-theme=escuro] #fly .fh{background:linear-gradient(#5a5e66,#40434a);border-bottom-color:#17181a;color:#fff}
+html[data-theme=escuro] #fly .fd{color:var(--tx2)}html[data-theme=escuro] #fly .cg .dw{color:#9fc4ee}html[data-theme=escuro] #fly .cg .ot{color:#7d828a}
+html[data-theme=escuro] #fly .cg .dd:hover,html[data-theme=escuro] #fly .chd b:hover{background:#4a4e56;border-color:#6e7a8a}
+
+/* ---------- ESCURO: legibilidade no chat, janelas e textos pequenos ---------- */
+html[data-theme=escuro]{--tx2:#c4c9d1;--fr1:rgba(108,127,156,.96);--fr2:rgba(68,88,118,.95);--fr3:rgba(50,66,92,.96);--ba1:rgba(98,122,158,.96);--ba2:rgba(68,92,130,.95);--ba3:rgba(50,74,110,.95)}
+html[data-theme=escuro] ::placeholder{color:#aab1bb;opacity:1}
+html[data-theme=escuro] a{color:#8ec5ff}html[data-theme=escuro] a:visited{color:#c1a8ff}
+html[data-theme=escuro] .fil a{color:#8ec5ff}
+html[data-theme=escuro] #st{color:#ff9d8f!important}
+html[data-theme=escuro] #warn{background:#4d4830;border-color:#8c8552;color:#ffeaa0}
+html[data-theme=escuro] .msg .bub>b{color:#d4d9e0}
+html[data-theme=escuro] .msg time{color:#aab1bb}
+html[data-theme=escuro] #typing{color:#a9cbee}
+html[data-theme=escuro] #pend u,html[data-theme=escuro] .msg.fail:after{color:#ff9d8f}
+html[data-theme=escuro] #mest{color:#e3ebf6}
+html[data-theme=escuro] button.green{color:#fff;text-shadow:0 1px 2px rgba(0,30,0,.85)}
+html[data-theme=escuro] button.red{color:#fff;text-shadow:0 1px 2px rgba(40,0,0,.85)}
+html[data-theme=escuro] #sm7 .smr,html[data-theme=escuro] #sm7 .smr *{text-shadow:0 1px 3px rgba(0,0,0,.95)}
+html[data-theme=escuro] #sm7{background:linear-gradient(135deg,rgba(70,92,125,.96),rgba(44,66,100,.96) 50%,rgba(30,48,80,.97))}
+html[data-theme=escuro] #sm7 .smoff{color:#fff}
+/* ---------- ECO ---------- */
+html[data-theme=eco] .xw,html[data-theme=eco] #partyPanel.xw{background:linear-gradient(#e2fffb,#a9ece4 44px,#8edcd3);border-color:#2f6f9a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 30px rgba(0,50,80,.55)}
+html[data-theme=eco] .xw:not(.share-source)>.tb,html[data-theme=eco] .xw>.tb{background:linear-gradient(#f4fffd,#bff4ec 55%,#8edcd3);color:#0b2a3a;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-theme=eco] .xw>.tb>span{color:#0b2a3a;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+html[data-theme=eco] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window){border-color:#2f6f9a;filter:hue-rotate(-34deg)}
+html[data-theme=eco] .xw .xb:not(.pico-cart):not(.media-window):not(.gallery-window) :is(canvas,video,img,.sol,.pal2,.pcb,iframe){filter:hue-rotate(34deg)}
+html[data-theme=eco] .xw .xb.media-window,html[data-theme=eco] .xw .xb.gallery-window{background:var(--w1);color:var(--tx);border-color:#2f6f9a}
+html[data-theme=eco] #sm7 .sml{background:rgba(240,255,252,.96)}
+html[data-theme=eco] .smi{color:#173039}html[data-theme=eco] .smi:hover{background:linear-gradient(#f0fffc,#bff4ec);border-color:#6fcfc4}
+html[data-theme=eco] #sm7 .smsr{background:linear-gradient(#effffc,#bff4ec)}
+html[data-theme=eco] #tp,html[data-theme=eco] #fly{background:linear-gradient(rgba(240,255,252,.96),rgba(168,232,224,.96));border-color:#2f6f9a;color:#173039}
+html[data-theme=eco] #ctx{background:linear-gradient(rgba(245,255,253,.98),rgba(190,240,232,.98));border-color:#2f6f9a;color:#173039}
+html[data-theme=eco] #ctx .ci:hover{background:linear-gradient(#f0fffc,#bff4ec);border-color:#6fcfc4}
+html[data-theme=eco] #fly .fh{background:linear-gradient(#f4fffd,#a9ece4);border-bottom-color:#6fcfc4}

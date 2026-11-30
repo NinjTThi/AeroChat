@@ -1,0 +1,8 @@
+
+/* ===== TEMAS EM TODOS OS APPS (claro / escuro / eco) ===== */
+:root{--INV:invert(1) hue-rotate(180deg)}
+/* ---------- ESCURO ---------- */
+html[data-theme=escuro] .xw,html[data-theme=escuro] #partyPanel.xw{background:linear-gradient(var(--fr1),var(--fr2) 44px,var(--fr3));border-color:var(--frbd);box-shadow:inset 0 0 0 1px var(--frhi),0 10px 30px rgba(0,0,0,.7)}
+html[data-theme=escuro] .xw:before{background:linear-gradient(118deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.02) 42%,transparent 43%)}
+html[data-theme=escuro] .xw:not(.share-source)>.tb,html[data-theme=escuro] .xw>.tb{background:linear-gradient(var(--fr1),var(--fr2) 55%,var(--fr3));color:#fff;text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.8)}
+html[data-theme=escuro] .xw>.tb>span{color:#fff;text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.8)}

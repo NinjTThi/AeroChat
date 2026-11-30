@@ -1,0 +1,9 @@
+/* ===== tela cheia do compartilhamento dentro do app (contatos e pesquisa continuam) ===== */
+#app.focus #screens{flex:1 1 0!important;min-height:0}
+#app.focus #screens .tile:not(.focus){display:none}
+#app.focus #screens .tile.focus{flex:1 1 100%!important;max-width:none}
+#app.focus #screens .tile.focus video{flex:1 1 auto;height:auto;max-height:none;min-height:0}
+#app.focus .tile.focus .fsv{display:none}
+#app.focus #chat:not(.pop){flex:0 0 200px;min-height:0}
+#bar{min-width:0}#bar input{min-width:0}#chat.pop #bar{gap:4px}#chat.pop #bar button,#chat.pop #bar label.btn{padding:3px 7px}
+

@@ -1,0 +1,8 @@
+/* Media Player / Galeria (ja escuros): corrige textos e campos claros */
+html[data-theme=escuro] .xb.media-window input,html[data-theme=escuro] .xb.gallery-window input{background:var(--in);color:var(--tx);border-color:var(--bd2)}
+html[data-theme=escuro] .xb.media-window input::placeholder,html[data-theme=escuro] .xb.gallery-window input::placeholder{color:var(--tx2)}
+html[data-theme=escuro] .xb.media-window :is(p.media-empty,.gl-em),html[data-theme=escuro] .xb.gallery-window :is(p.media-empty,.gl-em){color:#c9d2dd}
+html[data-theme=escuro] .xb.gallery-window label,html[data-theme=escuro] .xb.media-window label{color:var(--tx)}
+html[data-theme=escuro] .xb.gallery-window span.cn,html[data-theme=escuro] .xb.media-window span.cn{color:#e8f0fa;text-shadow:0 1px 1px #000}
+html[data-theme=escuro] .xb.media-window button,html[data-theme=escuro] .xb.gallery-window button,html[data-theme=escuro] .xb.gallery-window label.btn{color:var(--tx)}
+html[data-theme=escuro] .xb :is(.ex-nv.nav-arrow){color:#dce8f5}

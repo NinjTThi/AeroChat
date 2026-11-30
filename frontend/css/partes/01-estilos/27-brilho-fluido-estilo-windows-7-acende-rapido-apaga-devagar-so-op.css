@@ -1,0 +1,10 @@
+/* ===== brilho fluido estilo Windows 7: acende rapido, apaga devagar (so opacity/sombra, leve) ===== */
+html .wb u{transition:box-shadow .45s ease-out,filter .45s ease-out}
+html .wb u:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse 80% 90% at 50% 20%,rgba(255,255,255,.9),rgba(150,225,255,.55) 55%,rgba(120,200,255,0));transition:opacity .45s ease-out}
+html .wb u.x:before{background:radial-gradient(ellipse 80% 90% at 50% 20%,rgba(255,255,255,.85),rgba(255,170,120,.6) 55%,rgba(255,110,70,0))}
+html .wb u:hover:before{opacity:1;transition-duration:.12s}
+html .wb u:hover{transition-duration:.12s}
+html .wb u:active:before{opacity:.4}
+button,label.btn,select,.user,#emoPop img,input[type=checkbox]{transition:box-shadow .4s ease-out,filter .4s ease-out,border-color .4s ease-out,background-color .4s ease-out}
+button:hover,label.btn:hover,select:hover,.user:hover,#emoPop img:hover,input[type=checkbox]:hover{transition-duration:.12s}
+

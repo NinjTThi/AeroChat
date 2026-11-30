@@ -1,0 +1,10 @@
+/* ===== v6: Frutiger Aero + janelas ===== */
+:root{--frame:linear-gradient(115deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.16) 32%,rgba(255,255,255,0) 33%),linear-gradient(var(--fr1),var(--fr2) 44px,var(--fr3))}
+html:not([data-theme=escuro]) .tb>span{text-shadow:0 0 9px #fff,0 0 4px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.7)}
+html .tb{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25)}
+#tbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,40,100,.45),0 -2px 16px rgba(120,205,255,.35)!important;background:linear-gradient(rgba(255,255,255,.42),rgba(140,200,245,.22) 46%,rgba(20,70,150,.26) 50%,rgba(90,160,225,.3))!important}
+.ti.on{box-shadow:inset 0 0 8px rgba(255,255,255,.5),0 0 10px rgba(130,210,255,.5)!important}
+#orb{transition:filter .2s,transform .15s}#orb:hover{filter:brightness(1.18) drop-shadow(0 0 9px #8ef)!important}#orb:active{transform:scale(.93)}
+html[data-orb=win] #orb{background-image:url("../assets/imagens/geral/d187c99c5b62380c1fa9.png")!important}
+.xw,#chat.pw,.pw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1px 0 #fff,0 10px 30px rgba(0,25,70,.5)}
+.user:hover,.cwt:hover,.ex-it:hover{box-shadow:0 0 8px rgba(110,195,255,.55),inset 0 0 6px rgba(255,255,255,.85)}
