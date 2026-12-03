@@ -1,0 +1,13 @@
+/* multi-sessões do Jukebox + player incorporado no Media Player */
+#partyPanel .party-sessions{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto;width:100%}
+#partyPanel .party-sessions button{width:100%;text-align:left;padding:4px 8px}
+.media-embed{position:absolute;inset:34px 0 0 0;background:#000;display:flex;flex-direction:column;z-index:2}
+.media-embed[hidden]{display:none}
+.media-embed iframe{flex:1 1 auto;min-height:0;width:100%;border:0;background:#000}
+.media-embed a,.media-embed small{flex:none;padding:3px 8px;font-size:11px;color:#bcd8ff;background:#081223}
+#partyPanel .party-web.vmin .party-embedded{position:absolute;left:-4000px;top:0;width:320px;height:180px;pointer-events:none;overflow:hidden}
+#partyPanel .party-web a{flex:none}
+.media-urlbar{display:flex;align-items:center;gap:5px;padding:3px 7px;flex:none;background:linear-gradient(#f3f9ff,#d6e8f5);border-bottom:1px solid #b5ccdf}
+.media-urlbar span{font-weight:600;color:#2a5c85}
+.media-urlbar input{flex:1;min-width:0;font:inherit;padding:4px 6px;border:1px solid #9db7ce;border-radius:4px;background:#fff;color:#243e55}
+.media-shell[data-mode=compact] .media-urlbar,.media-shell[data-mode=mini] .media-urlbar{display:none}

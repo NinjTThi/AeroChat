@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-br"><head><meta charset="utf-8"><title>AeroChat 1.3</title>
+<html lang="pt-br"><head><meta charset="utf-8"><title>AeroChat 1.4.2</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/01-estilos.css"><link rel="stylesheet" href="css/02-aerochat-1.css" id="aerochat-1">
 <link rel="stylesheet" href="css/03-aerochat-11.css" id="aerochat-11">
 <link rel="stylesheet" href="css/04-aerochat-13.css" id="aerochat-13">
 <link rel="stylesheet" href="css/05-estilos.css"><link rel="stylesheet" href="css/06-crop-css.css" id="crop-css"><link rel="stylesheet" href="css/07-party-wmp.css" id="party-wmp"><link rel="stylesheet" href="css/08-theme-all.css" id="theme-all">
 <link rel="stylesheet" href="css/09-aerochat-glass.css" id="aerochat-glass">
+<link rel="stylesheet" href="css/10-fix-142.css" id="fix-142">
 </head><body>
 
 <div id="login"><div class="tb"><span></span><i class="wb"><u>–</u><u>□</u><u class="x">✕</u></i></div><div id="acct" class="pad" hidden><h1>AeroChat</h1><div style="margin-bottom:8px">Entre na sua conta para salvar perfil, aparência e conversas</div>
@@ -39,7 +40,7 @@
    <button id="pinScr" type="button" hidden title="Soltar as telas em janelas separadas">🗗 Desafixar telas</button>
   <button id="chatBtn" type="button" title="Reabrir a conversa">💬 Conversa</button>
  </div>
- <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.3</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
+ <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.4.2</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
  <div id="main">
   <div id="cams"></div><div id="screens"></div>
    <div id="mh"><b>Nenhuma tela compartilhada</b>Entre na voz e clique em Compartilhar tela.<br>A conversa fica em uma janela separada.</div>
@@ -104,7 +105,7 @@
  <div class="srow"><span>Dificuldade padrão</span><select id="g_gdf"><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></div>
  <small class="hint">Cada jogo também tem o menu "Dificuldade" na barra de cima.</small>
 </div>
-<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.3</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
+<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.4.2</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
 <div class="srow"><button id="exA" type="button">📤 Exportar conta</button><button id="outA" type="button">Sair da conta</button><button class="red" id="delA" type="button">Apagar conta</button></div></div>
 </div></div>
 <div class="pw" id="pwScr" hidden><div class="tb"><span>🖥 Telas compartilhadas</span><i class="wb"><u title="Recolher">–</u><u title="Maximizar">□</u><u class="x" title="Fechar janela">✕</u></i></div><div class="pchips" hidden></div><div class="pbody"></div></div>

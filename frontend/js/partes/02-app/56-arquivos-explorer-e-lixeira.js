@@ -30,7 +30,7 @@ function sendGalleryFile(item){if(!started)return toast('Entre em uma sala para 
 function downloadLibraryItem(item){
  const link=E('a');link.href=fileUrl(item.d);link.download=item.n;link.click();
 }
-const isLibraryVideo=i=>i.k==='f'&&i.d&&(/^video\//.test(i.d.type||'')||/\.(mp4|webm|mov|mkv|avi|m4v)$/i.test(i.n));
+const isLibraryVideo=i=>i.k==='f'&&i.d&&(i.u?!!i.vid:(/^video\//.test(i.d.type||'')||/\.(mp4|webm|mov|mkv|avi|m4v)$/i.test(i.n)));
 function ctxm(x,y,arr){fmClose();const m=E('div','gdd');arr.forEach(([n,f])=>{if(!n){m.append(E('div','gds'));return}const d=E('div','gdi','<i></i>'),s=E('span');s.textContent=n;d.append(s);d.onclick=e=>{e.stopPropagation();fmClose();f()};m.append(d)});document.body.append(m);m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-4))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-4))+'px';FM=m}
 function trashWin(b,w){return filesWin(b,w,1)}
 function filesWin(b,w,tr){b.style.cssText+=';padding:0;gap:0;align-items:stretch;justify-content:flex-start;background:#fff';b.tabIndex=0;
@@ -97,7 +97,7 @@ window.openFriendWin=openFriendWin;
 window._fwr=()=>{Object.keys(FW).forEach(t=>{const e=FW[t];if(e&&e.isConnected)fwFill(e,t);else delete FW[t]})};
 window._fwclose=t=>{const e=FW[t];if(e){e.remove();delete FW[t]}};
 
-const APPH={},isAud=i=>i.k==='f'&&i.d&&!i.x&&(/^audio\//.test(i.d.type||'')||/\.(mp3|wav|ogg|m4a|flac|aac|opus|wma)$/i.test(i.n));
+const APPH={},isAud=i=>i.k==='f'&&i.d&&!i.x&&(i.u?!i.vid:(/^audio\//.test(i.d.type||'')||/\.(mp3|wav|ogg|m4a|flac|aac|opus|wma)$/i.test(i.n)));
 function openIn(id,it){const a=APPS.find(x=>x[0]===id);openApp(a);const h=APPH[id];h&&h(it)}
 
 async function readMusicTags(blob){
@@ -150,8 +150,9 @@ function wmp(b,w){
   </header>
   <div class="media-tools ex-cmd"><button data-action="organize">Organizar ▾</button><button data-action="stream">Transmitir ▾</button><button data-action="playlists">Playlists ▾</button>
    <input type="search" placeholder="Buscar título, artista, álbum…" aria-label="Buscar mídia"></div>
+  <div class="media-urlbar"><span>URL:</span><input type="url" inputmode="url" placeholder="Cole o endereço (URL) de uma música ou vídeo e aperte Enter…" aria-label="URL da mídia" autocomplete="off" spellcheck="false"><button data-action="urlplay" title="Adicionar à biblioteca e tocar">▶ Tocar</button><button data-action="urladd" title="Adicionar à biblioteca">+ Adicionar</button></div>
   <div class="media-library"><nav></nav><div class="media-results"></div></div>
-  <div class="media-display"><div class="media-visual"><span class="media-note" aria-hidden="true">♪</span><img alt="Capa do álbum" hidden></div>
+  <div class="media-display"><div class="media-visual"><span class="media-note" aria-hidden="true">♪</span><img alt="Capa do álbum" hidden></div><div class="media-embed" hidden></div>
    <div class="media-now"><b>Nenhuma faixa</b><select aria-label="Visualização"><option value="note">Nota musical</option><option value="cover">Capa</option><option value="video">Videoclipe</option></select><button data-action="compact" title="Voltar à biblioteca" aria-label="Voltar à biblioteca">▦</button></div>
   </div>
   <aside class="media-queue"><header><b>Fila de reprodução</b><button data-action="clear">Limpar fila</button></header><div></div></aside>
@@ -178,7 +179,7 @@ function wmp(b,w){
    if(records.has(item.id))continue;
    const name=item.n.replace(/\.[^.]+$/,''),parts=name.split(/\s+-\s+/),r={item,title:parts.length>1?parts.slice(1).join(' - '):name,artist:parts.length>1?parts[0]:'',tags:{},video:isLibraryVideo(item)};
    records.set(item.id,r);
-   if(!r.video)readMusicTags(item.d).then(tags=>{if(records.get(item.id)!==r||closed)return;r.tags=tags;requestDraw()}).catch(()=>{});
+   if(!r.video&&!item.u)readMusicTags(item.d).then(tags=>{if(records.get(item.id)!==r||closed)return;r.tags=tags;requestDraw()}).catch(()=>{});
   }
   if(current&&!records.has(current)){media.pause();media.removeAttribute('src');media.load();current=null}
   for(let i=queue.length-1;i>=0;i--)if(!records.has(queue[i]))queue.splice(i,1);
@@ -208,7 +209,7 @@ function wmp(b,w){
    if(!media.paused&&clip.paused)clip.play().catch(()=>{});
   }else if(clip.hasAttribute('src')){clip.pause();clip.removeAttribute('src');clip.load()}
   clip.hidden=!activeClip;
-  q('.media-now b').textContent=r?getTitle(r):'Nenhuma faixa';
+  q('.media-now b').textContent=r?getTitle(r):embedTitle||'Nenhuma faixa';
   const playingVideo=visual.value==='video'&&r?.video,showCover=visual.value==='cover'&&picture;
   media.hidden=!playingVideo;cover.hidden=!showCover;note.hidden=!!playingVideo||!!showCover||!!activeClip;
   if(showCover){const src=fileUrl(picture);if(cover.getAttribute('src')!==src)cover.src=src}else cover.removeAttribute('src');
@@ -303,8 +304,31 @@ function wmp(b,w){
    win.style.top=Math.max(4,Math.min(win.offsetTop,innerHeight-parseFloat(win.style.height)-44))+'px';
   }
  }
+ const embedBox=q('.media-embed');let embedTitle='';
+ function stopEmbed(){if(embedBox.hidden&&!embedTitle)return;embedBox.replaceChildren();embedBox.hidden=true;embedTitle='';showVisual()}
+ function embedFor(url){
+  const l=partyLink(url.href);
+  if(l?.provider==='youtube')return {name:'YouTube',url:l.url,yt:1,src:'https://www.youtube.com/embed/'+(l.kind==='playlist'?(l.video||'videoseries'):l.id)+'?autoplay=1&rel=0&playsinline=1'+(l.kind==='playlist'?'&list='+encodeURIComponent(l.id):'')+(/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):'')};
+  if(l?.provider==='spotify')return {name:'Spotify',url:l.url,src:'https://open.spotify.com/embed/'+l.kind+'/'+l.id};
+  if(l?.provider==='apple')return {name:'Apple Music',url:l.url,src:'https://embed.music.apple.com'+l.id};
+  const host=url.hostname.replace(/^www\./,'');
+  if(host==='soundcloud.com'&&url.pathname.length>1)return {name:'SoundCloud',url:url.href,src:'https://w.soundcloud.com/player/?auto_play=true&url='+encodeURIComponent(url.href)};
+  const vm=host==='vimeo.com'&&url.pathname.match(/^\/(\d+)/);
+  if(vm)return {name:'Vimeo',url:url.href,src:'https://player.vimeo.com/video/'+vm[1]+'?autoplay=1'};
+  return null;
+ }
+ function playEmbed(e){
+  media.pause();embedBox.replaceChildren();embedTitle=e.name;
+  const link=E('a','',('Abrir em '+e.name+' ↗'));link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';
+  if(e.yt&&!/^https?:$/.test(location.protocol))embedBox.append(E('small','','O YouTube só toca aqui dentro quando o AeroChat é aberto por um endereço https. Neste arquivo local, use o link abaixo.'),link);
+  else{
+   const f=E('iframe');f.title=e.name;f.src=e.src;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+   embedBox.append(f,link);
+  }
+  embedBox.hidden=false;setMode('compact');showVisual();
+ }
  function playTrack(id){
-  const r=records.get(id);if(!r)return;
+  const r=records.get(id);if(!r)return;stopEmbed();
   if(media.ended&&current===id)media.currentTime=0;
   if(current!==id||!media.hasAttribute('src')){current=id;media.src=fileUrl(r.item.d);if(r.video)visual.value='video';else if(visual.value==='video')visual.value='note'}
   media.play().catch(()=>toast('Não foi possível reproduzir este formato.'));
@@ -327,16 +351,44 @@ function wmp(b,w){
   const content='#EXTM3U\n'+queue.map(id=>records.get(id)?.item.n).filter(Boolean).join('\n');
   const data=new Blob([content],{type:'audio/x-mpegurl'});downloadLibraryItem({d:data,n:'AeroChat.m3u'});setTimeout(()=>releaseFileUrl(data),2000);
  }
+ const urlInput=q('.media-urlbar input');
+ async function addUrl(play){
+  const raw=urlInput.value.trim();if(!raw)return toast('Cole uma URL primeiro.');
+  let url;try{url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw)?raw:'https://'+raw)}catch(e){return toast('URL inválida.')}
+  if(!/^https?:$/.test(url.protocol))return toast('Use um endereço http:// ou https://.');
+  if(url.protocol==='http:'&&/(^|\.)(youtube\.com|youtu\.be|spotify\.com|music\.apple\.com|soundcloud\.com|vimeo\.com)$/i.test(url.hostname))url.protocol='https:';
+  if(location.protocol==='https:'&&url.protocol==='http:')return toast('Este navegador bloqueia mídia http:// numa página https://. Use um link https://.');
+  const emb=embedFor(url);
+  if(emb){
+   if(!play)return toast(emb.name+' toca direto no player: use ▶ Tocar (ou Enter).');
+   urlInput.value='';return playEmbed(emb);
+  }
+  await fsReady;
+  const href=url.href,video=/\.(mp4|m4v|webm|ogv|mov|mkv)$/i.test(url.pathname);
+  let item=FSD.a.find(i=>i.u&&i.d===href&&!i.x);
+  if(!item){
+   let base=url.pathname.split('/').filter(Boolean).pop()||'';try{base=decodeURIComponent(base)}catch(e){}
+   base=base.replace(/[_+]+/g,' ').trim()||url.hostname;
+   item={id:fid(),p:'music',n:/\.[a-z0-9]{2,5}$/i.test(base)?base:base+(video?'.mp4':'.mp3'),k:'f',d:href,u:1,vid:video?1:0,s:0,t:Date.now(),x:0};
+   FSD.a.push(item);fsSave();fsChg();
+  }
+  urlInput.value='';
+  if(!play)return toast('URL adicionada à biblioteca.');
+  sync();if(item.vid){visual.value='video';setMode('compact')}
+  playList([item.id],item.id);
+ }
+ urlInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addUrl(true)}};
  const actions={
+  urlplay:()=>addUrl(true),urladd:()=>addUrl(false),
   back:()=>{historyIndex--;draw()},forward:()=>{historyIndex++;draw()},
-  organize:button=>menu(button,[['Importar música e vídeos…',()=>files.click()],['Exportar fila (.m3u)',exportQueue]]),
+  organize:button=>menu(button,[['Importar música e vídeos…',()=>files.click()],['Adicionar URL…',()=>urlInput.focus()],['Exportar fila (.m3u)',exportQueue]]),
   stream:button=>menu(button,[['Abrir Jukebox Party',showParty],['Compartilhar faixa atual',()=>{const r=records.get(current);if(r)partyOfferTrack(r.item);else toast('Selecione uma faixa.')}]]),
   playlists:button=>menu(button,[['Criar playlist…',()=>createList()],['Salvar fila como playlist…',()=>createList(queue)],['Mostrar playlists',()=>navigate('lists')]]),
   queue:()=>{queueOpen=!queueOpen;shell.classList.toggle('queue-open',queueOpen)},
   compact:()=>setMode(mode==='library'?'compact':'library'),
   clear:()=>{queue.length=0;drawQueue()},shuffle:button=>{shuffle=!shuffle;button.classList.toggle('on',shuffle)},
   repeat:button=>{repeat=!repeat;button.classList.toggle('on',repeat)},
-  stop:()=>{media.pause();if(media.readyState)media.currentTime=0},
+  stop:()=>{stopEmbed();media.pause();if(media.readyState)media.currentTime=0},
   previous:()=>{if(media.currentTime>3)media.currentTime=0;else next(-1)},
   next:()=>next(1),
   play:()=>{if(!current){const ids=visible().map(r=>r.item.id);if(ids.length)playList(ids,ids[0]);else files.click()}

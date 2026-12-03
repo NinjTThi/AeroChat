@@ -1,0 +1,13 @@
+
+/* 1.4.2 — Jukebox Party redimensionável, vídeo minimizável e barra de URL no Media Player */
+#partyPanel.party-panel{max-height:calc(100vh - 44px);min-width:300px;min-height:230px}
+#partyPanel .rz{touch-action:none}
+#partyPanel .party-body{flex:1 1 0;min-height:0;overflow:auto}
+#partyPanel .party-tracks{max-height:none;min-height:56px}
+#partyPanel .party-web:not([hidden]){flex:1 1 0;min-height:130px;display:flex;flex-direction:column;padding:0 8px 8px;position:relative}
+#partyPanel .party-web.vmin:not([hidden]){flex:none;min-height:0}
+#partyPanel .party-webbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 2px 4px;color:#1d4a30;font-weight:600;flex:none}
+#partyPanel .party-webbar button{padding:1px 8px;border:1px solid #8fbf9f;background:linear-gradient(#fafffb,#d3ecdb);border-radius:4px}
+#partyPanel .party-embedded{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+#partyPanel .party-embedded.yt iframe{flex:1 1 auto;height:100%;min-height:0}
+#partyPanel .party-embedded.vid video{flex:1 1 auto;height:100%;max-height:none;min-height:0;background:#000}

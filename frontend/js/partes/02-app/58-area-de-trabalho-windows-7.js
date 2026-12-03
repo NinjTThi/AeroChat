@@ -1,6 +1,7 @@
 // ===== area de trabalho (Windows 7) =====
 // Jukebox Party: a sala do MSN confirma inscrições e encaminha contribuições ao líder.
-const party={state:null,host:null,tracks:[],incoming:new Map(),calls:new Map(),receiver:null,audio:new Audio(),remote:new Audio(),context:null,output:null,url:null,current:null};
+const hostSessions=new Map();
+const party={state:null,list:[],host:null,tracks:[],incoming:new Map(),calls:new Map(),receiver:null,audio:new Audio(),remote:new Audio(),context:null,output:null,url:null,current:null};
 document.body.append(party.remote);
 const partyMax=100*1024*1024,partyChunkSize=48*1024,partyFailedUploads=new Set(),partyUploads=new Map(),partyCommands=new Set(['select','play','pause','stop','seek']);
 function partyLink(text){
@@ -29,7 +30,7 @@ function partyLink(text){
 }
 const partyKind=l=>({playlist:'playlist',album:'álbum',episode:'episódio'})[l.kind]||'';
 const partyLibraries={};
-let partyWeb=null;
+let partyWeb=null,partyVideoMin=false;
 function loadPartyLibrary(provider){
  if(provider==='youtube'&&window.YT?.Player)return Promise.resolve(window.YT);
  if(partyLibraries[provider])return partyLibraries[provider];
@@ -60,9 +61,12 @@ function applyPartyWeb(){
  if((link.provider==='apple'||partyWeb?.manual&&partyWeb.id===row.id&&partyWeb.provider!=='youtube')&&!state.playing){clearPartyWeb();return}
  if(partyWeb?.id!==row.id){
   clearPartyWeb();panel.hidden=false;
-  const mount=E('div','party-embedded'),fallback=E('a');
+  const mount=E('div','party-embedded'+(link.provider==='youtube'?' yt':'')+(link.provider==='audio'&&/\.(mp4|m4v|webm|ogv)$/i.test(new URL(link.url).pathname)?' vid':'')),fallback=E('a');
   fallback.href=link.url;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.textContent='Abrir em '+link.name;
-  panel.append(mount,fallback);
+  const wbar=E('div','party-webbar'),wlab=E('span','',link.provider==='youtube'?'Vídeo':link.name),wbtn=E('button','','');wbtn.type='button';
+  const paintMin=()=>{panel.classList.toggle('vmin',partyVideoMin);wbtn.textContent=partyVideoMin?'▢ Mostrar':'▁ Minimizar';wbtn.title=partyVideoMin?'Mostrar o vídeo':'Minimizar o vídeo (o som continua)'};
+  wbtn.onclick=()=>{partyVideoMin=!partyVideoMin;paintMin()};wbar.append(wlab,wbtn);paintMin();
+  panel.append(wbar,mount,fallback);
   const entry={id:row.id,provider:link.provider,player:null,audio:null};partyWeb=entry;
   const live=()=>partyWeb===entry&&partyJoined();
   function frame(url,height){
@@ -131,10 +135,18 @@ function partyDeliver(id,packet){
  if(id===me.id){partyReceive(envelope);return}
  const c=conns[id];if(c?.open)c.send(envelope);
 }
+const partyOf=uid=>[...hostSessions.values()].find(x=>x.members.has(uid));
+function partyLeaveAll(uid){
+ for(const x of [...hostSessions.values()]){if(x.leader===uid)hostSessions.delete(x.id);else x.members.delete(uid)}
+}
+function partyPacketFor(uid){
+ const mine=partyOf(uid);
+ return {op:'state',state:mine?{...mine,members:[...mine.members]}:null,list:[...hostSessions.values()].map(x=>({id:x.id,name:x.name,leader:x.leader,count:x.members.size}))};
+}
 function partySendState(id){
- const packet={op:'state',state:party.host?{...party.host,members:[...party.host.members]}:null};
- if(id)partyDeliver(id,packet);
- else{partyDeliver(me.id,packet);bcast({t:'party',...packet})}
+ if(id){partyDeliver(id,partyPacketFor(id));return}
+ partyDeliver(me.id,partyPacketFor(me.id));
+ for(const k of Object.keys(conns))if(k!==me.id)partyDeliver(k,partyPacketFor(k));
 }
 function partySend(data){
  if(!started)return false;
@@ -152,19 +164,17 @@ function partySend(data){
  hostConn.send({t:'party',...data});return true;
 }
 function partyHostReceive(from,d){
- const session=party.host;
  if(d.op==='create'){
-  if(!session){party.host={id:fid(),leader:from,members:new Set([from]),queue:[],now:null,playing:false,position:0,at:0,revision:0};partySendState()}
-  else partySendState(from);
-  return;
+  if(hostSessions.size>=20&&!partyOf(from)){partySendState(from);return}
+  partyLeaveAll(from);
+  const name=String(d.name||'').replace(/\s+/g,' ').trim().slice(0,40)||'Sessão '+(hostSessions.size+1);
+  const created={id:fid(),name,leader:from,members:new Set([from]),queue:[],now:null,playing:false,position:0,at:0,revision:0};
+  hostSessions.set(created.id,created);partySendState();return;
  }
+ if(d.op==='leave'){partyLeaveAll(from);partySendState();return}
+ const session=hostSessions.get(d.id);
  if(!session)return;
- if(d.op==='leave'){
-  if(session.leader===from){party.host=null;partySendState()}
-  else if(session.members.delete(from))partySendState();
-  return;
- }
- if(d.id!==session.id)return;
+ if(d.op==='join'){if(!session.members.has(from)){partyLeaveAll(from);session.members.add(from)}partySendState();return}
  if(d.op==='queue'&&from===session.leader&&Array.isArray(d.queue)){
   session.queue=d.queue.slice(0,50).filter(row=>row&&typeof row.id==='string'&&row.id.length<180).map(row=>({
    id:row.id,title:String(row.title).slice(0,180),link:row.link?partyLink(row.link)?.url||null:null
@@ -173,7 +183,6 @@ function partyHostReceive(from,d){
   Object.assign(session,{now,playing:!!now&&!!d.playing,position:Number.isFinite(d.position)?Math.max(0,Math.min(86400,d.position)):0,at:Date.now(),revision:session.revision+1});
   partySendState();return;
  }
- if(d.op==='join'){session.members.add(from);partySendState();return}
  if(!session.members.has(from))return;
  if(d.op==='upload'&&from===session.leader&&session.members.has(d.to)){
   partyDeliver(d.to,{op:'upload',key:d.key,ok:d.ok===true});return;
@@ -209,7 +218,7 @@ function partyReceive(d){
  }
  if(d.op==='busy'){if(partyUploads.has(d.key)){partyFailedUploads.add(d.key);clearTimeout(partyUploads.get(d.key));partyUploads.delete(d.key)}toast('A conexão do líder está ocupada. Tente enviar a faixa novamente.');return}
  if(d.op==='state'){
-  const old=party.state;party.state=d.state;
+  const old=party.state;party.state=d.state;party.list=Array.isArray(d.list)?d.list:[];
   if(old&&(old.id!==d.state?.id||old.members.includes(me.id)&&!partyJoined()))partyClearAudio();
   if(!old&&partyLead())party.context?.resume().catch(()=>{});
   if(partyLead()){
@@ -265,6 +274,7 @@ function partyReadTrack(d){
 async function partyOfferTrack(item){
  if(!partyJoined()){showParty();return toast('Entre no Jukebox Party antes de adicionar faixas.')}
  const file=item.d,title=item.n;if(!isAud({...item,k:'f'}))return toast('Adicione um arquivo de áudio à sessão.');
+ if(item.u){const l=partyLink(item.d);if(!l)return toast('Esse link não pode ir para o Jukebox Party (precisa ser https e um arquivo de áudio).');partySend({op:'link',id:party.state.id,url:l.url,title:title.replace(/\.[^.]+$/,'')});return}
  if(!(file instanceof Blob)||!file.size||file.size>partyMax)return toast('Escolha um arquivo de áudio de até 100 MiB.');
  if(partyLead()){
   if(party.tracks.length>=50)return toast('A playlist da sessão atingiu 50 faixas.');
@@ -382,6 +392,7 @@ function showParty(){
   panel.querySelector('.wb .x').onclick=()=>{if(partyWeb&&partyJoined())panel.classList.add('party-bg');else panel.hidden=true;partyChip()};
   panel.querySelector('.wb [data-g=min]').onclick=partyMin;
   document.body.append(panel);
+  panel.style.width=Math.min(440,innerWidth-16)+'px';panel.style.height=Math.min(500,Math.max(260,AH()-110))+'px';rzify(panel,300,230);
   panel.onpointerdown=()=>panel.style.zIndex=++z;
   const bar=panel.querySelector('.tb');
   bar.onpointerdown=e=>{
@@ -428,12 +439,25 @@ function partyDraw(){
  const display=(title,sub)=>{const d=E('div','p-display');d.append(E('span','p-note','♪'));const n=E('div','p-now');n.textContent=title;if(sub)n.title=sub;d.append(n);body.append(d)};
  if(!session){
   display('Jukebox Party');
-  const box=E('div','p-empty');box.append(E('p','','Abra uma sessão e convide quem estiver na sala do MSN.'));
-  button('Criar sessão',()=>partyInitAudio().then(()=>partySend({op:'create'})).catch(()=>toast('Este navegador não conseguiu iniciar o áudio.')),box);body.append(box);return;
+  const box=E('div','p-empty');
+  if(party.list.length){
+   box.append(E('p','','Sessões abertas nesta sala:'));
+   const ul=E('ul','party-sessions');box.append(ul);
+   for(const x of party.list){
+    const li=E('li');ul.append(li);
+    const who=x.leader===me.id?'Você':users[x.leader]?.name||'Amigo';
+    button(x.name+' · líder: '+who+' · '+x.count+' participante'+(x.count===1?'':'s'),()=>partySend({op:'join',id:x.id}),li);
+   }
+  }else box.append(E('p','','Nenhuma sessão aberta. Crie uma e convide quem estiver na sala do MSN.'));
+  button('Criar nova sessão',()=>{
+   const name=prompt('Nome da sessão',party.list.length?'Sessão '+(party.list.length+1):'Minha sessão');
+   if(name===null)return;
+   partyInitAudio().then(()=>partySend({op:'create',name})).catch(()=>toast('Este navegador não conseguiu iniciar o áudio.'));
+  },box);body.append(box);return;
  }
  const leader=session.leader===me.id?'Você':users[session.leader]?.name||'Amigo';
  const nav=E('div','p-nav');body.append(nav);
- const info=E('span','p-info');info.textContent='Líder: '+leader+' · '+session.members.length+' participante'+(session.members.length===1?'':'s');
+ const info=E('span','p-info');info.textContent=(session.name?session.name+' · ':'')+'Líder: '+leader+' · '+session.members.length+' participante'+(session.members.length===1?'':'s');
  if(!partyJoined()){
   nav.append(info);display('Jukebox Party');
   const box=E('div','p-empty');box.append(E('p','','Você ainda não está nesta sessão.'));button('Entrar',()=>partySend({op:'join',id:session.id}),box);body.append(box);return;

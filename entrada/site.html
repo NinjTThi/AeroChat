@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br"><head><meta charset="utf-8"><title>AeroChat 1.3</title>
+<html lang="pt-br"><head><meta charset="utf-8"><title>AeroChat 1.4.2</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box}
@@ -1285,6 +1285,33 @@ html.glass.glass.glass.glass :is(#sw,#gsw) .spn{border-color:rgb(var(--gt3))}
 /* performance: com desfoque ligado, para o sol/raios animados (atras do vidro eles refazem o blur a cada quadro e travavam) */
 html.glblur #fxb .sun,html.glblur #fxb .rays,html.glblur #fxb .sun:before,html.glblur #fxb:after{animation:none!important;will-change:auto!important}
 </style>
+<style id="fix-142">
+/* 1.4.2 — Jukebox Party redimensionável, vídeo minimizável e barra de URL no Media Player */
+#partyPanel.party-panel{max-height:calc(100vh - 44px);min-width:300px;min-height:230px}
+#partyPanel .rz{touch-action:none}
+#partyPanel .party-body{flex:1 1 0;min-height:0;overflow:auto}
+#partyPanel .party-tracks{max-height:none;min-height:56px}
+#partyPanel .party-web:not([hidden]){flex:1 1 0;min-height:130px;display:flex;flex-direction:column;padding:0 8px 8px;position:relative}
+#partyPanel .party-web.vmin:not([hidden]){flex:none;min-height:0}
+#partyPanel .party-webbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 2px 4px;color:#1d4a30;font-weight:600;flex:none}
+#partyPanel .party-webbar button{padding:1px 8px;border:1px solid #8fbf9f;background:linear-gradient(#fafffb,#d3ecdb);border-radius:4px}
+#partyPanel .party-embedded{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+#partyPanel .party-embedded.yt iframe{flex:1 1 auto;height:100%;min-height:0}
+#partyPanel .party-embedded.vid video{flex:1 1 auto;height:100%;max-height:none;min-height:0;background:#000}
+/* multi-sessões do Jukebox + player incorporado no Media Player */
+#partyPanel .party-sessions{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto;width:100%}
+#partyPanel .party-sessions button{width:100%;text-align:left;padding:4px 8px}
+.media-embed{position:absolute;inset:34px 0 0 0;background:#000;display:flex;flex-direction:column;z-index:2}
+.media-embed[hidden]{display:none}
+.media-embed iframe{flex:1 1 auto;min-height:0;width:100%;border:0;background:#000}
+.media-embed a,.media-embed small{flex:none;padding:3px 8px;font-size:11px;color:#bcd8ff;background:#081223}
+#partyPanel .party-web.vmin .party-embedded{position:absolute;left:-4000px;top:0;width:320px;height:180px;pointer-events:none;overflow:hidden}
+#partyPanel .party-web a{flex:none}
+.media-urlbar{display:flex;align-items:center;gap:5px;padding:3px 7px;flex:none;background:linear-gradient(#f3f9ff,#d6e8f5);border-bottom:1px solid #b5ccdf}
+.media-urlbar span{font-weight:600;color:#2a5c85}
+.media-urlbar input{flex:1;min-width:0;font:inherit;padding:4px 6px;border:1px solid #9db7ce;border-radius:4px;background:#fff;color:#243e55}
+.media-shell[data-mode=compact] .media-urlbar,.media-shell[data-mode=mini] .media-urlbar{display:none}
+</style>
 </head><body>
 
 <div id="login"><div class="tb"><span></span><i class="wb"><u>–</u><u>□</u><u class="x">✕</u></i></div><div id="acct" class="pad" hidden><h1>AeroChat</h1><div style="margin-bottom:8px">Entre na sua conta para salvar perfil, aparência e conversas</div>
@@ -1318,7 +1345,7 @@ html.glblur #fxb .sun,html.glblur #fxb .rays,html.glblur #fxb .sun:before,html.g
    <button id="pinScr" type="button" hidden title="Soltar as telas em janelas separadas">🗗 Desafixar telas</button>
   <button id="chatBtn" type="button" title="Reabrir a conversa">💬 Conversa</button>
  </div>
- <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.3</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
+ <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.4.2</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
  <div id="main">
   <div id="cams"></div><div id="screens"></div>
    <div id="mh"><b>Nenhuma tela compartilhada</b>Entre na voz e clique em Compartilhar tela.<br>A conversa fica em uma janela separada.</div>
@@ -1383,7 +1410,7 @@ html.glblur #fxb .sun,html.glblur #fxb .rays,html.glblur #fxb .sun:before,html.g
  <div class="srow"><span>Dificuldade padrão</span><select id="g_gdf"><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></div>
  <small class="hint">Cada jogo também tem o menu "Dificuldade" na barra de cima.</small>
 </div>
-<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.3</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
+<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.4.2</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
 <div class="srow"><button id="exA" type="button">📤 Exportar conta</button><button id="outA" type="button">Sair da conta</button><button class="red" id="delA" type="button">Apagar conta</button></div></div>
 </div></div>
 <div class="pw" id="pwScr" hidden><div class="tb"><span>🖥 Telas compartilhadas</span><i class="wb"><u title="Recolher">–</u><u title="Maximizar">□</u><u class="x" title="Fechar janela">✕</u></i></div><div class="pchips" hidden></div><div class="pbody"></div></div>
@@ -2966,7 +2993,7 @@ function sendGalleryFile(item){if(!started)return toast('Entre em uma sala para 
 function downloadLibraryItem(item){
  const link=E('a');link.href=fileUrl(item.d);link.download=item.n;link.click();
 }
-const isLibraryVideo=i=>i.k==='f'&&i.d&&(/^video\//.test(i.d.type||'')||/\.(mp4|webm|mov|mkv|avi|m4v)$/i.test(i.n));
+const isLibraryVideo=i=>i.k==='f'&&i.d&&(i.u?!!i.vid:(/^video\//.test(i.d.type||'')||/\.(mp4|webm|mov|mkv|avi|m4v)$/i.test(i.n)));
 function ctxm(x,y,arr){fmClose();const m=E('div','gdd');arr.forEach(([n,f])=>{if(!n){m.append(E('div','gds'));return}const d=E('div','gdi','<i></i>'),s=E('span');s.textContent=n;d.append(s);d.onclick=e=>{e.stopPropagation();fmClose();f()};m.append(d)});document.body.append(m);m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-4))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-4))+'px';FM=m}
 function trashWin(b,w){return filesWin(b,w,1)}
 function filesWin(b,w,tr){b.style.cssText+=';padding:0;gap:0;align-items:stretch;justify-content:flex-start;background:#fff';b.tabIndex=0;
@@ -3033,7 +3060,7 @@ window.openFriendWin=openFriendWin;
 window._fwr=()=>{Object.keys(FW).forEach(t=>{const e=FW[t];if(e&&e.isConnected)fwFill(e,t);else delete FW[t]})};
 window._fwclose=t=>{const e=FW[t];if(e){e.remove();delete FW[t]}};
 
-const APPH={},isAud=i=>i.k==='f'&&i.d&&!i.x&&(/^audio\//.test(i.d.type||'')||/\.(mp3|wav|ogg|m4a|flac|aac|opus|wma)$/i.test(i.n));
+const APPH={},isAud=i=>i.k==='f'&&i.d&&!i.x&&(i.u?!i.vid:(/^audio\//.test(i.d.type||'')||/\.(mp3|wav|ogg|m4a|flac|aac|opus|wma)$/i.test(i.n)));
 function openIn(id,it){const a=APPS.find(x=>x[0]===id);openApp(a);const h=APPH[id];h&&h(it)}
 
 async function readMusicTags(blob){
@@ -3086,8 +3113,9 @@ function wmp(b,w){
   </header>
   <div class="media-tools ex-cmd"><button data-action="organize">Organizar ▾</button><button data-action="stream">Transmitir ▾</button><button data-action="playlists">Playlists ▾</button>
    <input type="search" placeholder="Buscar título, artista, álbum…" aria-label="Buscar mídia"></div>
+  <div class="media-urlbar"><span>URL:</span><input type="url" inputmode="url" placeholder="Cole o endereço (URL) de uma música ou vídeo e aperte Enter…" aria-label="URL da mídia" autocomplete="off" spellcheck="false"><button data-action="urlplay" title="Adicionar à biblioteca e tocar">▶ Tocar</button><button data-action="urladd" title="Adicionar à biblioteca">+ Adicionar</button></div>
   <div class="media-library"><nav></nav><div class="media-results"></div></div>
-  <div class="media-display"><div class="media-visual"><span class="media-note" aria-hidden="true">♪</span><img alt="Capa do álbum" hidden></div>
+  <div class="media-display"><div class="media-visual"><span class="media-note" aria-hidden="true">♪</span><img alt="Capa do álbum" hidden></div><div class="media-embed" hidden></div>
    <div class="media-now"><b>Nenhuma faixa</b><select aria-label="Visualização"><option value="note">Nota musical</option><option value="cover">Capa</option><option value="video">Videoclipe</option></select><button data-action="compact" title="Voltar à biblioteca" aria-label="Voltar à biblioteca">▦</button></div>
   </div>
   <aside class="media-queue"><header><b>Fila de reprodução</b><button data-action="clear">Limpar fila</button></header><div></div></aside>
@@ -3114,7 +3142,7 @@ function wmp(b,w){
    if(records.has(item.id))continue;
    const name=item.n.replace(/\.[^.]+$/,''),parts=name.split(/\s+-\s+/),r={item,title:parts.length>1?parts.slice(1).join(' - '):name,artist:parts.length>1?parts[0]:'',tags:{},video:isLibraryVideo(item)};
    records.set(item.id,r);
-   if(!r.video)readMusicTags(item.d).then(tags=>{if(records.get(item.id)!==r||closed)return;r.tags=tags;requestDraw()}).catch(()=>{});
+   if(!r.video&&!item.u)readMusicTags(item.d).then(tags=>{if(records.get(item.id)!==r||closed)return;r.tags=tags;requestDraw()}).catch(()=>{});
   }
   if(current&&!records.has(current)){media.pause();media.removeAttribute('src');media.load();current=null}
   for(let i=queue.length-1;i>=0;i--)if(!records.has(queue[i]))queue.splice(i,1);
@@ -3144,7 +3172,7 @@ function wmp(b,w){
    if(!media.paused&&clip.paused)clip.play().catch(()=>{});
   }else if(clip.hasAttribute('src')){clip.pause();clip.removeAttribute('src');clip.load()}
   clip.hidden=!activeClip;
-  q('.media-now b').textContent=r?getTitle(r):'Nenhuma faixa';
+  q('.media-now b').textContent=r?getTitle(r):embedTitle||'Nenhuma faixa';
   const playingVideo=visual.value==='video'&&r?.video,showCover=visual.value==='cover'&&picture;
   media.hidden=!playingVideo;cover.hidden=!showCover;note.hidden=!!playingVideo||!!showCover||!!activeClip;
   if(showCover){const src=fileUrl(picture);if(cover.getAttribute('src')!==src)cover.src=src}else cover.removeAttribute('src');
@@ -3239,8 +3267,31 @@ function wmp(b,w){
    win.style.top=Math.max(4,Math.min(win.offsetTop,innerHeight-parseFloat(win.style.height)-44))+'px';
   }
  }
+ const embedBox=q('.media-embed');let embedTitle='';
+ function stopEmbed(){if(embedBox.hidden&&!embedTitle)return;embedBox.replaceChildren();embedBox.hidden=true;embedTitle='';showVisual()}
+ function embedFor(url){
+  const l=partyLink(url.href);
+  if(l?.provider==='youtube')return {name:'YouTube',url:l.url,yt:1,src:'https://www.youtube.com/embed/'+(l.kind==='playlist'?(l.video||'videoseries'):l.id)+'?autoplay=1&rel=0&playsinline=1'+(l.kind==='playlist'?'&list='+encodeURIComponent(l.id):'')+(/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):'')};
+  if(l?.provider==='spotify')return {name:'Spotify',url:l.url,src:'https://open.spotify.com/embed/'+l.kind+'/'+l.id};
+  if(l?.provider==='apple')return {name:'Apple Music',url:l.url,src:'https://embed.music.apple.com'+l.id};
+  const host=url.hostname.replace(/^www\./,'');
+  if(host==='soundcloud.com'&&url.pathname.length>1)return {name:'SoundCloud',url:url.href,src:'https://w.soundcloud.com/player/?auto_play=true&url='+encodeURIComponent(url.href)};
+  const vm=host==='vimeo.com'&&url.pathname.match(/^\/(\d+)/);
+  if(vm)return {name:'Vimeo',url:url.href,src:'https://player.vimeo.com/video/'+vm[1]+'?autoplay=1'};
+  return null;
+ }
+ function playEmbed(e){
+  media.pause();embedBox.replaceChildren();embedTitle=e.name;
+  const link=E('a','',('Abrir em '+e.name+' ↗'));link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';
+  if(e.yt&&!/^https?:$/.test(location.protocol))embedBox.append(E('small','','O YouTube só toca aqui dentro quando o AeroChat é aberto por um endereço https. Neste arquivo local, use o link abaixo.'),link);
+  else{
+   const f=E('iframe');f.title=e.name;f.src=e.src;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+   embedBox.append(f,link);
+  }
+  embedBox.hidden=false;setMode('compact');showVisual();
+ }
  function playTrack(id){
-  const r=records.get(id);if(!r)return;
+  const r=records.get(id);if(!r)return;stopEmbed();
   if(media.ended&&current===id)media.currentTime=0;
   if(current!==id||!media.hasAttribute('src')){current=id;media.src=fileUrl(r.item.d);if(r.video)visual.value='video';else if(visual.value==='video')visual.value='note'}
   media.play().catch(()=>toast('Não foi possível reproduzir este formato.'));
@@ -3263,16 +3314,44 @@ function wmp(b,w){
   const content='#EXTM3U\n'+queue.map(id=>records.get(id)?.item.n).filter(Boolean).join('\n');
   const data=new Blob([content],{type:'audio/x-mpegurl'});downloadLibraryItem({d:data,n:'AeroChat.m3u'});setTimeout(()=>releaseFileUrl(data),2000);
  }
+ const urlInput=q('.media-urlbar input');
+ async function addUrl(play){
+  const raw=urlInput.value.trim();if(!raw)return toast('Cole uma URL primeiro.');
+  let url;try{url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw)?raw:'https://'+raw)}catch(e){return toast('URL inválida.')}
+  if(!/^https?:$/.test(url.protocol))return toast('Use um endereço http:// ou https://.');
+  if(url.protocol==='http:'&&/(^|\.)(youtube\.com|youtu\.be|spotify\.com|music\.apple\.com|soundcloud\.com|vimeo\.com)$/i.test(url.hostname))url.protocol='https:';
+  if(location.protocol==='https:'&&url.protocol==='http:')return toast('Este navegador bloqueia mídia http:// numa página https://. Use um link https://.');
+  const emb=embedFor(url);
+  if(emb){
+   if(!play)return toast(emb.name+' toca direto no player: use ▶ Tocar (ou Enter).');
+   urlInput.value='';return playEmbed(emb);
+  }
+  await fsReady;
+  const href=url.href,video=/\.(mp4|m4v|webm|ogv|mov|mkv)$/i.test(url.pathname);
+  let item=FSD.a.find(i=>i.u&&i.d===href&&!i.x);
+  if(!item){
+   let base=url.pathname.split('/').filter(Boolean).pop()||'';try{base=decodeURIComponent(base)}catch(e){}
+   base=base.replace(/[_+]+/g,' ').trim()||url.hostname;
+   item={id:fid(),p:'music',n:/\.[a-z0-9]{2,5}$/i.test(base)?base:base+(video?'.mp4':'.mp3'),k:'f',d:href,u:1,vid:video?1:0,s:0,t:Date.now(),x:0};
+   FSD.a.push(item);fsSave();fsChg();
+  }
+  urlInput.value='';
+  if(!play)return toast('URL adicionada à biblioteca.');
+  sync();if(item.vid){visual.value='video';setMode('compact')}
+  playList([item.id],item.id);
+ }
+ urlInput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addUrl(true)}};
  const actions={
+  urlplay:()=>addUrl(true),urladd:()=>addUrl(false),
   back:()=>{historyIndex--;draw()},forward:()=>{historyIndex++;draw()},
-  organize:button=>menu(button,[['Importar música e vídeos…',()=>files.click()],['Exportar fila (.m3u)',exportQueue]]),
+  organize:button=>menu(button,[['Importar música e vídeos…',()=>files.click()],['Adicionar URL…',()=>urlInput.focus()],['Exportar fila (.m3u)',exportQueue]]),
   stream:button=>menu(button,[['Abrir Jukebox Party',showParty],['Compartilhar faixa atual',()=>{const r=records.get(current);if(r)partyOfferTrack(r.item);else toast('Selecione uma faixa.')}]]),
   playlists:button=>menu(button,[['Criar playlist…',()=>createList()],['Salvar fila como playlist…',()=>createList(queue)],['Mostrar playlists',()=>navigate('lists')]]),
   queue:()=>{queueOpen=!queueOpen;shell.classList.toggle('queue-open',queueOpen)},
   compact:()=>setMode(mode==='library'?'compact':'library'),
   clear:()=>{queue.length=0;drawQueue()},shuffle:button=>{shuffle=!shuffle;button.classList.toggle('on',shuffle)},
   repeat:button=>{repeat=!repeat;button.classList.toggle('on',repeat)},
-  stop:()=>{media.pause();if(media.readyState)media.currentTime=0},
+  stop:()=>{stopEmbed();media.pause();if(media.readyState)media.currentTime=0},
   previous:()=>{if(media.currentTime>3)media.currentTime=0;else next(-1)},
   next:()=>next(1),
   play:()=>{if(!current){const ids=visible().map(r=>r.item.id);if(ids.length)playList(ids,ids[0]);else files.click()}
@@ -3572,7 +3651,7 @@ RI.to=()=>'<svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="21" rx=
   [['Novo',[{n:'Evento',k:'ev',f:()=>dlg(null,sd)},{n:'Calendário',k:'ca',f:nt},{n:'Email',k:'em',f:nt,dd:1}]],
    ['Exibir',[{n:'Hoje',k:'to',f:()=>go(new Date()),x:isT},{n:'Dia',k:'dy',f:()=>setV('d'),on:vw==='d'},{n:'Semana',k:'wk',f:()=>setV('w'),on:vw==='w'},{n:'Mês',k:'mo',f:()=>setV('m'),on:vw==='m'}]],
    ['',[{n:'Excluir',k:'de',f:()=>{if(se&&confirm('Excluir o evento "'+se.t+'"?')){ev=ev.filter(x=>x!==se);se=null;sv();draw()}},x:!se}]],
-   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.3.')}]]
+   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.4.2.')}]]
   ].forEach(([t,bs])=>{const g=E('div','cl-gp'),r=E('div');bs.forEach(o=>{const x=E('div','cl-bt'+(o.on?' on':'')+(o.x?' x':''),(o.k==='to'?RI.to():RI[o.k])+'<span></span>');x.lastChild.textContent=o.n;if(o.dd)x.append(E('em','','▾'));if(!o.x)x.onclick=o.f;r.append(x)});const s=E('small');s.textContent=t;g.append(r,s);rb.append(g)})}
  function draw(){ribbon();const mo=cu.getMonth(),yr=cu.getFullYear(),tk=ks(new Date()),sk=ks(sd);
   q('.cl-mh b').textContent=cap(MES[mo])+', '+yr;mg.textContent='';['Do','Se','Te','Qu','Qu','Se','Sá'].forEach(l=>mg.append(E('i','w',l)));
@@ -3592,7 +3671,8 @@ RI.to=()=>'<svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="21" rx=
  b.tabIndex=0;b.onkeydown=e=>{if(e.key==='Delete'&&se&&e.target===b){ev=ev.filter(x=>x!==se);se=null;sv();draw()}};draw()}
 // ===== area de trabalho (Windows 7) =====
 // Jukebox Party: a sala do MSN confirma inscrições e encaminha contribuições ao líder.
-const party={state:null,host:null,tracks:[],incoming:new Map(),calls:new Map(),receiver:null,audio:new Audio(),remote:new Audio(),context:null,output:null,url:null,current:null};
+const hostSessions=new Map();
+const party={state:null,list:[],host:null,tracks:[],incoming:new Map(),calls:new Map(),receiver:null,audio:new Audio(),remote:new Audio(),context:null,output:null,url:null,current:null};
 document.body.append(party.remote);
 const partyMax=100*1024*1024,partyChunkSize=48*1024,partyFailedUploads=new Set(),partyUploads=new Map(),partyCommands=new Set(['select','play','pause','stop','seek']);
 function partyLink(text){
@@ -3621,7 +3701,7 @@ function partyLink(text){
 }
 const partyKind=l=>({playlist:'playlist',album:'álbum',episode:'episódio'})[l.kind]||'';
 const partyLibraries={};
-let partyWeb=null;
+let partyWeb=null,partyVideoMin=false;
 function loadPartyLibrary(provider){
  if(provider==='youtube'&&window.YT?.Player)return Promise.resolve(window.YT);
  if(partyLibraries[provider])return partyLibraries[provider];
@@ -3652,9 +3732,12 @@ function applyPartyWeb(){
  if((link.provider==='apple'||partyWeb?.manual&&partyWeb.id===row.id&&partyWeb.provider!=='youtube')&&!state.playing){clearPartyWeb();return}
  if(partyWeb?.id!==row.id){
   clearPartyWeb();panel.hidden=false;
-  const mount=E('div','party-embedded'),fallback=E('a');
+  const mount=E('div','party-embedded'+(link.provider==='youtube'?' yt':'')+(link.provider==='audio'&&/\.(mp4|m4v|webm|ogv)$/i.test(new URL(link.url).pathname)?' vid':'')),fallback=E('a');
   fallback.href=link.url;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.textContent='Abrir em '+link.name;
-  panel.append(mount,fallback);
+  const wbar=E('div','party-webbar'),wlab=E('span','',link.provider==='youtube'?'Vídeo':link.name),wbtn=E('button','','');wbtn.type='button';
+  const paintMin=()=>{panel.classList.toggle('vmin',partyVideoMin);wbtn.textContent=partyVideoMin?'▢ Mostrar':'▁ Minimizar';wbtn.title=partyVideoMin?'Mostrar o vídeo':'Minimizar o vídeo (o som continua)'};
+  wbtn.onclick=()=>{partyVideoMin=!partyVideoMin;paintMin()};wbar.append(wlab,wbtn);paintMin();
+  panel.append(wbar,mount,fallback);
   const entry={id:row.id,provider:link.provider,player:null,audio:null};partyWeb=entry;
   const live=()=>partyWeb===entry&&partyJoined();
   function frame(url,height){
@@ -3723,10 +3806,18 @@ function partyDeliver(id,packet){
  if(id===me.id){partyReceive(envelope);return}
  const c=conns[id];if(c?.open)c.send(envelope);
 }
+const partyOf=uid=>[...hostSessions.values()].find(x=>x.members.has(uid));
+function partyLeaveAll(uid){
+ for(const x of [...hostSessions.values()]){if(x.leader===uid)hostSessions.delete(x.id);else x.members.delete(uid)}
+}
+function partyPacketFor(uid){
+ const mine=partyOf(uid);
+ return {op:'state',state:mine?{...mine,members:[...mine.members]}:null,list:[...hostSessions.values()].map(x=>({id:x.id,name:x.name,leader:x.leader,count:x.members.size}))};
+}
 function partySendState(id){
- const packet={op:'state',state:party.host?{...party.host,members:[...party.host.members]}:null};
- if(id)partyDeliver(id,packet);
- else{partyDeliver(me.id,packet);bcast({t:'party',...packet})}
+ if(id){partyDeliver(id,partyPacketFor(id));return}
+ partyDeliver(me.id,partyPacketFor(me.id));
+ for(const k of Object.keys(conns))if(k!==me.id)partyDeliver(k,partyPacketFor(k));
 }
 function partySend(data){
  if(!started)return false;
@@ -3744,19 +3835,17 @@ function partySend(data){
  hostConn.send({t:'party',...data});return true;
 }
 function partyHostReceive(from,d){
- const session=party.host;
  if(d.op==='create'){
-  if(!session){party.host={id:fid(),leader:from,members:new Set([from]),queue:[],now:null,playing:false,position:0,at:0,revision:0};partySendState()}
-  else partySendState(from);
-  return;
+  if(hostSessions.size>=20&&!partyOf(from)){partySendState(from);return}
+  partyLeaveAll(from);
+  const name=String(d.name||'').replace(/\s+/g,' ').trim().slice(0,40)||'Sessão '+(hostSessions.size+1);
+  const created={id:fid(),name,leader:from,members:new Set([from]),queue:[],now:null,playing:false,position:0,at:0,revision:0};
+  hostSessions.set(created.id,created);partySendState();return;
  }
+ if(d.op==='leave'){partyLeaveAll(from);partySendState();return}
+ const session=hostSessions.get(d.id);
  if(!session)return;
- if(d.op==='leave'){
-  if(session.leader===from){party.host=null;partySendState()}
-  else if(session.members.delete(from))partySendState();
-  return;
- }
- if(d.id!==session.id)return;
+ if(d.op==='join'){if(!session.members.has(from)){partyLeaveAll(from);session.members.add(from)}partySendState();return}
  if(d.op==='queue'&&from===session.leader&&Array.isArray(d.queue)){
   session.queue=d.queue.slice(0,50).filter(row=>row&&typeof row.id==='string'&&row.id.length<180).map(row=>({
    id:row.id,title:String(row.title).slice(0,180),link:row.link?partyLink(row.link)?.url||null:null
@@ -3765,7 +3854,6 @@ function partyHostReceive(from,d){
   Object.assign(session,{now,playing:!!now&&!!d.playing,position:Number.isFinite(d.position)?Math.max(0,Math.min(86400,d.position)):0,at:Date.now(),revision:session.revision+1});
   partySendState();return;
  }
- if(d.op==='join'){session.members.add(from);partySendState();return}
  if(!session.members.has(from))return;
  if(d.op==='upload'&&from===session.leader&&session.members.has(d.to)){
   partyDeliver(d.to,{op:'upload',key:d.key,ok:d.ok===true});return;
@@ -3801,7 +3889,7 @@ function partyReceive(d){
  }
  if(d.op==='busy'){if(partyUploads.has(d.key)){partyFailedUploads.add(d.key);clearTimeout(partyUploads.get(d.key));partyUploads.delete(d.key)}toast('A conexão do líder está ocupada. Tente enviar a faixa novamente.');return}
  if(d.op==='state'){
-  const old=party.state;party.state=d.state;
+  const old=party.state;party.state=d.state;party.list=Array.isArray(d.list)?d.list:[];
   if(old&&(old.id!==d.state?.id||old.members.includes(me.id)&&!partyJoined()))partyClearAudio();
   if(!old&&partyLead())party.context?.resume().catch(()=>{});
   if(partyLead()){
@@ -3857,6 +3945,7 @@ function partyReadTrack(d){
 async function partyOfferTrack(item){
  if(!partyJoined()){showParty();return toast('Entre no Jukebox Party antes de adicionar faixas.')}
  const file=item.d,title=item.n;if(!isAud({...item,k:'f'}))return toast('Adicione um arquivo de áudio à sessão.');
+ if(item.u){const l=partyLink(item.d);if(!l)return toast('Esse link não pode ir para o Jukebox Party (precisa ser https e um arquivo de áudio).');partySend({op:'link',id:party.state.id,url:l.url,title:title.replace(/\.[^.]+$/,'')});return}
  if(!(file instanceof Blob)||!file.size||file.size>partyMax)return toast('Escolha um arquivo de áudio de até 100 MiB.');
  if(partyLead()){
   if(party.tracks.length>=50)return toast('A playlist da sessão atingiu 50 faixas.');
@@ -3974,6 +4063,7 @@ function showParty(){
   panel.querySelector('.wb .x').onclick=()=>{if(partyWeb&&partyJoined())panel.classList.add('party-bg');else panel.hidden=true;partyChip()};
   panel.querySelector('.wb [data-g=min]').onclick=partyMin;
   document.body.append(panel);
+  panel.style.width=Math.min(440,innerWidth-16)+'px';panel.style.height=Math.min(500,Math.max(260,AH()-110))+'px';rzify(panel,300,230);
   panel.onpointerdown=()=>panel.style.zIndex=++z;
   const bar=panel.querySelector('.tb');
   bar.onpointerdown=e=>{
@@ -4020,12 +4110,25 @@ function partyDraw(){
  const display=(title,sub)=>{const d=E('div','p-display');d.append(E('span','p-note','♪'));const n=E('div','p-now');n.textContent=title;if(sub)n.title=sub;d.append(n);body.append(d)};
  if(!session){
   display('Jukebox Party');
-  const box=E('div','p-empty');box.append(E('p','','Abra uma sessão e convide quem estiver na sala do MSN.'));
-  button('Criar sessão',()=>partyInitAudio().then(()=>partySend({op:'create'})).catch(()=>toast('Este navegador não conseguiu iniciar o áudio.')),box);body.append(box);return;
+  const box=E('div','p-empty');
+  if(party.list.length){
+   box.append(E('p','','Sessões abertas nesta sala:'));
+   const ul=E('ul','party-sessions');box.append(ul);
+   for(const x of party.list){
+    const li=E('li');ul.append(li);
+    const who=x.leader===me.id?'Você':users[x.leader]?.name||'Amigo';
+    button(x.name+' · líder: '+who+' · '+x.count+' participante'+(x.count===1?'':'s'),()=>partySend({op:'join',id:x.id}),li);
+   }
+  }else box.append(E('p','','Nenhuma sessão aberta. Crie uma e convide quem estiver na sala do MSN.'));
+  button('Criar nova sessão',()=>{
+   const name=prompt('Nome da sessão',party.list.length?'Sessão '+(party.list.length+1):'Minha sessão');
+   if(name===null)return;
+   partyInitAudio().then(()=>partySend({op:'create',name})).catch(()=>toast('Este navegador não conseguiu iniciar o áudio.'));
+  },box);body.append(box);return;
  }
  const leader=session.leader===me.id?'Você':users[session.leader]?.name||'Amigo';
  const nav=E('div','p-nav');body.append(nav);
- const info=E('span','p-info');info.textContent='Líder: '+leader+' · '+session.members.length+' participante'+(session.members.length===1?'':'s');
+ const info=E('span','p-info');info.textContent=(session.name?session.name+' · ':'')+'Líder: '+leader+' · '+session.members.length+' participante'+(session.members.length===1?'':'s');
  if(!partyJoined()){
   nav.append(info);display('Jukebox Party');
   const box=E('div','p-empty');box.append(E('p','','Você ainda não está nesta sessão.'));button('Entrar',()=>partySend({op:'join',id:session.id}),box);body.append(box);return;

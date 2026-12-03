@@ -97,6 +97,10 @@
       "css/partes/09-aerochat-glass/07-configuracoes-e-opcoes-nunca-transparentes-janela-inteira-em-cor.css",
       "css/partes/09-aerochat-glass/08-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css"
     ],
+    "css/10-fix-142.css": [
+      "css/partes/10-fix-142/01-inicio.css",
+      "css/partes/10-fix-142/02-multi-sessoes-do-jukebox-player-incorporado-no-media-player.css"
+    ],
     "js/01-app.js": [
       "js/partes/01-app/01-inicio.js"
     ],
@@ -274,6 +278,7 @@
     "css/07-party-wmp.css",
     "css/08-theme-all.css",
     "css/09-aerochat-glass.css",
+    "css/10-fix-142.css",
     "css/partes/01-estilos/01-inicio.css",
     "css/partes/01-estilos/02-moldura-da-foto-cinza-offline-verde-brilhante-online.css",
     "css/partes/01-estilos/03-tela-compartilhada-nunca-vaza-para-fora-do-espaco-dela.css",
@@ -347,6 +352,8 @@
     "css/partes/09-aerochat-glass/06-lista-de-contatos-cinza-azulado-claro-menos-branco.css",
     "css/partes/09-aerochat-glass/07-configuracoes-e-opcoes-nunca-transparentes-janela-inteira-em-cor.css",
     "css/partes/09-aerochat-glass/08-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css",
+    "css/partes/10-fix-142/01-inicio.css",
+    "css/partes/10-fix-142/02-multi-sessoes-do-jukebox-player-incorporado-no-media-player.css",
     "html/01-cabecalho.html",
     "html/02-interface.html",
     "html/03-template.html",
@@ -413,5 +420,5 @@
     "js/partes/02-app/57-calendario-estilo-windows-live-mail.js",
     "js/partes/02-app/58-area-de-trabalho-windows-7.js"
   ],
-  "source_sha256": "20858ef9f8a1fdee2307b194d0d44a0a4c6a1e0765ae531b6fa791017eb33214"
+  "source_sha256": "344860301dee716316193425281fdd2fe5bb5a17a5bc3c726058a00e83a85099"
 }

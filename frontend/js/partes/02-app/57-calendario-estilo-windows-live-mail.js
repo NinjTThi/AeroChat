@@ -24,7 +24,7 @@ RI.to=()=>'<svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="21" rx=
   [['Novo',[{n:'Evento',k:'ev',f:()=>dlg(null,sd)},{n:'Calendário',k:'ca',f:nt},{n:'Email',k:'em',f:nt,dd:1}]],
    ['Exibir',[{n:'Hoje',k:'to',f:()=>go(new Date()),x:isT},{n:'Dia',k:'dy',f:()=>setV('d'),on:vw==='d'},{n:'Semana',k:'wk',f:()=>setV('w'),on:vw==='w'},{n:'Mês',k:'mo',f:()=>setV('m'),on:vw==='m'}]],
    ['',[{n:'Excluir',k:'de',f:()=>{if(se&&confirm('Excluir o evento "'+se.t+'"?')){ev=ev.filter(x=>x!==se);se=null;sv();draw()}},x:!se}]],
-   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.3.')}]]
+   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.4.2.')}]]
   ].forEach(([t,bs])=>{const g=E('div','cl-gp'),r=E('div');bs.forEach(o=>{const x=E('div','cl-bt'+(o.on?' on':'')+(o.x?' x':''),(o.k==='to'?RI.to():RI[o.k])+'<span></span>');x.lastChild.textContent=o.n;if(o.dd)x.append(E('em','','▾'));if(!o.x)x.onclick=o.f;r.append(x)});const s=E('small');s.textContent=t;g.append(r,s);rb.append(g)})}
  function draw(){ribbon();const mo=cu.getMonth(),yr=cu.getFullYear(),tk=ks(new Date()),sk=ks(sd);
   q('.cl-mh b').textContent=cap(MES[mo])+', '+yr;mg.textContent='';['Do','Se','Te','Qu','Qu','Se','Sá'].forEach(l=>mg.append(E('i','w',l)));
