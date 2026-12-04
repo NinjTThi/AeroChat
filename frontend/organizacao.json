@@ -113,6 +113,9 @@
       "css/partes/13-mobile-fixes/03-msn-a-lista-de-amigos-ocupa-a-tela-quando-nao-ha-conversa-acopla.css",
       "css/partes/13-mobile-fixes/04-paint.css"
     ],
+    "css/14-login-land-css.css": [
+      "css/partes/14-login-land-css/01-inicio.css"
+    ],
     "js/01-app.js": [
       "js/partes/01-app/01-inicio.js"
     ],
@@ -176,6 +179,9 @@
       "js/partes/02-app/57-arquivos-explorer-e-lixeira.js",
       "js/partes/02-app/58-calendario-estilo-windows-live-mail.js",
       "js/partes/02-app/59-area-de-trabalho-windows-7.js"
+    ],
+    "css/15-landscape-mobile.css": [
+      "css/partes/15-landscape-mobile/01-inicio.css"
     ],
     "js/03-ios-mobile.js": [
       "js/partes/03-ios-mobile/01-inicio.js",
@@ -304,6 +310,8 @@
     "css/11-aerochat-mobile.css",
     "css/12-force-mobile-css.css",
     "css/13-mobile-fixes.css",
+    "css/14-login-land-css.css",
+    "css/15-landscape-mobile.css",
     "css/partes/01-estilos/01-inicio.css",
     "css/partes/01-estilos/02-moldura-da-foto-cinza-offline-verde-brilhante-online.css",
     "css/partes/01-estilos/03-tela-compartilhada-nunca-vaza-para-fora-do-espaco-dela.css",
@@ -385,6 +393,8 @@
     "css/partes/13-mobile-fixes/02-media-player-biblioteca-em-abas-horizontais.css",
     "css/partes/13-mobile-fixes/03-msn-a-lista-de-amigos-ocupa-a-tela-quando-nao-ha-conversa-acopla.css",
     "css/partes/13-mobile-fixes/04-paint.css",
+    "css/partes/14-login-land-css/01-inicio.css",
+    "css/partes/15-landscape-mobile/01-inicio.css",
     "html/01-cabecalho.html",
     "html/02-interface.html",
     "html/03-template.html",
@@ -459,5 +469,5 @@
     "js/partes/03-ios-mobile/04-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js",
     "js/partes/04-force-mobile-js/01-inicio.js"
   ],
-  "source_sha256": "bd5eab4bf0d2aa7643cffad20299dfe254b7233613cdbf9a4e5cc5a295eca167"
+  "source_sha256": "dc2eda76fb51344ec0f53fd5a3f633daa22b659dbf50eb942cc4485a849a9513"
 }

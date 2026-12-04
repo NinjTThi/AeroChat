@@ -1,0 +1,33 @@
+
+/* Login: em telas normais os wrappers somem e nada muda */
+#login .lw{display:contents}
+/* Celular deitado: pop-up de login compacto, em 2 colunas, sempre inteiro na tela */
+@media (orientation:landscape) and (max-height:500px){
+ #login{position:fixed!important;left:50%!important;
+  top:calc(var(--st,20px) + (100vh - var(--st,20px) - var(--hb,52px))/2)!important;
+  top:calc(var(--st,20px) + (100dvh - var(--st,20px) - var(--hb,52px))/2)!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(580px,calc(100vw - 16px))!important;
+  max-height:calc(100vh - var(--st,20px) - var(--hb,52px) - 6px)!important;
+  max-height:calc(100dvh - var(--st,20px) - var(--hb,52px) - 6px)!important;
+  overflow:auto!important;-webkit-overflow-scrolling:touch}
+ #login .pad{padding:8px 14px 10px!important}
+ #acct:not([hidden]),#roomPad:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr auto;column-gap:16px;align-items:start}
+ #login .lw{display:block;min-width:0}
+ #login .lwA{grid-column:1;grid-row:1;text-align:center}
+ #login .lwB{grid-column:2;grid-row:1/span 2;text-align:left}
+ #login .lwC{grid-column:1;grid-row:2;text-align:left}
+ #login .lwD{grid-column:1/span 2;grid-row:3;text-align:center}
+ #login h1{font-size:16px;margin:0 0 2px}
+ #login .lwA>div[style*="margin-bottom"]{margin-bottom:4px!important;font-size:11px}
+ #login .lb{margin-top:3px;font-size:11px}
+ #login input[type=text],#login input[type=password]{margin:1px 0;padding:3px 6px}
+ #acct input[type=password]{width:100%}
+ #acct .lwB label[style*="display:block"]{margin:4px 0!important}
+ #login .lwC>div{font-size:10px!important;line-height:1.25;margin-top:4px!important}
+ #acct .lwC label.btn{margin-top:6px!important;padding:2px 8px}
+ #login #ast,#login #st{margin-top:3px!important;min-height:14px!important;font-size:11px!important}
+ #roomPad #go{margin-top:6px!important}
+ #roomPad .fr.big{padding:3px}
+ #roomPad .fr.big .av{width:58px;height:58px}
+}

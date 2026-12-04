@@ -19,13 +19,15 @@ $('ios-desk').addEventListener('click',()=>window.__toggleMobile&&window.__toggl
 
 // tela cheia do site (esconde barra de status/botão Home; usa a tela cheia do navegador quando existir)
 function setFull(on){
- root.classList.toggle('ios-full',on);
- if(on){try{const r=root.requestFullscreen&&root.requestFullscreen({navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}catch(e){}}
+ // a barra de status (em cima) e o botão Home (embaixo) continuam visíveis na tela cheia
+ root.classList.remove('ios-full');
+ if(on){if(!root.requestFullscreen){say('Este navegador não permite tela cheia aqui.');return}
+  try{const r=root.requestFullscreen({navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}catch(e){}}
  else{try{if(document.fullscreenElement){const r=document.exitFullscreen();r&&r.catch&&r.catch(()=>{})}}catch(e){}}
  dispatchEvent(new Event('resize'));
 }
 window.__setIosFull=setFull;
-$('ios-fs').addEventListener('click',()=>setFull(!root.classList.contains('ios-full')));
+$('ios-fs').addEventListener('click',()=>setFull(!document.fullscreenElement));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&root.classList.contains('ios-full'))setFull(false)});
 
 function room(){
