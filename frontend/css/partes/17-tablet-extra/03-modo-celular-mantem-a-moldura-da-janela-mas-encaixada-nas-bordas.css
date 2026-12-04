@@ -1,0 +1,4 @@
+/* modo celular: mantém a moldura da janela, mas encaixada nas bordas da tela (sem cantos/sombra vazando) */
+html.fm #app.win,html.land #app.win{border-radius:0!important;border-width:0!important;box-shadow:none!important;min-width:0!important;overflow:hidden;padding-bottom:0!important}
+html.fm #app.win::before,html.land #app.win::before{border-radius:0!important;inset:0!important}
+html.fm #app.win::after,html.land #app.win::after{border-radius:0!important;bottom:0!important}

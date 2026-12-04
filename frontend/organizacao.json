@@ -186,11 +186,19 @@
     "css/16-landscape-mobile.css": [
       "css/partes/16-landscape-mobile/01-inicio.css"
     ],
+    "css/17-tablet-extra.css": [
+      "css/partes/17-tablet-extra/01-inicio.css",
+      "css/partes/17-tablet-extra/02-reorganizar-apps.css",
+      "css/partes/17-tablet-extra/03-modo-celular-mantem-a-moldura-da-janela-mas-encaixada-nas-bordas.css",
+      "css/partes/17-tablet-extra/04-chat-em-tela-cheia-no-modo-celular-sem-bordas-margens-brancas.css",
+      "css/partes/17-tablet-extra/05-cobrinha-d-pad-botoes-o-x.css"
+    ],
     "js/03-ios-mobile.js": [
       "js/partes/03-ios-mobile/01-inicio.js",
       "js/partes/03-ios-mobile/02-tela-cheia-do-site-esconde-barra-de-status-botao-home-usa-a-tela.js",
       "js/partes/03-ios-mobile/03-msn-um-unico-app-com-o-site-inteiro-amigos-sala-conversas-perfil.js",
-      "js/partes/03-ios-mobile/04-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js"
+      "js/partes/03-ios-mobile/04-reorganizar-apps-segure-um-icone-ou-toque-em-organizar.js",
+      "js/partes/03-ios-mobile/05-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js"
     ],
     "js/04-force-mobile-js.js": [
       "js/partes/04-force-mobile-js/01-inicio.js"
@@ -316,6 +324,7 @@
     "css/14-login-land-css.css",
     "css/15-fs-mobile-fix.css",
     "css/16-landscape-mobile.css",
+    "css/17-tablet-extra.css",
     "css/partes/01-estilos/01-inicio.css",
     "css/partes/01-estilos/02-moldura-da-foto-cinza-offline-verde-brilhante-online.css",
     "css/partes/01-estilos/03-tela-compartilhada-nunca-vaza-para-fora-do-espaco-dela.css",
@@ -400,6 +409,11 @@
     "css/partes/14-login-land-css/01-inicio.css",
     "css/partes/15-fs-mobile-fix/01-inicio.css",
     "css/partes/16-landscape-mobile/01-inicio.css",
+    "css/partes/17-tablet-extra/01-inicio.css",
+    "css/partes/17-tablet-extra/02-reorganizar-apps.css",
+    "css/partes/17-tablet-extra/03-modo-celular-mantem-a-moldura-da-janela-mas-encaixada-nas-bordas.css",
+    "css/partes/17-tablet-extra/04-chat-em-tela-cheia-no-modo-celular-sem-bordas-margens-brancas.css",
+    "css/partes/17-tablet-extra/05-cobrinha-d-pad-botoes-o-x.css",
     "html/01-cabecalho.html",
     "html/02-interface.html",
     "html/03-template.html",
@@ -471,8 +485,9 @@
     "js/partes/03-ios-mobile/01-inicio.js",
     "js/partes/03-ios-mobile/02-tela-cheia-do-site-esconde-barra-de-status-botao-home-usa-a-tela.js",
     "js/partes/03-ios-mobile/03-msn-um-unico-app-com-o-site-inteiro-amigos-sala-conversas-perfil.js",
-    "js/partes/03-ios-mobile/04-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js",
+    "js/partes/03-ios-mobile/04-reorganizar-apps-segure-um-icone-ou-toque-em-organizar.js",
+    "js/partes/03-ios-mobile/05-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js",
     "js/partes/04-force-mobile-js/01-inicio.js"
   ],
-  "source_sha256": "3fac24f2ca79d51442f87c28850f88de1f51673d540788209d4c16dd91228e74"
+  "source_sha256": "73ddea38c4750d26ccdfcd2e1ef8e6226c6e228091c2183b06a19f6629b223f8"
 }

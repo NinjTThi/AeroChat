@@ -1,0 +1,9 @@
+/* reorganizar apps */
+html .ios-ic{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ios-editbtn{position:absolute;top:4px;right:8px;z-index:3;padding:2px 10px!important;font:600 11px "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:11px!important;background:rgba(0,0,0,.35)!important;text-shadow:0 1px 2px #000;min-height:0!important;box-shadow:none!important}
+.ios-edit .ios-editbtn{background:rgba(40,150,60,.85)!important}
+.ios-editbtn{display:none!important}
+@keyframes iosjig{0%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}100%{transform:rotate(-2.2deg)}}
+.ios-edit .ios-ic:not(.drag) .ios-tile{animation:iosjig .26s infinite}
+.ios-ic.drag{opacity:.25}
+.ios-ghost{transform:scale(1.12);opacity:.92;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}

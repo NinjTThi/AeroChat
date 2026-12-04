@@ -1,0 +1,6 @@
+/* chat em tela cheia no modo celular: sem bordas/margens brancas */
+html.fm #app[data-mobile-view] #main{padding:0!important;gap:0!important}
+html.fm #app[data-mobile-view] #chat{border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+html.fm #app[data-mobile-view] #chat .ctb{margin:0!important;border-radius:0!important}
+html.fm #app[data-mobile-view] #cbody{border-left:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+html.fm #app[data-mobile-view] #msgs{border-left:0!important;border-right:0!important;border-radius:0!important}

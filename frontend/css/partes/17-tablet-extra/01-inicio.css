@@ -1,0 +1,12 @@
+
+/* ===== tablet / celular: tela cheia na largura e controles da cobrinha ===== */
+@media (pointer:coarse){html.fm{--sw:100vw}}
+@media (pointer:coarse) and (min-width:600px){
+ html.fm .ios-grid{grid-template-columns:repeat(6,1fr);gap:26px 4px}
+ html.fm .ios-tile{width:76px}
+}
+@media (min-height:501px){
+ html.land .ios-grid{grid-template-columns:repeat(8,1fr);gap:22px 4px;padding:26px 20px 0;max-height:calc(100% - 100px)}
+ html.land .ios-tile{width:70px}
+ html.land .ios-dock{height:92px}
+}

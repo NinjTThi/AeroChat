@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br"><head><meta charset="utf-8"><title>AeroChat 1.5.2</title>
+<html lang="pt-br"><head><meta charset="utf-8"><title>AeroChat 1.5.3</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box}
@@ -1582,7 +1582,7 @@ html #ios-backbtn:active{filter:brightness(1.15)}
    <button id="pinScr" type="button" hidden title="Soltar as telas em janelas separadas">🗗 Desafixar telas</button>
   <button id="chatBtn" type="button" title="Reabrir a conversa">💬 Conversa</button>
  </div>
- <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.5.2</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
+ <div id="side"><div id="ecoBan"><i></i><span>AeroChat 1.5.3</span></div><div id="me"><span class="fr s-on"><img id="meav" class="av"></span><div style="flex:1;min-width:0"><b id="mename"></b><small id="mest">(Online)</small></div><button id="setBtn" type="button" title="Configurações">⚙</button></div><div id="findrow"><input id="find" type="text" placeholder="Localizar um contato..."><button id="addFr" type="button" title="Adicionar contato (nome - #usuario)"><svg class="pls" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="plg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffc0"/><stop offset=".5" stop-color="#7fdc52"/><stop offset=".51" stop-color="#36a824"/><stop offset="1" stop-color="#5fcf3c"/></linearGradient></defs><path d="M6 1.5h4v4.5h4.5v4H10v4.5H6V10H1.5V6H6z" fill="url(#plg)" stroke="#24731a" stroke-width="1" stroke-linejoin="round"/><path d="M6.8 2.4h2.4v4.4h4.4" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/></svg></button></div><div id="users"></div></div>
  <div id="main">
   <div id="cams"></div><div id="screens"></div>
    <div id="mh"><b>Nenhuma tela compartilhada</b>Entre na voz e clique em Compartilhar tela.<br>A conversa fica em uma janela separada.</div>
@@ -1648,7 +1648,7 @@ html #ios-backbtn:active{filter:brightness(1.15)}
  <div class="srow"><span>Dificuldade padrão</span><select id="g_gdf"><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></div>
  <small class="hint">Cada jogo também tem o menu "Dificuldade" na barra de cima.</small>
 </div>
-<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.5.2</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
+<div class="spn" id="sp_c"><div class="srow"><span>Conta: <b id="accn2"></b></span><small class="aver">Versão 1.5.3</small></div><div style="font-size:11px">Contas ficam salvas neste navegador. Use Exportar para levar para outro PC.</div>
 <div class="srow"><button id="exA" type="button">📤 Exportar conta</button><button id="outA" type="button">Sair da conta</button><button class="red" id="delA" type="button">Apagar conta</button></div></div>
 </div></div>
 <div class="pw" id="pwScr" hidden><div class="tb"><span>🖥 Telas compartilhadas</span><i class="wb"><u title="Recolher">–</u><u title="Maximizar">□</u><u class="x" title="Fechar janela">✕</u></i></div><div class="pchips" hidden></div><div class="pbody"></div></div>
@@ -2983,9 +2983,25 @@ function snake(b,w){
  b.classList.add('pico-cart');
  const frame=E('iframe');frame.title='AeroSnake · PICO-8';frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');
  frame.allow='fullscreen; autoplay';frame.allowFullscreen=true;
- const mount=()=>{const bytes=Uint8Array.from(atob($('aerosnake-export').content.textContent.trim()),c=>c.charCodeAt(0));frame.srcdoc=new TextDecoder().decode(bytes)};
+ const INJ='<script>["touchstart","touchmove","touchend","touchcancel"].forEach(function(n){addEventListener(n,function(e){e.stopImmediatePropagation()},true)});addEventListener("message",function(e){var d=e.data;if(!d||e.source!==parent||d.type!=="aerosnake-input")return;try{pico8_buttons[0]=d.buttons|0}catch(_){}});<\/script>';
+  const mount=()=>{const bytes=Uint8Array.from(atob($('aerosnake-export').content.textContent.trim()),c=>c.charCodeAt(0));frame.srcdoc=new TextDecoder().decode(bytes).replace(/<head>/i,'<head>'+INJ)};
  const tools=E('div','pico-tools'),restart=E('button','','Reiniciar cartucho');
- restart.onclick=mount;tools.append(restart);b.append(tools,frame);mount();
+ const stage=E('div','pico-stage'),padL=E('div','pico-pad pl');
+  const dpad=E('div','pico-dpad','<i class="u">▲</i><i class="d">▼</i><i class="l">◀</i><i class="r">▶</i>');
+  padL.append(dpad);stage.append(padL,frame);
+  let dm=0,bm=0,last=-1;
+  const send=()=>{const v=dm|bm;if(v===last)return;last=v;try{frame.contentWindow&&frame.contentWindow.postMessage({type:'aerosnake-input',buttons:v},'*')}catch(_){}};
+  const dirOf=e=>{const r=dpad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);if(Math.hypot(dx,dy)<r.width*.1)return 0;return Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?4:8)};
+  const paint=()=>{[['l',1],['r',2],['u',4],['d',8]].forEach(([k,m])=>dpad.querySelector('.'+k).classList.toggle('on',!!(dm&m)))};
+  const setDir=e=>{dm=dirOf(e);paint();send()};
+  dpad.addEventListener('pointerdown',e=>{e.preventDefault();try{dpad.setPointerCapture(e.pointerId)}catch(_){}setDir(e)});
+  dpad.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')setDir(e)});
+  const endDir=()=>{dm=0;paint();send()};
+  dpad.addEventListener('pointerup',endDir);dpad.addEventListener('pointercancel',endDir);dpad.addEventListener('lostpointercapture',endDir);
+  [padL].forEach(p=>p.addEventListener('contextmenu',e=>e.preventDefault()));
+  const padBtn=E('button','','🎮 Controles');padBtn.type='button';
+  padBtn.onclick=()=>{const vis=getComputedStyle(padL).display!=='none';b.classList.toggle('pad-off',vis);b.classList.toggle('pad-on',!vis)};
+  restart.onclick=()=>{mount()};tools.append(restart,' ',padBtn);b.append(tools,stage);mount();
  let hidden=false;const update=()=>{const next=document.hidden||w.el.style.display==='none';if(next===hidden)return;hidden=next;frame.contentWindow?.postMessage({type:'aerosnake-visibility',hidden},'*')};
  const observer=new MutationObserver(update);observer.observe(w.el,{attributes:true,attributeFilter:['style']});document.addEventListener('visibilitychange',update);
  w.stop=()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);frame.remove()};
@@ -3897,7 +3913,7 @@ RI.to=()=>'<svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="21" rx=
   [['Novo',[{n:'Evento',k:'ev',f:()=>dlg(null,sd)},{n:'Calendário',k:'ca',f:nt},{n:'Email',k:'em',f:nt,dd:1}]],
    ['Exibir',[{n:'Hoje',k:'to',f:()=>go(new Date()),x:isT},{n:'Dia',k:'dy',f:()=>setV('d'),on:vw==='d'},{n:'Semana',k:'wk',f:()=>setV('w'),on:vw==='w'},{n:'Mês',k:'mo',f:()=>setV('m'),on:vw==='m'}]],
    ['',[{n:'Excluir',k:'de',f:()=>{if(se&&confirm('Excluir o evento "'+se.t+'"?')){ev=ev.filter(x=>x!==se);se=null;sv();draw()}},x:!se}]],
-   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.5.2.')}]]
+   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.5.3.')}]]
   ].forEach(([t,bs])=>{const g=E('div','cl-gp'),r=E('div');bs.forEach(o=>{const x=E('div','cl-bt'+(o.on?' on':'')+(o.x?' x':''),(o.k==='to'?RI.to():RI[o.k])+'<span></span>');x.lastChild.textContent=o.n;if(o.dd)x.append(E('em','','▾'));if(!o.x)x.onclick=o.f;r.append(x)});const s=E('small');s.textContent=t;g.append(r,s);rb.append(g)})}
  function draw(){ribbon();const mo=cu.getMonth(),yr=cu.getFullYear(),tk=ks(new Date()),sk=ks(sd);
   q('.cl-mh b').textContent=cap(MES[mo])+', '+yr;mg.textContent='';['Do','Se','Te','Qu','Qu','Se','Sá'].forEach(l=>mg.append(E('i','w',l)));
@@ -4509,6 +4525,52 @@ html.land #app[data-mobile-view="msn"] #ios-fbar{display:none!important}
 html.land #app[data-mobile-view="msn"] #side,html.land #app[data-mobile-view="msn"][data-fcol] #side{display:flex!important;grid-column:1!important;grid-row:3/6!important;max-height:none!important;border-bottom:0!important;border-right:1px solid #88aaca!important}
 html.land #app[data-mobile-view="msn"] #main{grid-column:2!important;grid-row:3/6!important}
 </style>
+<style id="tablet-extra">
+/* ===== tablet / celular: tela cheia na largura e controles da cobrinha ===== */
+@media (pointer:coarse){html.fm{--sw:100vw}}
+@media (pointer:coarse) and (min-width:600px){
+ html.fm .ios-grid{grid-template-columns:repeat(6,1fr);gap:26px 4px}
+ html.fm .ios-tile{width:76px}
+}
+@media (min-height:501px){
+ html.land .ios-grid{grid-template-columns:repeat(8,1fr);gap:22px 4px;padding:26px 20px 0;max-height:calc(100% - 100px)}
+ html.land .ios-tile{width:70px}
+ html.land .ios-dock{height:92px}
+}
+/* reorganizar apps */
+html .ios-ic{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ios-editbtn{position:absolute;top:4px;right:8px;z-index:3;padding:2px 10px!important;font:600 11px "Helvetica Neue",Helvetica,Arial,sans-serif!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:11px!important;background:rgba(0,0,0,.35)!important;text-shadow:0 1px 2px #000;min-height:0!important;box-shadow:none!important}
+.ios-edit .ios-editbtn{background:rgba(40,150,60,.85)!important}
+.ios-editbtn{display:none!important}
+@keyframes iosjig{0%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}100%{transform:rotate(-2.2deg)}}
+.ios-edit .ios-ic:not(.drag) .ios-tile{animation:iosjig .26s infinite}
+.ios-ic.drag{opacity:.25}
+.ios-ghost{transform:scale(1.12);opacity:.92;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+/* modo celular: mantém a moldura da janela, mas encaixada nas bordas da tela (sem cantos/sombra vazando) */
+html.fm #app.win,html.land #app.win{border-radius:0!important;border-width:0!important;box-shadow:none!important;min-width:0!important;overflow:hidden;padding-bottom:0!important}
+html.fm #app.win::before,html.land #app.win::before{border-radius:0!important;inset:0!important}
+html.fm #app.win::after,html.land #app.win::after{border-radius:0!important;bottom:0!important}
+/* chat em tela cheia no modo celular: sem bordas/margens brancas */
+html.fm #app[data-mobile-view] #main{padding:0!important;gap:0!important}
+html.fm #app[data-mobile-view] #chat{border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+html.fm #app[data-mobile-view] #chat .ctb{margin:0!important;border-radius:0!important}
+html.fm #app[data-mobile-view] #cbody{border-left:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+html.fm #app[data-mobile-view] #msgs{border-left:0!important;border-right:0!important;border-radius:0!important}
+/* cobrinha: D-pad + botões O/X */
+.pico-stage{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+.pico-stage iframe{grid-column:1/3;grid-row:1;width:100%;height:100%;min-height:0;min-width:0}
+.pico-pad{display:none;grid-row:2;align-items:center;gap:14px;padding:8px 14px 10px;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+.pico-pad.pl{grid-column:1/3;justify-content:center;justify-self:center;width:100%}
+html.fm .pico-pad,html.land .pico-pad,html.realmob .pico-pad{display:flex}
+@media (pointer:coarse){.pico-pad{display:flex}}
+.pico-cart.pad-off .pico-pad{display:none!important}.pico-cart.pad-on .pico-pad{display:flex!important}
+.pico-dpad{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;width:clamp(120px,34vw,158px);aspect-ratio:1;touch-action:none}
+.pico-dpad i{display:grid;place-items:center;font-style:normal;font:700 17px/1 "Segoe UI",sans-serif;color:#10375e;text-shadow:0 1px 0 #fff;pointer-events:none;border-radius:9px;border:1px solid #6a9ac8;background:linear-gradient(rgba(255,255,255,.9),rgba(190,225,250,.85) 50%,rgba(150,200,240,.85) 51%,rgba(210,236,255,.9));box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 2px 6px rgba(0,50,110,.4);transition:filter .08s,transform .08s}
+.pico-dpad i.u{grid-area:1/2}.pico-dpad i.l{grid-area:2/1}.pico-dpad i.r{grid-area:2/3}.pico-dpad i.d{grid-area:3/2}
+.pico-dpad i.on{filter:brightness(.88) saturate(1.2);transform:scale(.94);color:#0a6a1a;background:linear-gradient(rgba(215,240,255,.95),rgba(120,190,240,.9) 50%,rgba(80,160,225,.9) 51%,rgba(160,220,255,.95));box-shadow:inset 0 1px 4px rgba(0,50,110,.45),0 0 12px rgba(120,220,255,.8)}
+html.land .pico-pad{padding:4px 10px 6px}
+html.land .pico-dpad{width:clamp(96px,30vh,140px)}
+</style>
 <script id="ios-mobile">(function(){
 const app=document.getElementById('app');if(!app)return;
 const $=id=>document.getElementById(id),A=()=>window.__aero,root=document.documentElement;
@@ -4556,15 +4618,49 @@ add(dock,'chat',()=>{if(room())app.dataset.mobileView='msn'});
 const X=A();if(X){icon(grid,'Contatos',X.usersIcon,()=>X.openContacts());icon(grid,'Configurações',X.gearIcon,()=>X.openG())}
 ['paint','cal','calc','note','snake','dama','xad','sol','trash'].forEach(id=>add(grid,id));
 
+// ===== reorganizar apps (segure um ícone, ou toque em ✎ Organizar) =====
+const ORK='aerochat-ios-order';let editing=false;
+const allIc=()=>[...home.querySelectorAll('.ios-ic')];
+function saveOrder(){try{localStorage.setItem(ORK,JSON.stringify({grid:[...grid.children].filter(x=>x.classList.contains('ios-ic')).map(x=>x.getAttribute('aria-label')),dock:[...dock.children].map(x=>x.getAttribute('aria-label'))}))}catch(e){}}
+(function(){let o=null;try{o=JSON.parse(localStorage.getItem(ORK)||'null')}catch(e){}if(!o)return;
+ const by=new Map(allIc().map(b=>[b.getAttribute('aria-label'),b])),used=new Set();
+ [[grid,o.grid],[dock,o.dock]].forEach(([c,l])=>{(l||[]).forEach(n=>{const b=by.get(n);if(b&&!used.has(n)){used.add(n);c.append(b)}})});
+ /* apps novos (que não estavam salvos) vão para o fim da grade */
+ by.forEach((b,n)=>{if(!used.has(n)&&!(o.grid||[]).includes(n)&&!(o.dock||[]).includes(n))grid.append(b)});
+})();
+const ebtn=mk('button',null,'✎ Organizar');ebtn.type='button';ebtn.className='ios-editbtn';home.append(ebtn);
+function enterEdit(){if(editing)return;editing=true;home.classList.add('ios-edit');ebtn.textContent='OK ✓'}
+function exitEdit(){if(!editing)return false;editing=false;home.classList.remove('ios-edit');ebtn.textContent='✎ Organizar';saveOrder();return true}
+ebtn.addEventListener('click',e=>{e.stopPropagation();editing?exitEdit():(enterEdit(),say('Arraste os ícones para reorganizar'))});
+home.addEventListener('click',e=>{if(editing&&e.target.closest('.ios-ic')){e.stopImmediatePropagation();e.preventDefault()}},true);
+home.addEventListener('contextmenu',e=>e.preventDefault());
+let dEl=null,gh=null,lt=null,lx=0,ly=0,ox=0,oy=0,pend=null;
+function swapEl(a,b){const m=document.createComment('');a.before(m);b.before(a);m.replaceWith(b)}
+function startDrag(ic,x,y){dEl=ic;const r=ic.getBoundingClientRect();ox=x-r.left;oy=y-r.top;
+ gh=ic.cloneNode(true);gh.classList.add('ios-ghost');gh.style.cssText='position:fixed;z-index:2147483100;pointer-events:none;margin:0;width:'+r.width+'px;left:'+(x-ox)+'px;top:'+(y-oy)+'px';
+ document.body.append(gh);ic.classList.add('drag')}
+function moveDrag(x,y){if(!gh)return;gh.style.left=(x-ox)+'px';gh.style.top=(y-oy)+'px';
+ const t=document.elementFromPoint(x,y);if(!t)return;const o=t.closest('.ios-ic');
+ if(o&&o!==dEl&&home.contains(o)){if(o.parentNode===dEl.parentNode){const nodes=[...o.parentNode.children];nodes.indexOf(dEl)<nodes.indexOf(o)?o.after(dEl):o.before(dEl)}else swapEl(dEl,o)}
+ else if(!o){const c=t.closest('.ios-grid');if(c&&c!==dEl.parentNode&&!dEl.parentNode.classList.contains('ios-grid')===true)c.append(dEl)}}
+function endDrag(){clearTimeout(lt);pend=null;if(gh){gh.remove();gh=null}if(dEl){dEl.classList.remove('drag');dEl=null;saveOrder()}}
+home.addEventListener('pointerdown',e=>{if(e.target===ebtn)return;const ic=e.target.closest('.ios-ic');if(!ic)return;lx=e.clientX;ly=e.clientY;
+ if(editing){e.preventDefault();startDrag(ic,e.clientX,e.clientY);return}
+ pend=ic;clearTimeout(lt);lt=setTimeout(()=>{if(!pend)return;enterEdit();startDrag(pend,lx,ly);pend=null},450)});
+addEventListener('pointermove',e=>{if(pend&&Math.hypot(e.clientX-lx,e.clientY-ly)>10){clearTimeout(lt);pend=null}
+ if(dEl){e.preventDefault();moveDrag(e.clientX,e.clientY);lx=e.clientX;ly=e.clientY}else{lx=e.clientX;ly=e.clientY}},{passive:false});
+addEventListener('pointerup',()=>{clearTimeout(lt);pend=null;endDrag()});addEventListener('pointercancel',()=>{clearTimeout(lt);pend=null;endDrag()});
+
 // botões Voltar / Início (os popups não têm mais botões próprios)
 const OV=[['partyPanel','#partyPanel .wb .x'],['afm','#afm .x'],['gsetm','#gscl'],['setm','#scl'],['profm','#pcl'],['pwScr','#pwScr .x'],['pwCam','#pwCam .x'],['chat','#cX']];
 function vis(e){if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}
 function topOverlay(){{const fws=[...document.querySelectorAll('.xw.fw:not(.wcls)')].filter(vis).sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0));const fx=fws[0]&&fws[0].querySelector('.wb u');if(fx)return fx}for(const[id,sel]of OV){const e=$(id);if(!vis(e))continue;if(id==='chat'&&!e.classList.contains('pw'))continue;if(id==='partyPanel'&&e.classList.contains('party-bg'))continue;const x=document.querySelector(sel);if(x)return x}return null}
 function goHome(){
+  if(exitEdit())return;
  for(let n=0;n<8;n++){const x=topOverlay();if(!x)break;x.click()}
  const a=A();if(a)Object.keys(a.W).forEach(k=>{const w=a.W[k];if(w&&w.el&&w.el.style.display!=='none')a.minApp(w,true)});
  delete app.dataset.mobileView}
-function goBack(){const x=topOverlay();if(x){x.click();return}
+function goBack(){if(exitEdit())return;const x=topOverlay();if(x){x.click();return}
  const a=A();let closed=false;
  if(a&&a.W&&a.closeById){Object.keys(a.W).forEach(k=>{const w=a.W[k];if(w&&w.el&&w.el.style.display!=='none'){try{a.closeById(k)}catch(e){}closed=true}})}
  if(!closed&&app.dataset.mobileView==='msn'&&a&&a.closeById){try{a.closeById('chat')}catch(e){}}
@@ -4575,7 +4671,7 @@ pill.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 })();</script>
 <script id="force-mobile-js">(function(){
 const KEY='aerochat-force-mobile',root=document.documentElement;
-const orig=new Map();let on=false,land=false;const LQ=matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)'),eff=()=>on||land;
+const orig=new Map();let on=false,land=false;const LQ=matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)'),LQ2=matchMedia('(orientation:landscape) and (pointer:coarse)'),TOUCH=()=>matchMedia('(pointer:coarse)').matches&&matchMedia('(hover:none)').matches,wantLand=()=>LQ.matches||(on&&LQ2.matches),eff=()=>on||land;
 function walk(rules){for(const r of rules){
  if(r.cssRules&&!r.media){walk(r.cssRules);continue}
  if(!r.media)continue;
@@ -4589,7 +4685,7 @@ function walk(rules){for(const r of rules){
 function sweep(){for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}walk(rules)}}
 const rm=()=>root.classList.toggle('realmob',matchMedia('(max-width:700px)').matches||LQ.matches);
 function apply(){
- land=LQ.matches;root.classList.toggle('fm',on&&!land);root.classList.toggle('land',land);
+ land=wantLand();root.classList.toggle('fm',on&&!land);root.classList.toggle('land',land);
  if(!on&&root.classList.contains('ios-full')&&window.__setIosFull)window.__setIosFull(false);
  if(eff())sweep();else{for(const[r,t]of orig)try{r.media.mediaText=t}catch(e){}orig.clear()}
  const c=document.getElementById('mobSet');if(c)c.checked=on;
@@ -4600,9 +4696,9 @@ window.__toggleMobile=toggle;
 const cb=document.getElementById('mobSet');if(cb)cb.addEventListener('change',()=>{if(cb.checked!==on)toggle()});
 let t;new MutationObserver(m=>{if(!eff())return;if(m.some(x=>[...x.addedNodes].some(n=>n.tagName==='STYLE'))){clearTimeout(t);t=setTimeout(sweep,30)}}).observe(document.head,{childList:true});
 addEventListener('resize',rm);rm();
-try{on=localStorage.getItem(KEY)==='1'}catch(e){}
-if(on||LQ.matches)apply();
-function landSync(){if(LQ.matches!==land)apply()}
+{let sv=null;try{sv=localStorage.getItem(KEY)}catch(e){}on=sv==='1'||(sv===null&&TOUCH())}
+if(on||wantLand())apply();
+function landSync(){if(wantLand()!==land)apply()}
 addEventListener('resize',landSync);addEventListener('orientationchange',landSync);
 })();</script>
 ></body></html>

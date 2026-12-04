@@ -1314,9 +1314,25 @@ function snake(b,w){
  b.classList.add('pico-cart');
  const frame=E('iframe');frame.title='AeroSnake · PICO-8';frame.setAttribute('sandbox','allow-scripts allow-pointer-lock');
  frame.allow='fullscreen; autoplay';frame.allowFullscreen=true;
- const mount=()=>{const bytes=Uint8Array.from(atob($('aerosnake-export').content.textContent.trim()),c=>c.charCodeAt(0));frame.srcdoc=new TextDecoder().decode(bytes)};
+ const INJ='<script>["touchstart","touchmove","touchend","touchcancel"].forEach(function(n){addEventListener(n,function(e){e.stopImmediatePropagation()},true)});addEventListener("message",function(e){var d=e.data;if(!d||e.source!==parent||d.type!=="aerosnake-input")return;try{pico8_buttons[0]=d.buttons|0}catch(_){}});<\/script>';
+  const mount=()=>{const bytes=Uint8Array.from(atob($('aerosnake-export').content.textContent.trim()),c=>c.charCodeAt(0));frame.srcdoc=new TextDecoder().decode(bytes).replace(/<head>/i,'<head>'+INJ)};
  const tools=E('div','pico-tools'),restart=E('button','','Reiniciar cartucho');
- restart.onclick=mount;tools.append(restart);b.append(tools,frame);mount();
+ const stage=E('div','pico-stage'),padL=E('div','pico-pad pl');
+  const dpad=E('div','pico-dpad','<i class="u">▲</i><i class="d">▼</i><i class="l">◀</i><i class="r">▶</i>');
+  padL.append(dpad);stage.append(padL,frame);
+  let dm=0,bm=0,last=-1;
+  const send=()=>{const v=dm|bm;if(v===last)return;last=v;try{frame.contentWindow&&frame.contentWindow.postMessage({type:'aerosnake-input',buttons:v},'*')}catch(_){}};
+  const dirOf=e=>{const r=dpad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);if(Math.hypot(dx,dy)<r.width*.1)return 0;return Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?4:8)};
+  const paint=()=>{[['l',1],['r',2],['u',4],['d',8]].forEach(([k,m])=>dpad.querySelector('.'+k).classList.toggle('on',!!(dm&m)))};
+  const setDir=e=>{dm=dirOf(e);paint();send()};
+  dpad.addEventListener('pointerdown',e=>{e.preventDefault();try{dpad.setPointerCapture(e.pointerId)}catch(_){}setDir(e)});
+  dpad.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')setDir(e)});
+  const endDir=()=>{dm=0;paint();send()};
+  dpad.addEventListener('pointerup',endDir);dpad.addEventListener('pointercancel',endDir);dpad.addEventListener('lostpointercapture',endDir);
+  [padL].forEach(p=>p.addEventListener('contextmenu',e=>e.preventDefault()));
+  const padBtn=E('button','','🎮 Controles');padBtn.type='button';
+  padBtn.onclick=()=>{const vis=getComputedStyle(padL).display!=='none';b.classList.toggle('pad-off',vis);b.classList.toggle('pad-on',!vis)};
+  restart.onclick=()=>{mount()};tools.append(restart,' ',padBtn);b.append(tools,stage);mount();
  let hidden=false;const update=()=>{const next=document.hidden||w.el.style.display==='none';if(next===hidden)return;hidden=next;frame.contentWindow?.postMessage({type:'aerosnake-visibility',hidden},'*')};
  const observer=new MutationObserver(update);observer.observe(w.el,{attributes:true,attributeFilter:['style']});document.addEventListener('visibilitychange',update);
  w.stop=()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);frame.remove()};
@@ -2228,7 +2244,7 @@ RI.to=()=>'<svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="21" rx=
   [['Novo',[{n:'Evento',k:'ev',f:()=>dlg(null,sd)},{n:'Calendário',k:'ca',f:nt},{n:'Email',k:'em',f:nt,dd:1}]],
    ['Exibir',[{n:'Hoje',k:'to',f:()=>go(new Date()),x:isT},{n:'Dia',k:'dy',f:()=>setV('d'),on:vw==='d'},{n:'Semana',k:'wk',f:()=>setV('w'),on:vw==='w'},{n:'Mês',k:'mo',f:()=>setV('m'),on:vw==='m'}]],
    ['',[{n:'Excluir',k:'de',f:()=>{if(se&&confirm('Excluir o evento "'+se.t+'"?')){ev=ev.filter(x=>x!==se);se=null;sv();draw()}},x:!se}]],
-   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.5.2.')}]]
+   ['Ferramentas',[{n:'Responder',k:'re',f:nt,x:1,dd:1},{n:'Convidar',k:'iv',f:nt,x:1,dd:1},{n:'Lembretes',k:'bl',f:nt,x:1},{n:'Entrar',k:'si',f:()=>toast('Você já está conectado ao AeroChat 1.5.3.')}]]
   ].forEach(([t,bs])=>{const g=E('div','cl-gp'),r=E('div');bs.forEach(o=>{const x=E('div','cl-bt'+(o.on?' on':'')+(o.x?' x':''),(o.k==='to'?RI.to():RI[o.k])+'<span></span>');x.lastChild.textContent=o.n;if(o.dd)x.append(E('em','','▾'));if(!o.x)x.onclick=o.f;r.append(x)});const s=E('small');s.textContent=t;g.append(r,s);rb.append(g)})}
  function draw(){ribbon();const mo=cu.getMonth(),yr=cu.getFullYear(),tk=ks(new Date()),sk=ks(sd);
   q('.cl-mh b').textContent=cap(MES[mo])+', '+yr;mg.textContent='';['Do','Se','Te','Qu','Qu','Se','Sá'].forEach(l=>mg.append(E('i','w',l)));
