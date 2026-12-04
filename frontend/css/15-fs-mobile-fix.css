@@ -1,0 +1,12 @@
+
+/* Correção: em tela cheia no celular, o app/conversa/amigos respeitam a barra de status (--st) e a barra Home (--hb) */
+@media(max-width:700px){
+ html.fsmode #app:not(.win),html.fsmode #app.win{top:var(--st)!important;bottom:var(--hb)!important;height:auto!important;max-height:none!important}
+ html.fsmode .xw.mx,html.fsmode .xw.xw{top:var(--st)!important;bottom:var(--hb)!important;height:auto!important;max-height:none!important}
+ html.fsmode #chat.pw{top:var(--st)!important;bottom:var(--hb)!important;height:auto!important;max-height:none!important}
+ html.fsmode #app[data-mobile-view="msn"] #side{min-height:0!important}
+ html.fsmode #app[data-mobile-view="msn"] #users{min-height:0;overflow-y:auto}
+ html.fsmode #cbody,html.fsmode #main{min-height:0}
+ /* a regra do desktop "html.fsmode #chat{display:none}" escondia a conversa inteira no celular */
+ html.fsmode:not(:has(#app.focus)) #chat:not([hidden]){display:flex!important}
+}

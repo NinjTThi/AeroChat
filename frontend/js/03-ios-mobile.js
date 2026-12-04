@@ -48,7 +48,7 @@ const X=A();if(X){icon(grid,'Contatos',X.usersIcon,()=>X.openContacts());icon(gr
 // botões Voltar / Início (os popups não têm mais botões próprios)
 const OV=[['partyPanel','#partyPanel .wb .x'],['afm','#afm .x'],['gsetm','#gscl'],['setm','#scl'],['profm','#pcl'],['pwScr','#pwScr .x'],['pwCam','#pwCam .x'],['chat','#cX']];
 function vis(e){if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'}
-function topOverlay(){for(const[id,sel]of OV){const e=$(id);if(!vis(e))continue;if(id==='chat'&&!e.classList.contains('pw'))continue;if(id==='partyPanel'&&e.classList.contains('party-bg'))continue;const x=document.querySelector(sel);if(x)return x}return null}
+function topOverlay(){{const fws=[...document.querySelectorAll('.xw.fw:not(.wcls)')].filter(vis).sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0));const fx=fws[0]&&fws[0].querySelector('.wb u');if(fx)return fx}for(const[id,sel]of OV){const e=$(id);if(!vis(e))continue;if(id==='chat'&&!e.classList.contains('pw'))continue;if(id==='partyPanel'&&e.classList.contains('party-bg'))continue;const x=document.querySelector(sel);if(x)return x}return null}
 function goHome(){
  for(let n=0;n<8;n++){const x=topOverlay();if(!x)break;x.click()}
  const a=A();if(a)Object.keys(a.W).forEach(k=>{const w=a.W[k];if(w&&w.el&&w.el.style.display!=='none')a.minApp(w,true)});
