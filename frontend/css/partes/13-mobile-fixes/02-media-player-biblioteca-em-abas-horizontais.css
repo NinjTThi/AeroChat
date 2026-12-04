@@ -1,0 +1,15 @@
+/* ===== Media Player: biblioteca em abas horizontais ===== */
+html .media-library{flex-direction:column!important}
+html .media-library nav{width:auto!important;flex:none!important;display:flex!important;flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden;padding:4px 6px;border-right:0!important;border-bottom:1px solid #b5ccdf;scrollbar-width:none}
+html .media-library nav::-webkit-scrollbar{display:none}
+html .media-library nav button{flex:none;width:auto!important;white-space:nowrap;padding:6px 12px;margin:0!important}
+html .media-results{flex:1 1 0;min-height:0;min-width:0;width:100%!important;overflow:auto}
+html .media-tools{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+html .media-tools>*{flex:none}
+html .media-tools input{flex:1 0 150px}
+html .media-urlbar{gap:4px}
+html .media-urlbar>span{display:none}
+html .media-urlbar button{flex:none;padding:5px 8px}
+html .media-nav .media-location{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .media-footer{padding-bottom:4px}
+html .media-controls{max-width:100%}

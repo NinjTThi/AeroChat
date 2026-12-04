@@ -21,8 +21,7 @@ function refreshCard(){if(!cardKey)return;let r=null;
   if(cardKey.own){r=$('me');r._p=me;r._own=true;r._on=true}
   else r=[...$('users').querySelectorAll('.user')].find(x=>x._p&&x._p.name===cardKey.name&&(x.dataset.id||'')===cardKey.id);
   if(!r)return hideCard();fillCard(r);const b=$('hcard');clampCard(parseFloat(b.style.left)||8,parseFloat(b.style.top)||8)}
-$('users').addEventListener('contextmenu',e=>{const r=e.target.closest('.user');if(!r)return;e.preventDefault();openCard(r,e.clientX+2,e.clientY+2)});
-$('me').addEventListener('contextmenu',e=>{e.preventDefault();const r=$('me');r._p=me;r._own=true;r._on=true;openCard(r,e.clientX+2,e.clientY+2)});
+$('users').addEventListener('contextmenu',e=>{const r=e.target.closest('.user');if(!r)return;e.preventDefault();openCard(r,e.clientX+2,e.clientY+2)});$('me').addEventListener('contextmenu',e=>{e.preventDefault();const r=$('me');r._p=me;r._own=true;r._on=true;openCard(r,e.clientX+2,e.clientY+2)});
 document.addEventListener('pointerdown',e=>{if(cardKey&&!e.target.closest('#hcard'))hideCard()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideCard()});
 $('users').addEventListener('scroll',hideCard);addEventListener('blur',hideCard);addEventListener('resize',hideCard);

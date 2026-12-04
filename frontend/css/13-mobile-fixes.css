@@ -1,0 +1,49 @@
+
+@media(max-width:700px){
+/* ===== Bloco de Notas: página vertical (A4) e ribbon em uma linha rolável ===== */
+html .nsc{padding:10px 8px!important;-webkit-overflow-scrolling:touch}
+html .npg{width:100%!important;height:auto!important;min-height:calc((var(--sw) - 16px) * 1.41)!important;padding:30px 22px!important;box-sizing:border-box;margin:0 auto!important}
+html .ntb{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none}
+html .ntb::-webkit-scrollbar,html .nrb::-webkit-scrollbar{display:none}
+html .ntb>span{flex:none;white-space:nowrap}
+html .nrb{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-height:40px}
+html .nrb>*{flex:none}
+html .nrb .nbt{min-width:32px;height:30px}
+html .nrb .nsl{height:30px}
+html .nst{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:12px}
+/* ===== Media Player: biblioteca em abas horizontais ===== */
+html .media-library{flex-direction:column!important}
+html .media-library nav{width:auto!important;flex:none!important;display:flex!important;flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden;padding:4px 6px;border-right:0!important;border-bottom:1px solid #b5ccdf;scrollbar-width:none}
+html .media-library nav::-webkit-scrollbar{display:none}
+html .media-library nav button{flex:none;width:auto!important;white-space:nowrap;padding:6px 12px;margin:0!important}
+html .media-results{flex:1 1 0;min-height:0;min-width:0;width:100%!important;overflow:auto}
+html .media-tools{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+html .media-tools>*{flex:none}
+html .media-tools input{flex:1 0 150px}
+html .media-urlbar{gap:4px}
+html .media-urlbar>span{display:none}
+html .media-urlbar button{flex:none;padding:5px 8px}
+html .media-nav .media-location{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .media-footer{padding-bottom:4px}
+html .media-controls{max-width:100%}
+/* ===== MSN: a lista de amigos ocupa a tela quando não há conversa acoplada ===== */
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden]))){grid-template-rows:auto auto auto minmax(0,1fr) 0!important}
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden]))) #side{max-height:none!important;height:100%;min-height:0}
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden]))) #main{display:none!important}
+html #app[data-mobile-view="msn"] #side{display:flex;flex-direction:column}
+html #app[data-mobile-view="msn"] #users{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden])))[data-fcol] #side{display:none!important}
+/* ===== Paint ===== */
+html .pm{overflow-x:auto;white-space:nowrap}
+html .pcw{-webkit-overflow-scrolling:touch}
+html .pf{overflow-x:auto}
+/* ===== Damas ===== */
+html .dm .dl,html .dm .dr{width:clamp(56px,14%,90px);padding:20px 4px}
+html .dm .dmw{gap:6px;padding:8px 4px}
+
+html #ios-backbtn{width:36px!important;height:23px!important;left:14px!important;border:1px solid rgba(60,10,4,.85)!important;border-radius:5px!important;font-size:0!important;color:transparent!important;
+ background:linear-gradient(rgba(255,216,206,.92),rgba(236,132,110,.86) 46%,rgba(204,54,32,.96) 52%,rgba(226,100,72,.98))!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.6)!important}
+html #ios-backbtn:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M4%204L12%2012M12%204L4%2012%27%20stroke%3D%27%231c2c3d%27%20stroke-width%3D%274.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M4%204L12%2012M12%204L4%2012%27%20stroke%3D%27white%27%20stroke-width%3D%272.7%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/13px 13px no-repeat}
+html #ios-backbtn:active{filter:brightness(1.15)}
+}

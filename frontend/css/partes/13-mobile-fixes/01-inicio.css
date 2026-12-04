@@ -1,0 +1,13 @@
+
+@media(max-width:700px){
+/* ===== Bloco de Notas: página vertical (A4) e ribbon em uma linha rolável ===== */
+html .nsc{padding:10px 8px!important;-webkit-overflow-scrolling:touch}
+html .npg{width:100%!important;height:auto!important;min-height:calc((var(--sw) - 16px) * 1.41)!important;padding:30px 22px!important;box-sizing:border-box;margin:0 auto!important}
+html .ntb{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none}
+html .ntb::-webkit-scrollbar,html .nrb::-webkit-scrollbar{display:none}
+html .ntb>span{flex:none;white-space:nowrap}
+html .nrb{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-height:40px}
+html .nrb>*{flex:none}
+html .nrb .nbt{min-width:32px;height:30px}
+html .nrb .nsl{height:30px}
+html .nst{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:12px}

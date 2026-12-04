@@ -40,28 +40,3 @@ function contactsWin(b,w){
   ft.textContent=FRL.length+' contato'+(FRL.length===1?'':'s')+' · '+FRL.filter(f=>finfo(f).on).length+' online'}
  b.append(hd,gr,ft);window._cwr=cwr;w.stop=()=>{if(window._cwr===cwr)window._cwr=null;hideFTip()};cwr();presPoll()}
 const FW={};
-function fwFill(el,tag){const f=fget(tag);if(!f){el.remove();delete FW[tag];return}const i=finfo(f),p=i.p,bd=el.querySelector('.fwb');
- el.querySelector('.fwt').textContent='Perfil de '+i.alias;
- const mk=(t,c,x)=>{const e=E(t,c);if(x!=null)e.textContent=x;return e};bd.textContent='';
- const bn=mk('div','fwbn');bn.style.background=bgOf(p.color,p.sc);if(i.banner){const im=E('img');im.src=i.banner;bn.append(im)}
- const hd=mk('div','fwhd'),fr=E('span','fr big '+(i.on?stc(p.stat):'s-off')),av=E('img','av');av.src=i.avatar||DEF;fr.append(av);
- const h=mk('h2','',i.alias);h.style.color=okNC(p.nc)||'';hd.append(fr,h);
- if(i.real&&i.real!==i.alias)hd.append(mk('div','fwsub','Nome no perfil: '+i.real));
- const tg=mk('div','fwtag');tg.append(mk('b','','#'+i.tag));const cb=mk('button','','📋');cb.type='button';cb.title='Copiar #';cb.style.cssText='padding:0 7px;font-size:11px';cb.onclick=()=>copyTag(i.tag);tg.append(cb);hd.append(tg);
- const st=mk('div','fwst');st.append(E('i','orb o-'+(i.on?SBASE[SK(p.stat)]:'off')),mk('span','',(i.on?STL[SK(p.stat)]:'Offline')+(i.on&&p.st?' — '+p.st:'')));hd.append(st);
- if(i.on&&p.mu)hd.append(mk('div','fwmu','♫ '+p.mu));
- const s1=mk('div','fwsec');s1.append(mk('h4','','Sobre'),mk('div','fwbio',p.bio||'Sem descrição.'));
- const s2=mk('div','fwsec'),g=mk('div','fwgrid');s2.append(mk('h4','','Informações'));
- [['Situação',i.on?'Online agora':'Offline'],[i.on?'Visto':'Visto por último',i.on?'agora':fAgo(i.ls)],['Contato desde',i.ad?new Date(i.ad).toLocaleDateString('pt-BR'):'—']].forEach(([a,c])=>g.append(mk('span','',a),mk('span','',c)));s2.append(g);
- const ac=mk('div','fwact'),rb=mk('button','','✏ Renomear'),db=mk('button','red','🗑 Remover');rb.type=db.type='button';rb.onclick=()=>renFriend(tag);db.onclick=()=>delFriend(tag);ac.append(rb,db);
- bd.append(bn,hd,s1,s2,ac)}
-function openFriendWin(tag){const f=fget(tag);if(!f)return;let el=FW[tag];
- if(el&&el.isConnected){el.style.zIndex=++z;pop(el);fwFill(el,tag);presFull(tag);return}
- el=E('div','xw fw wopen');const n=Object.keys(FW).length;
- el.style.cssText+=`left:${Math.max(4,Math.min(innerWidth-380,170+n*26))}px;top:${Math.max(4,50+n*26)}px;width:360px;height:${Math.min(540,innerHeight-90)}px`;
- el.innerHTML='<div class="tb"><span><span class="fwi">'+IMG(PNG.users)+'</span><span class="fwt"></span></span><i class="wb"><u class="x"></u></i></div><div class="xb fwb"></div>';
- FW[tag]=el;el.onpointerdown=()=>el.style.zIndex=++z;
- el.querySelector('.wb u').onclick=()=>{el.classList.add('wcls');setTimeout(()=>el.remove(),170);if(FW[tag]===el)delete FW[tag]};
- el.querySelector('.tb').onpointerdown=e=>{if(e.target.closest('.wb'))return;let _p=0,_ev;const dx=e.clientX-el.offsetLeft,dy=e.clientY-el.offsetTop,mv=ev=>{_ev=ev;if(_p)return;_p=requestAnimationFrame(()=>{_p=0;el.style.left=_ev.clientX-dx+'px';el.style.top=Math.max(0,Math.min(_ev.clientY-dy,innerHeight-80))+'px'})},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
- document.body.append(el);el.style.zIndex=++z;fwFill(el,tag);presFull(tag);setTimeout(()=>el.classList.remove('wopen'),300)}
-

@@ -2,7 +2,7 @@
 const FIT={
  dama:b=>{const g=b.querySelector('.gbd'),l=b.querySelector('.dl'),s=b.querySelector('.gst'),m=b.querySelector('.gmn');if(!g||!l)return;g.style.setProperty('--q',Math.max(22,Math.min(120,Math.floor(Math.min(b.clientWidth-2*l.offsetWidth-76,b.clientHeight-m.offsetHeight-s.offsetHeight-68)/8)))+'px')},
  xad:b=>{const g=b.querySelector('.gbd'),s=b.querySelector('.gst'),m=b.querySelector('.gmn');if(!g)return;g.style.setProperty('--q',Math.max(22,Math.min(110,Math.floor(Math.min((b.clientWidth-52)/8,(b.clientHeight-m.offsetHeight-s.offsetHeight-76)/6.3))))+'px')},
- sol:b=>{const S=b.querySelector('.sol'),m=b.querySelector('.gmn'),q=b.querySelector('.gsb');if(!S)return;S.style.zoom=Math.max(.7,Math.min(3.2,Math.min(b.clientWidth/570,(b.clientHeight-(m?m.offsetHeight:0)-(q?q.offsetHeight:0))/470)))},
+ sol:b=>{const S=b.querySelector('.sol'),m=b.querySelector('.gmn'),q=b.querySelector('.gsb');if(!S)return;S.style.zoom=Math.max(.35,Math.min(3.2,Math.min(b.clientWidth/570,(b.clientHeight-(m?m.offsetHeight:0)-(q?q.offsetHeight:0))/470)))},
  paint:(b,w)=>w.pfit&&w.pfit()};
 function fitApp(id,b,w){const f=FIT[id];if(!f)return;const ro=new ResizeObserver(()=>f(b,w));ro.observe(b);const sv=w.stop;w.stop=()=>{ro.disconnect();sv&&sv()}}
 function open(a){const w=W[a[0]];if(w.el){w.el.style.display='flex';w.el.style.zIndex=++z;pop(w.el);return}
@@ -21,4 +21,5 @@ function closeApp(w){const el=w.el;if(!el)return;clearTimeout(w.minTimer);w.stop
 function toggleApp(a){const id=a[0];if(id==='chat')return toggleChat();const w=W[id];if(!w.el)return open(a);const s=w.el.style;
  if(s.display==='none'||w.el.classList.contains('wmin')){w.onRestore?.();restoreWindow(w)}else if(w.el.dataset.mediaMode==='mini'){w.onRestore();restoreWindow(w)}else if(+s.zIndex===z)minApp(w);else s.zIndex=++z}
 function openApp(a){if(a[0]==='chat')return restoreApp();const w=W[a[0]];if(!w.el)return open(a);restoreWindow(w)}
+window.__aero={APPS:()=>APPS,W,openApp,minApp,restoreApp,closeById:id=>closeById(id),openG:()=>openG(),openContacts:()=>openContacts(),gearIcon:IMG(PNG.gear),usersIcon:IMG(PNG.users)};
 const closeById=id=>id==='chat'?closeMsn():closeApp(W[id]);

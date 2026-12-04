@@ -1,0 +1,7 @@
+/* ===== MSN: a lista de amigos ocupa a tela quando não há conversa acoplada ===== */
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden]))){grid-template-rows:auto auto auto minmax(0,1fr) 0!important}
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden]))) #side{max-height:none!important;height:100%;min-height:0}
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden]))) #main{display:none!important}
+html #app[data-mobile-view="msn"] #side{display:flex;flex-direction:column}
+html #app[data-mobile-view="msn"] #users{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html #app[data-mobile-view="msn"]:not(:has(#main #chat.dk:not([hidden])))[data-fcol] #side{display:none!important}

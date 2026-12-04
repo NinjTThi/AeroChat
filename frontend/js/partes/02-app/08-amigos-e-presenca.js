@@ -23,7 +23,7 @@ function pgot(d,hint){if(!d||typeof d!=='object')return;const t=String(d.tag||''
  if(!was&&presReady){play('online');toast(finfo(f).alias+' ficou online')}
  fchg()}
 function poff(t){const s=FS[t];if(s&&s.on){s.on=false;const f=fget(t);if(f){f.ls=Date.now();fsave()}if(presReady)play('offline');fchg()}}
-function pdata(c,d,hint){if(!d||typeof d!=='object')return;
+function pdata(c,d,hint){if(!d||typeof d!=='object')return;if(d.t==='dm'){dmReceive(c,d,hint);return}
  if(d.t==='who'){try{c.send(mePkt(d.full))}catch(e){}WATCH.add(c);if(typeof d.tag==='string'&&TAGRE.test(d.tag)&&fget(d.tag))pconn(d.tag);return}
  if(d.t==='me')pgot(d,hint)}
 function pconn(tag){if(!idp||idp.destroyed||!idp.open||!TAGRE.test(tag))return;const old=FCN[tag];

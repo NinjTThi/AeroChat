@@ -1,0 +1,30 @@
+(function(){
+const KEY='aerochat-force-mobile',root=document.documentElement;
+const orig=new Map();let on=false;
+function walk(rules){for(const r of rules){
+ if(r.cssRules&&!r.media){walk(r.cssRules);continue}
+ if(!r.media)continue;
+ const t=r.media.mediaText.replace(/\s+/g,'');
+ if(on){
+  if(t==='(max-width:700px)'){if(!orig.has(r))orig.set(r,r.media.mediaText);r.media.mediaText='all'}
+  else if(t==='(min-width:701px)'){if(!orig.has(r))orig.set(r,r.media.mediaText);r.media.mediaText='not all'}
+ }
+ if(r.cssRules)walk(r.cssRules);
+}}
+function sweep(){for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}walk(rules)}}
+const rm=()=>root.classList.toggle('realmob',matchMedia('(max-width:700px)').matches);
+function apply(){
+ root.classList.toggle('fm',on);
+ if(!on&&root.classList.contains('ios-full')&&window.__setIosFull)window.__setIosFull(false);
+ if(on)sweep();else{for(const[r,t]of orig)try{r.media.mediaText=t}catch(e){}orig.clear()}
+ const c=document.getElementById('mobSet');if(c)c.checked=on;
+ rm();dispatchEvent(new Event('resize'));
+}
+function toggle(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply()}
+window.__toggleMobile=toggle;
+const cb=document.getElementById('mobSet');if(cb)cb.addEventListener('change',()=>{if(cb.checked!==on)toggle()});
+let t;new MutationObserver(m=>{if(!on)return;if(m.some(x=>[...x.addedNodes].some(n=>n.tagName==='STYLE'))){clearTimeout(t);t=setTimeout(sweep,30)}}).observe(document.head,{childList:true});
+addEventListener('resize',rm);rm();
+try{on=localStorage.getItem(KEY)==='1'}catch(e){}
+if(on)apply();
+})();

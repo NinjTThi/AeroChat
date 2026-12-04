@@ -101,6 +101,18 @@
       "css/partes/10-fix-142/01-inicio.css",
       "css/partes/10-fix-142/02-multi-sessoes-do-jukebox-player-incorporado-no-media-player.css"
     ],
+    "css/11-aerochat-mobile.css": [
+      "css/partes/11-aerochat-mobile/01-inicio.css"
+    ],
+    "css/12-force-mobile-css.css": [
+      "css/partes/12-force-mobile-css/01-inicio.css"
+    ],
+    "css/13-mobile-fixes.css": [
+      "css/partes/13-mobile-fixes/01-inicio.css",
+      "css/partes/13-mobile-fixes/02-media-player-biblioteca-em-abas-horizontais.css",
+      "css/partes/13-mobile-fixes/03-msn-a-lista-de-amigos-ocupa-a-tela-quando-nao-ha-conversa-acopla.css",
+      "css/partes/13-mobile-fixes/04-paint.css"
+    ],
     "js/01-app.js": [
       "js/partes/01-app/01-inicio.js"
     ],
@@ -160,9 +172,19 @@
       "js/partes/02-app/53-configuracoes-do-msn.js",
       "js/partes/02-app/54-sair-da-sala-ir-para-outra.js",
       "js/partes/02-app/55-contatos-janela-dica-ao-passar-o-mouse-e-perfil-flutuante.js",
-      "js/partes/02-app/56-arquivos-explorer-e-lixeira.js",
-      "js/partes/02-app/57-calendario-estilo-windows-live-mail.js",
-      "js/partes/02-app/58-area-de-trabalho-windows-7.js"
+      "js/partes/02-app/56-mensagens-diretas-entre-amigos-via-peerjs-fora-do-chat-geral.js",
+      "js/partes/02-app/57-arquivos-explorer-e-lixeira.js",
+      "js/partes/02-app/58-calendario-estilo-windows-live-mail.js",
+      "js/partes/02-app/59-area-de-trabalho-windows-7.js"
+    ],
+    "js/03-ios-mobile.js": [
+      "js/partes/03-ios-mobile/01-inicio.js",
+      "js/partes/03-ios-mobile/02-tela-cheia-do-site-esconde-barra-de-status-botao-home-usa-a-tela.js",
+      "js/partes/03-ios-mobile/03-msn-um-unico-app-com-o-site-inteiro-amigos-sala-conversas-perfil.js",
+      "js/partes/03-ios-mobile/04-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js"
+    ],
+    "js/04-force-mobile-js.js": [
+      "js/partes/04-force-mobile-js/01-inicio.js"
     ]
   },
   "files": [
@@ -279,6 +301,9 @@
     "css/08-theme-all.css",
     "css/09-aerochat-glass.css",
     "css/10-fix-142.css",
+    "css/11-aerochat-mobile.css",
+    "css/12-force-mobile-css.css",
+    "css/13-mobile-fixes.css",
     "css/partes/01-estilos/01-inicio.css",
     "css/partes/01-estilos/02-moldura-da-foto-cinza-offline-verde-brilhante-online.css",
     "css/partes/01-estilos/03-tela-compartilhada-nunca-vaza-para-fora-do-espaco-dela.css",
@@ -354,12 +379,20 @@
     "css/partes/09-aerochat-glass/08-performance-com-desfoque-ligado-para-o-sol-raios-animados-atras-.css",
     "css/partes/10-fix-142/01-inicio.css",
     "css/partes/10-fix-142/02-multi-sessoes-do-jukebox-player-incorporado-no-media-player.css",
+    "css/partes/11-aerochat-mobile/01-inicio.css",
+    "css/partes/12-force-mobile-css/01-inicio.css",
+    "css/partes/13-mobile-fixes/01-inicio.css",
+    "css/partes/13-mobile-fixes/02-media-player-biblioteca-em-abas-horizontais.css",
+    "css/partes/13-mobile-fixes/03-msn-a-lista-de-amigos-ocupa-a-tela-quando-nao-ha-conversa-acopla.css",
+    "css/partes/13-mobile-fixes/04-paint.css",
     "html/01-cabecalho.html",
     "html/02-interface.html",
     "html/03-template.html",
     "index.html",
     "js/01-app.js",
     "js/02-app.js",
+    "js/03-ios-mobile.js",
+    "js/04-force-mobile-js.js",
     "js/partes/01-app/01-inicio.js",
     "js/partes/02-app/01-inicio.js",
     "js/partes/02-app/02-perfil-estilo-msn-galeria-de-imagens-cenas-cor-do-nome.js",
@@ -416,9 +449,15 @@
     "js/partes/02-app/53-configuracoes-do-msn.js",
     "js/partes/02-app/54-sair-da-sala-ir-para-outra.js",
     "js/partes/02-app/55-contatos-janela-dica-ao-passar-o-mouse-e-perfil-flutuante.js",
-    "js/partes/02-app/56-arquivos-explorer-e-lixeira.js",
-    "js/partes/02-app/57-calendario-estilo-windows-live-mail.js",
-    "js/partes/02-app/58-area-de-trabalho-windows-7.js"
+    "js/partes/02-app/56-mensagens-diretas-entre-amigos-via-peerjs-fora-do-chat-geral.js",
+    "js/partes/02-app/57-arquivos-explorer-e-lixeira.js",
+    "js/partes/02-app/58-calendario-estilo-windows-live-mail.js",
+    "js/partes/02-app/59-area-de-trabalho-windows-7.js",
+    "js/partes/03-ios-mobile/01-inicio.js",
+    "js/partes/03-ios-mobile/02-tela-cheia-do-site-esconde-barra-de-status-botao-home-usa-a-tela.js",
+    "js/partes/03-ios-mobile/03-msn-um-unico-app-com-o-site-inteiro-amigos-sala-conversas-perfil.js",
+    "js/partes/03-ios-mobile/04-botoes-voltar-inicio-os-popups-nao-tem-mais-botoes-proprios.js",
+    "js/partes/04-force-mobile-js/01-inicio.js"
   ],
-  "source_sha256": "344860301dee716316193425281fdd2fe5bb5a17a5bc3c726058a00e83a85099"
+  "source_sha256": "52c896a720cea3d45f6ad0181140e131e77f5c8cfbedf27e4a9b5a8a05184ab4"
 }

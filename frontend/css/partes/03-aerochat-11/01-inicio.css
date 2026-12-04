@@ -1,8 +1,7 @@
 
 .pico-cart.xb{padding:0;gap:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:#151b27}
 .pico-tools{padding:4px 8px;background:linear-gradient(#eff6fd,#cadbea);border-bottom:1px solid #92acc9}
-.pico-cart iframe{width:100%;flex:1;min-height:0;border:0}
-#sw{width:min(610px,94vw);max-height:90vh;overflow:auto}
+.pico-cart iframe{width:100%;flex:1;min-height:0;border:0}#sw{width:min(610px,94vw);max-height:90vh;overflow:auto}
 #sw .spn.on{max-height:65vh;overflow:auto}
 #pw:has(#pedit:not([hidden])){width:min(695px,94vw)}
 #pedit:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
